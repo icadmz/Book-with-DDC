@@ -1,0 +1,351 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book with DDC</title>
+    @Styles.Render("~/Content/css")
+    @*@Scripts.Render("~/bundles/modernizr")*@
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/Datatables")
+    @Scripts.Render("~/bundles/bootstrap")
+
+    <style>
+        .text-hide {
+            display: none;
+            visibility: hidden
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div id="wrapper" class="d-flex">
+
+
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <a href="../Home/Index">
+                    <img src="~/Content/assets/bookwithddc-logo.png" alt="Logo" class="logo-sidebar" />
+                </a>
+            </div>
+            <ul class="nav-list li">
+                @if (@DentalDDC.Library.Security.AppState.CurrentState != null && @DentalDDC.Library.Security.AppState.CurrentState.accessID == 2)
+                {
+                    <li>
+                        <a href="../Patient/PatientDashboard" class="@(ViewContext.RouteData.Values["action"].ToString() == "PatientDashboard" ? "active-link" : "")">
+                            <i class="bi bi-grid"></i> Dashboard
+                        </a>
+                    </li>
+                    <li>
+                        <a href="../Patient/Booking" class="@(ViewContext.RouteData.Values["action"].ToString() == "Booking" ? "active-link" : "")">
+                            <i class="bi bi-book"></i> Book an Appointment
+                        </a>
+                    </li>
+                    <li>
+                        <a href="../Shared/Appointments" class="@(ViewContext.RouteData.Values["action"].ToString() == "Appointments" ? "active-link" : "")">
+                            <i class="bi bi-calendar-check"></i> Appointments
+                        </a>
+                    </li>
+                    <li>
+                        <a href="../Shared/UserProfile" class="@(ViewContext.RouteData.Values["action"].ToString() == "Profile" ? "active-link" : "")">
+                            <i class="bi bi-person-circle"></i> Profile
+                        </a>
+                    </li>
+
+                }
+
+
+                else
+
+
+                {
+
+                    <li>
+                        <a href="../Admin/AdminDashboard" class="@(ViewContext.RouteData.Values["action"].ToString() == "AdminDashboard" ? "active-link" : "")">
+                            <i class="bi bi-grid"></i> Dashboard
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="../Shared/Appointments" class="@(ViewContext.RouteData.Values["action"].ToString() == "Appointments" ? "active-link" : "")">
+                            <i class="bi bi-calendar-check"></i> Appointments
+                        </a>
+                    </li>
+                    <li>
+                        <a href="../Admin/Services" class="@(ViewContext.RouteData.Values["action"].ToString() == "Services" ? "active-link" : "")">
+                            <i class="bi bi-person-badge"></i> Services
+                        </a>
+                    </li>
+                    <li>
+                        <a href="../Admin/Patients" class="@(ViewContext.RouteData.Values["action"].ToString() == "Patients" ? "active-link" : "")">
+                            <i class="bi bi-people"></i> Patients
+                        </a>
+                    </li>
+                    if (@DentalDDC.Library.Security.AppState.CurrentState != null && @DentalDDC.Library.Security.AppState.CurrentState.accessID == 1)
+                    {
+                        <li>
+                            <a href="../Admin/Administrators" class="@(ViewContext.RouteData.Values["action"].ToString() == "Administrators" ? "active-link" : "")">
+                                <i class="bi bi-person-workspace"></i> Administrators
+                            </a>
+                        </li>
+                    }
+                    @*<li>
+                <a href="../Admin/Payments" class="@(ViewContext.RouteData.Values["action"].ToString() == "Payments" ? "active-link" : "")">
+                    <i class="bi bi-wallet2"></i> Payments
+                </a>
+            </li>*@
+                    <li>
+                        <a href="../Admin/Reports" class="@(ViewContext.RouteData.Values["action"].ToString() == "Reports" ? "active-link" : "")">
+                            <i class="bi bi-clipboard-data"></i> Reports
+                        </a>
+                    </li>
+                    <li>
+                        <a href="../Shared/UserProfile" class="@(ViewContext.RouteData.Values["action"].ToString() == "Profile" ? "active-link" : "")">
+                            <i class="bi bi-person-circle"></i> Profile
+                        </a>
+                    </li>
+                }
+            </ul>
+
+            <div class="logout">
+                <button id="btnLogOut" class="logout-btn" title="Logout" type="reset" onclick="logout();">
+                    <i class="bi bi-box-arrow-left" style="margin-right:10px"></i> Log Out
+                </button>
+            </div>
+
+
+        </div>
+
+        <!-- Main Content Area -->
+        <div class="content-wrapper flex-grow-1 position-relative">
+            @RenderBody()
+        </div>
+
+        <!-- Upper Right Icons -->
+        <!--<div class="icon-menu position-fixed top-0 end-0 p-3 d-flex align-items-center">-->
+
+            <!-- User Profile Icon -->
+            <!--<div class="dropdown">
+                <a href="../Shared/UserProfile" role="button" aria-label="User Profile">
+                    <i class="bi bi-person-circle" style="font-size: 1.5em;"></i>
+                </a>
+            </div>
+        </div>-->
+    </div>
+
+    <div id="dummy-loader-wrapper">
+    </div>
+
+    <div id="loader-wrapper">
+        <div id="loader"></div>
+
+    </div>
+
+    @RenderSection("scripts", required: false)
+
+</body>
+</html>
+
+<script type="text/javascript">
+
+    function showLoader() {
+
+        $("#dummy-loader-wrapper").show();
+
+        $('body').removeClass('loaded');
+
+    }
+
+
+
+    function hideLoader() {
+
+        $("#dummy-loader-wrapper").hide();
+
+        $('body').addClass('loaded');
+
+    }
+
+
+
+     $(document).ready(function () {
+         @*function fetchNotifications() {
+              $.ajax({
+                 url: '../Shared/GetNotifications',
+                  type: 'GET',
+                  data: {
+                      userid: @DentalDDC.Library.Security.AppState.CurrentState.userid,
+                  },
+                 success: function (data) {
+                     var notifList = $("#notifList");
+                     notifList.empty();
+
+                     if (data.length > 0) {
+                         $("#notifBadge").text(data.length).show();
+                         data.forEach(function (notif) {
+                             notifList.append('<li><a class="dropdown-item" href="#">' + notif.message + ' <small class="text-muted">' + notif.timestamp + '</small></a></li>');
+                         });
+                     } else {
+                         $("#notifBadge").hide();
+                         notifList.append('<li><a class="dropdown-item" href="#">No new notifications</a></li>');
+                     }
+                 }
+             });
+         }
+
+         // Fetch notifications every 10 seconds
+         setInterval(fetchNotifications, 10000);
+         fetchNotifications(); // Initial call*@
+    });
+
+    function logout() {
+        $.ajax({
+            url: '../Home/LogOutUser',
+            type: 'POST',
+            data: {
+
+            },
+            success: function (result) {
+                if (result.success) {
+                    window.location.assign("../Home/Index");
+                }
+                else {
+                    alert(result.error);
+                }
+            }
+
+        });
+    }
+
+    function closeModal(type) {
+
+        if (type == "otp") {
+            $('#modalOTP').modal('hide');
+        }
+        else if (type == "appoint") {
+            $('#modalAppoint').modal('hide');
+        }
+        else if (type == "services") {
+            $('#addServiceModal').modal('hide');
+        }
+
+
+    }
+    function formatDate(value) {
+        var dateVal = new Date(value);
+
+        var day = ("0" + dateVal.getDate()).slice(-2);
+        var month = ("0" + (dateVal.getMonth() + 1)).slice(-2);
+
+        var formatDate = dateVal.getFullYear() + "-" + (month) + "-" + (day);
+        return formatDate;
+    }
+
+    function convertImageToBase64(imageFile, callback) {
+        const reader = new FileReader();
+        reader.onloadend = function () {
+            callback(reader.result);
+        };
+        reader.readAsDataURL(imageFile);
+    }
+
+
+    function goToPaymongo(amount, description, remarks, dentistid, serviceID, date, startTime, endTime) {
+    
+        const settings = {
+            async: true,
+            crossDomain: true,
+            url: 'https://api.paymongo.com/v1/checkout_sessions',
+            method: 'POST',
+            headers: {
+                accept: 'application/json',
+                'Content-Type': 'application/json',
+                authorization: 'Basic c2tfdGVzdF90R0tSdDFOWHY0cVAydHkyTDQ3a1htbWQ6'
+            },
+            processData: false,
+            data: '{"data":{"attributes":{"send_email_receipt":true,"show_description":true,"show_line_items":true,"line_items":[{"currency":"PHP","amount":' + amount + '00,"name":"Reservation","quantity":1}],"payment_method_types":["qrph","card","gcash","paymaya","brankas_bdo"],"success_url":"http://bookwithddc-001-site1.ktempurl.com/Patient/Booking","description":"Reservation"}}}'
+        };
+
+        $.ajax(settings).done(res => {
+            console.log(res);
+
+             //--> save payment link
+              $.ajax({
+                  url: '../Patient/SubmitPaymentReservation',
+                      type: 'POST',
+                      data: {
+                          userid: @DentalDDC.Library.Security.AppState.CurrentState.userid,
+                          amount: amount,
+                          dentistid: dentistid,
+                          referenceid: res.data.id,
+                          status: res.data.attributes.status,
+                          serviceid: serviceID,
+                          date:date,
+                          startTime: startTime,
+                          endTime: endTime
+                      },
+                      success: function (result) {
+                          if (result.success) {
+                              //direct to page where retrieve a link
+                              window.open(res.data.attributes.checkout_url, '_blank');
+                          } else {
+                              alert(result.error);
+                          }
+                      }
+                  });
+
+        });
+    }
+
+
+    function retrievePayMongo(referenceid, saveType) {
+        showLoader();
+        const settings = {
+            async: true,
+            crossDomain: true,
+            url: 'https://api.paymongo.com/v1/checkout_sessions/' + referenceid,
+            method: 'GET',
+            headers: {
+                accept: 'application/json',
+                authorization: 'Basic c2tfdGVzdF90R0tSdDFOWHY0cVAydHkyTDQ3a1htbWQ6'
+            }
+        };
+
+        $.ajax(settings).done(res => {
+            console.log(res);
+            var status = res.data.attributes.payments[0].attributes.status;
+            var method = res.data.attributes.payment_method_used;
+
+
+            //--> save payment link
+            $.ajax({
+                url: '../Patient/UpdatePayment',
+                type: 'POST',
+                data: {
+                    userid: @DentalDDC.Library.Security.AppState.CurrentState.userid,
+                    saveType: saveType,
+                    referenceid: res.data.id,
+                    status: status,
+                    paymentmethod: method
+
+                },
+                success: function (result) {
+                    if (result.success) {
+                        hideLoader();
+                        alert("Appointment is now " + status + ". Kindly refresh the page.")
+                    } else {
+                        alert(result.error);
+                    }
+                }
+            });
+
+        });
+    }
+
+
+
+
+
+</script>

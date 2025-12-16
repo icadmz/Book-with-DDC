@@ -1,0 +1,369 @@
+﻿<?xml version="1.0" encoding="utf-8"?><Database Name="SQL_DENTAL" Class="DentalDDCDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
+  <Connection Mode="AppSettings" ConnectionString="Data Source=(LocalDb)\MSSQLLocalDB;Initial Catalog=SQL_DENTAL;User ID=dentaluser" SettingsObjectName="DentalDDC.Model.Properties.Settings" SettingsPropertyName="SQL_DENTALConnectionString1" Provider="System.Data.SqlClient" />
+  <Table Name="dbo.Access" Member="Accesses">
+    <Type Name="Access">
+      <Column Name="AccessID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="Name" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.DentalChart" Member="DentalCharts">
+    <Type Name="DentalChart">
+      <Column Name="EntryID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="UserID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="ToothNumber" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="ToothStatus" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="LastUpdated" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.OTP" Member="OTPs">
+    <Type Name="OTP">
+      <Column Name="OtpID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="Email" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="OTPCode" Type="System.String" DbType="VarChar(6)" CanBeNull="true" />
+      <Column Name="CreatedDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="ModifiedDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Schedule" Member="Schedules">
+    <Type Name="Schedule">
+      <Column Name="ScheduleID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="UserID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="ScheduleDay" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="ScheduleStart" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="ScheduleEnd" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Services" Member="Services">
+    <Type Name="Service">
+      <Column Name="ServiceID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="Title" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="Description" Type="System.String" DbType="VarChar(MAX) NOT NULL" CanBeNull="false" />
+      <Column Name="Price" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="Image" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="Duration" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="ButtonImage" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="CreatedBy" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="CreatedDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="ModifiedBy" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="ModifiedDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Messages" Member="Messages">
+    <Type Name="Message">
+      <Column Name="MessageID" Type="System.Int32" DbType="Int NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="SenderID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="ReceiverID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="Message" Member="Message1" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="Timestamp" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="IsRead" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="CreatedDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="ModifiedDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.EmailNotifDates" Member="EmailNotifDates">
+    <Type Name="EmailNotifDate">
+      <Column Name="id" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="DateToday" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Payments" Member="Payments">
+    <Type Name="Payment">
+      <Column Name="PaymentID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="AppointmentID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="PaymentMethod" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="ReferenceID" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="PaymentStatus" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="Amount" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="CreatedBy" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="CreatedDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="ModifiedDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.AppointmentDetails" Member="AppointmentDetails">
+    <Type Name="AppointmentDetail">
+      <Column Name="AppointmentDetailID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="AppointmentID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="ServiceID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="AppointmentStart" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="AppointmentEnd" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Users" Member="Users">
+    <Type Name="User">
+      <Column Name="UserID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="FirstName" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="LastName" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="EmailAddress" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="Password" Type="System.Data.Linq.Binary" DbType="VarBinary(MAX)" CanBeNull="true" UpdateCheck="Never" />
+      <Column Name="ProfilePicture" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="AccessID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="PhoneNumber" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="Birthday" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="GuardianName" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="GuardianPhoneNumber" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="Sex" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="Address" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="CivilStatus" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="Occupation" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="Anemia" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="Diabetes" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="Hepatitis" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="Asthma" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="AbnormalHeartCondition" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="AbnormalBleeding" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="RheumaticHeartDisease" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="HeartMurmur" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="HighBloodPressure" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="BloodPressure" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="Allergies" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="Penicillin" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="LocalAnesthetic" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="TakingMedicine" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="MedicineDetails" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="UnderPhysicianCare" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="PhysicianName" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="PhysicianPhoneNumber" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="EmergencyContactPerson" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="EmergencyContactAddress" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="EmergencyContactPhoneNumber" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="CreatedBy" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="CreatedDate" Type="System.DateTime" DbType="SmallDateTime" CanBeNull="true" />
+      <Column Name="ModifiedBy" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="ModifiedDate" Type="System.DateTime" DbType="SmallDateTime" CanBeNull="true" />
+      <Column Name="IsActive" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Appointments" Member="Appointments">
+    <Type Name="Appointment">
+      <Column Name="AppointmentID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="UserID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="DoctorID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="Status" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="CheckIn" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="CheckOut" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="Amount" Type="System.Double" DbType="Float" CanBeNull="true" />
+      <Column Name="Remarks" Type="System.String" DbType="VarChar(1000)" CanBeNull="true" />
+      <Column Name="CreatedDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="ModifiedDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+    </Type>
+  </Table>
+  <Function Name="dbo.usp_CheckAppointments" Method="usp_CheckAppointments">
+    <Parameter Name="dentistid" Type="System.Int32" DbType="Int" />
+    <Parameter Name="startdate" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="enddate" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="userid" Type="System.Int32" DbType="Int" />
+    <ElementType Name="usp_CheckAppointmentsResult">
+      <Column Name="countB" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.usp_CountToothStatus" Method="usp_CountToothStatus">
+    <Parameter Name="UserID" Parameter="userID" Type="System.Int32" DbType="Int" />
+    <ElementType Name="usp_CountToothStatusResult">
+      <Column Name="ToothStatus" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="StatusCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.usp_GetDentalChartByID" Method="usp_GetDentalChartByID">
+    <Parameter Name="userid" Type="System.Int32" DbType="Int" />
+    <ElementType Name="usp_GetDentalChartByIDResult">
+      <Column Name="UserID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="EntryID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="ToothNumber" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="ToothStatus" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="LastUpdated" Type="System.String" DbType="VarChar(22)" CanBeNull="true" />
+      <Column Name="ActionLink" Type="System.String" DbType="VarChar(211)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.usp_GetDentistSchedule" Method="usp_GetDentistSchedule">
+    <Parameter Name="filter" Type="System.String" DbType="VarChar(10)" />
+    <ElementType Name="usp_GetDentistScheduleResult">
+      <Column Name="UserID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="ProfilePicture" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="FirstName" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="LastName" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="Name" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="AccessID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="PhoneNumber" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="EmailAddress" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="ScheduleDay" Type="System.String" DbType="VarChar(8000) NOT NULL" CanBeNull="false" />
+      <Column Name="ActionLink" Type="System.String" DbType="VarChar(95)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.usp_GetDentistScheduleByID" Method="usp_GetDentistScheduleByID">
+    <Parameter Name="userid" Type="System.Int32" DbType="Int" />
+    <ElementType Name="usp_GetDentistScheduleByIDResult">
+      <Column Name="UserID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="ProfilePicture" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="FirstName" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="LastName" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="Name" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="AccessID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="PhoneNumber" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="EmailAddress" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="ScheduleDay" Type="System.String" DbType="VarChar(8000) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.usp_GetPatients" Method="usp_GetPatients">
+    <ElementType Name="usp_GetPatientsResult">
+      <Column Name="UserID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="FirstName" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="LastName" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="PhoneNumber" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="EmailAddress" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="ActionLink" Type="System.String" DbType="VarChar(215)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.usp_GetPatientsByID" Method="usp_GetPatientsByID">
+    <Parameter Name="userid" Type="System.Int32" DbType="Int" />
+    <ElementType Name="usp_GetPatientsByIDResult">
+      <Column Name="UserID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="FirstName" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="LastName" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="PhoneNumber" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="EmailAddress" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.usp_GetPaymentAmount" Method="usp_GetPaymentAmount">
+    <Parameter Name="appointmentid" Type="System.Int32" DbType="Int" />
+    <ElementType Name="usp_GetPaymentAmountResult">
+      <Column Name="Amount" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.usp_GetServices" Method="usp_GetServices">
+    <Parameter Name="userid" Type="System.Int32" DbType="Int" />
+    <ElementType Name="usp_GetServicesResult">
+      <Column Name="Title" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="ServiceCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.usp_GetTodaysAppointments" Method="usp_GetTodaysAppointments">
+    <Parameter Name="userid" Type="System.Int32" DbType="Int" />
+    <ElementType Name="usp_GetTodaysAppointmentsResult">
+      <Column Name="AppointmentID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="PatientName" Type="System.String" DbType="VarChar(MAX) NOT NULL" CanBeNull="false" />
+      <Column Name="DentistName" Type="System.String" DbType="VarChar(MAX) NOT NULL" CanBeNull="false" />
+      <Column Name="AppointmentStart" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="AppointmentEnd" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="FormattedStart" Type="System.String" DbType="NVarChar(4000)" CanBeNull="true" />
+      <Column Name="FormattedEnd" Type="System.String" DbType="NVarChar(4000)" CanBeNull="true" />
+      <Column Name="Title" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="Status" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.usp_GetTotalRevenue" Method="usp_GetTotalRevenue">
+    <ElementType Name="usp_GetTotalRevenueResult">
+      <Column Name="Jan" Type="System.Double" DbType="Float NOT NULL" CanBeNull="false" />
+      <Column Name="Feb" Type="System.Double" DbType="Float NOT NULL" CanBeNull="false" />
+      <Column Name="Mar" Type="System.Double" DbType="Float NOT NULL" CanBeNull="false" />
+      <Column Name="Apr" Type="System.Double" DbType="Float NOT NULL" CanBeNull="false" />
+      <Column Name="May" Type="System.Double" DbType="Float NOT NULL" CanBeNull="false" />
+      <Column Name="Jun" Type="System.Double" DbType="Float NOT NULL" CanBeNull="false" />
+      <Column Name="Jul" Type="System.Double" DbType="Float NOT NULL" CanBeNull="false" />
+      <Column Name="Aug" Type="System.Double" DbType="Float NOT NULL" CanBeNull="false" />
+      <Column Name="Sep" Type="System.Double" DbType="Float NOT NULL" CanBeNull="false" />
+      <Column Name="Oct" Type="System.Double" DbType="Float NOT NULL" CanBeNull="false" />
+      <Column Name="Nov" Type="System.Double" DbType="Float NOT NULL" CanBeNull="false" />
+      <Column Name="Dec" Type="System.Double" DbType="Float NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.usp_GetTotalUsers" Method="usp_GetTotalUsers">
+    <ElementType Name="usp_GetTotalUsersResult">
+      <Column Name="UserStatus" Type="System.String" DbType="VarChar(8) NOT NULL" CanBeNull="false" />
+      <Column Name="" Member="Column1" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.usp_InsertHistoryAppointments" Method="usp_InsertHistoryAppointments">
+    <Parameter Name="appointmentid" Type="System.Int32" DbType="Int" />
+    <Return Type="System.Int32" />
+  </Function>
+  <Function Name="dbo.usp_GetServicesAppoint" Method="usp_GetServicesAppoint">
+    <ElementType Name="usp_GetServicesAppointResult">
+      <Column Name="serviceid" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="title" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="price" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="teethno" Type="System.String" DbType="VarChar(157)" CanBeNull="true" />
+      <Column Name="sort" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.usp_GetPatientEmails" Method="usp_GetPatientEmails">
+    <Parameter Name="emailType" Type="System.String" DbType="VarChar(100)" />
+    <Parameter Name="appointmentid" Type="System.Int32" DbType="Int" />
+    <ElementType Name="usp_GetPatientEmailsResult">
+      <Column Name="[to]" Member="to" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="subject" Type="System.String" DbType="VarChar(35) NOT NULL" CanBeNull="false" />
+      <Column Name="body" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.usp_AppointmentsReport" Method="usp_AppointmentsReport">
+    <Parameter Name="startdate" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="enddate" Type="System.String" DbType="VarChar(50)" />
+    <ElementType Name="usp_AppointmentsReportResult">
+      <Column Name="AppointmentID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="patientname" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="doctorname" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="StartDate" Type="System.String" DbType="VarChar(19)" CanBeNull="true" />
+      <Column Name="EndDate" Type="System.String" DbType="VarChar(19)" CanBeNull="true" />
+      <Column Name="ServiceName" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="Status" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="Remarks" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.usp_AppointmentsReportByID" Method="usp_AppointmentsReportByID">
+    <Parameter Name="appointmentID" Type="System.Int32" DbType="Int" />
+    <ElementType Name="usp_AppointmentsReportByIDResult">
+      <Column Name="AppointmentID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="patientname" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="doctorname" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="StartDate" Type="System.String" DbType="VarChar(19)" CanBeNull="true" />
+      <Column Name="EndDate" Type="System.String" DbType="VarChar(19)" CanBeNull="true" />
+      <Column Name="ServiceName" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="Status" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="Remarks" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.usp_SalesReport" Method="usp_SalesReport">
+    <Parameter Name="startdate" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="enddate" Type="System.String" DbType="VarChar(50)" />
+    <ElementType Name="usp_SalesReportResult">
+      <Column Name="PaymentID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="date" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="patientname" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="ReferenceID" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="PaymentMethod" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="AmountWithCurrency" Type="System.String" DbType="VarChar(34)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.usp_SalesReportByID" Method="usp_SalesReportByID">
+    <Parameter Name="paymentid" Type="System.Int32" DbType="Int" />
+    <ElementType Name="usp_SalesReportByIDResult">
+      <Column Name="PaymentID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="date" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="patientname" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="ReferenceID" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="PaymentMethod" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="AmountWithCurrency" Type="System.String" DbType="VarChar(34)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.usp_GetAppointments" Method="usp_GetAppointments">
+    <Parameter Name="userid" Type="System.Int32" DbType="Int" />
+    <Parameter Name="appointmentid" Type="System.Int32" DbType="Int" />
+    <ElementType Name="usp_GetAppointmentsResult">
+      <Column Name="UserID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="appointmentid" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="DoctorID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="patientname" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="doctorname" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="servicename" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="status" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="StartDate" Type="System.String" DbType="VarChar(22)" CanBeNull="true" />
+      <Column Name="EndDate" Type="System.String" DbType="VarChar(22)" CanBeNull="true" />
+      <Column Name="checkin" Type="System.String" DbType="VarChar(22)" CanBeNull="true" />
+      <Column Name="checkout" Type="System.String" DbType="VarChar(22)" CanBeNull="true" />
+      <Column Name="amount" Type="System.Double" DbType="Float" CanBeNull="true" />
+      <Column Name="balance" Type="System.Double" DbType="Float" CanBeNull="true" />
+      <Column Name="remarks" Type="System.String" DbType="VarChar(1000)" CanBeNull="true" />
+      <Column Name="PaymentMethod" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="ActionLink" Type="System.String" DbType="VarChar(97)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+</Database>

@@ -1,0 +1,409 @@
+﻿
+@{
+    ViewBag.Title = "Services";
+    Layout = "~/Views/Shared/_Layout2.cshtml";
+}
+
+<environment>
+    <link rel="stylesheet" href="~/Content/CSS/Services.css" />
+    <link rel="stylesheet" href="~/Content/CSS/Profile.css" />
+
+</environment>
+
+<main>
+    <div class="admin-services">
+        <section id="services" class="extra-info-container">
+            <div class="services-wrapper">
+                <div class="button-container">
+                    <div class="button-container d-flex align-items-center">
+                        <h1 class="services-title">Our Services</h1>
+                        <button type="button" class="btn btn-primary ms-auto" id="addServiceButton">
+                            <i class="bi bi-plus"></i> Add
+                        </button>
+                    </div>
+                    <div class="button-list-container">
+                        <div class="button-list" id="services-list">
+
+                            @foreach (var item in ViewBag.Services)
+                            {
+
+                                <button class="button" onclick="displayService(@item.ServiceID);">
+                                    <span class="button-text">@item.Title</span>
+
+                                    <img src=@item.ButtonImage alt="@item.Title" class="button-image" />
+                                </button>
+                            }
+                        </div>
+                    </div>
+                </div>
+                <div class="service-detail">
+                    <div class="service-detail-content">
+                        <img id="imgService" class="service-image" />
+                        <div class="service-description">
+                            <h2><strong><label id="lblTitle"></label></strong></h2>
+                            <div class="service-price">
+                                <span class="price-label">Base Price</span>
+                                <span class="price-value"><strong>Php <label id="lblPrice"></label>.00</strong></span> <br />
+                                <span class="price-label">Duration</span>
+                                <span class="price-value"><strong><label id="lblDuration"></label> mins</strong></span>
+                            </div>
+                            <p><strong><label id="lblDescription"></label></strong></p>
+                            <button type="button" class="edit-btn" id="editServiceButton" onclick="editDisplayService()">Edit</button>
+                            <button type="button" id="deleteButton" class="delete-btn">Delete</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+</main>
+
+<!-- Add and Edit Service Modal -->
+<div class="modal-overlay" id="modalOverlay" style="display: none;"></div>
+
+<div class="modal" tabindex="-1" role="dialog" id="modalService" style="display: none;" data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title"><i class="bi bi-plus-circle-fill"></i> Service</h5>
+                <button type="button" class="btn btn-close" id="exitButton" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="addServiceForm">
+                    <div class="service-images-section-container">
+                        <div class="service-images-section">
+                            <label for="ServiceImageUpload" class="form-label">Service Image</label>
+                            <img id="serviceImage"
+                                 @*src="@(string.IsNullOrEmpty(ViewBag.Services.Image as string) ? Url.Content("~/Content/assets/default-profile.png") : ViewBag.Services.Image)"*@
+                                 @*src="@Url.Content("~/Content/assets/default-profile.png")"*@
+                                 alt="Service Image" class="service-image" />
+                            <div id="fileUploadContainer">
+                                <label class="custom-file-upload">
+                                    <input type="file" id="ServiceImageUpload" name="ServiceImageUpload" accept="image/*" onchange="previewAndUploadPicture()" />
+                                    <i class="bi bi-upload"></i>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="service-images-section">
+                            <label for="ButtonImageUpload" class="form-label">Button Image</label>
+                            <img id="buttonImage"
+                                 @*src="@(string.IsNullOrEmpty(ViewBag.Services.ButtonImage as string) ? Url.Content("~/Content/assets/default-profile.png") : ViewBag.Services.ButtonImage)"*@
+                                 @*src="@Url.Content("~/Content/assets/default-profile.png")"*@
+                                 alt="Button Image" class="service-image" />
+                            <div id="fileUploadContainer">
+                                <label class="custom-file-upload">
+                                    <input type="file" id="ButtonImageUpload" name="ButtonImageUpload" accept="image/*" onchange="previewAndUploadPicture()" />
+                                    <i class="bi bi-upload"></i>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <input type="text" class="form-control" id="serviceTitle" placeholder="Title" required />
+                    </div>
+                    <div class="mb-3">
+                        <textarea class="form-control" id="serviceDescription" placeholder="Description" rows="3" required></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <input type="number" class="form-control" id="servicePrice" placeholder="Price" required />
+                    </div>
+                    <div class="mb-3">
+                        <input type="number" class="form-control" id="serviceDuration" placeholder="Duration" required />
+                    </div>
+                    
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="submit" class="btn btn-primary" id="addsaveServiceButton" onclick="UploadImage('submit');" form="addServiceForm">Add Service</button>
+                <button type="submit" class="btn btn-primary" id="editsaveServiceButton" onclick="UploadImage('edit');">Edit Service</button>
+                <button type="button" class="btn btn-secondary" id="closeButton" data-bs-dismiss="modal" form="addServiceForm" onclick="clearServiceFields();">Cancel</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<input type="hidden" id="hdnServiceImage" />
+<input type="hidden" id="hdnButtonImage" />
+<input type="hidden" id="hdnserviceID" />
+
+
+<script type="text/javascript">
+
+    var defaultProfileImage = '@Url.Content("~/Content/assets/default-profile.png")';
+
+    $(document).ready(function () {
+        hideLoader();
+
+       displayService(1); // --> initial
+
+        $("#addServiceButton").on("click", function () {
+            openAddServiceModal();
+        });
+
+        $("#editServiceButton").on("click", function () {
+            openEditServiceModal();
+        });
+
+        $("#addsaveServiceButton").on("click", function () {
+            UploadImage();
+        });
+
+        $('#hdnserviceID').val(1);
+
+    });
+
+    $("#closeButton").on("click", closeModal);
+    $("#exitButton").on("click", closeModal);
+
+    $("#deleteButton").on("click", function () {
+        var serviceId = $('#hdnserviceID').val();
+
+        if (confirm("Are you sure you want to delete this service?")) {
+            deleteService(serviceId);
+        }
+    });
+
+    function deleteService(serviceid) {
+        $.ajax({
+            url: '../Admin/DeleteService',
+            type: 'POST',
+            data: {
+                serviceid: serviceid
+            },
+            success: function (result) {
+                if (result.success) {
+                    alert("Service deleted successfully.");
+                    location.reload();
+                } else {
+                    alert(result.error);
+                }
+            },
+            error: function (xhr, status, error) {
+                alert("An error occurred: " + error);
+            }
+        });
+    }
+
+    // #region modal
+    function openAddServiceModal() {
+        $("#modalOverlay").fadeIn();
+        $("#modalService").fadeIn();
+
+        document.getElementById("addsaveServiceButton").style.display = "block";
+        document.getElementById("editsaveServiceButton").style.display = "none";
+
+        $('#hdnserviceID').val('');
+        $('#serviceImage').prop("src", "@Url.Content("~/Content/assets/default-profile.png")");
+        $('#buttonImage').prop("src", "@Url.Content("~/Content/assets/default-profile.png")");
+    }
+
+    function openEditServiceModal() {
+        $("#modalOverlay").fadeIn();
+        $("#modalService").fadeIn();
+
+        document.getElementById("addsaveServiceButton").style.display = "none";
+        document.getElementById("editsaveServiceButton").style.display = "block";
+
+         $('#serviceImage').prop("src", "@Url.Content("~/Content/assets/default-profile.png")");
+         $('#buttonImage').prop("src", "@Url.Content("~/Content/assets/default-profile.png")");
+    }
+
+    function closeModal() {
+        $("#modalOverlay").fadeOut();
+        $("#modalService").fadeOut();
+    }
+    // #endregion
+
+    function displayService(i) {
+
+        // get ServiceDetails
+
+        $.ajax({
+            url: '../Home/GetServiceByID',
+            dataType: 'JSON',
+            data: {
+                id: i
+
+            },
+            success: function (data) {
+                $.each(data, function (i, result) {
+
+                    $('#hdnserviceID').val(result.ServiceID);
+                    $('#lblTitle').text(result.Title);
+                    $('#lblDescription').text(result.Description);
+                    $('#lblPrice').text(result.Price);
+                    $('#lblDuration').text(result.Duration);
+                    $('#imgService').prop("src", result.Image != null ? result.Image : defaultProfileImage);
+
+                });
+            }
+        });
+    }
+
+    function editDisplayService() {
+
+        // get ServiceDetails
+        var id2 = $('#hdnserviceID').val();
+
+        $.ajax({
+            url: '../Home/GetServiceByID',
+            dataType: 'JSON',
+            data: {
+                id: $('#hdnserviceID').val()
+
+            },
+            success: function (data) {
+                $.each(data, function (i, result) {
+
+                    $('#serviceTitle').val(result.Title);
+                    $('#serviceDescription').text(result.Description);
+                    $('#servicePrice').val(result.Price);
+                    $('#serviceDuration').val(result.Duration);
+                    $('#serviceImage').prop("src", result.Image != null ? result.Image : defaultProfileImage);
+                    $('#buttonImage').prop("src", result.ButtonImage != null ? result.ButtonImage : defaultProfileImage);
+
+                });
+            }
+        });
+    }
+
+    function UploadImage(type) {
+        if ($('#serviceTitle').val() == '' ||
+            $('#serviceDescription').val() == '' ||
+            $('#servicePrice').val() == '' ||
+            $('#serviceDuration').val() == '') {
+            alert('Please fill all input fields.');
+        }
+        else {
+
+            var data = new FormData();
+            var files = $('[type="file"]').get(0).files;
+
+            if (files.length > 0) {
+                // Add the uploaded image content to the form data collection
+                data.append("file", files[0]);
+
+                $.ajax({
+                    type: "POST",
+                    url: '../Shared/ImageUpload',
+                    data: data,
+                    cache: false,
+                    contentType: false,
+                    processData: false,
+                    success: function (data) {
+                        $('#hdnServiceImage').val(data.error); // Assuming 'data.error' holds the filename; otherwise, use the correct key here.
+                        $('#hdnButtonImage').val(data.error);
+                        saveService(type); // Call saveChanges after successful upload
+                    },
+                    error: function () {
+                        alert("Error uploading image. Please try again.");
+                    }
+                });
+            } else {
+                // No file selected, keep the current profile picture
+                saveService(type); // Call saveChanges without uploading
+                clearServiceFields();
+            }
+          }
+        }
+
+
+    //function loadImg() {
+    //    $('#serviceImage').attr('src', URL.createObjectURL(event.target.files[0]));
+    //}
+
+
+    function previewAndUploadPicture() {
+        var serviceImageInput = document.getElementById('ServiceImageUpload');
+        var buttonImageInput = document.getElementById('ButtonImageUpload');
+
+        var serviceFile = serviceImageInput.files[0];
+        var buttonFile = buttonImageInput.files[0];
+
+        // Separate FileReader for service image
+        if (serviceFile) {
+            var serviceReader = new FileReader();
+            serviceReader.onload = function (e) {
+                document.getElementById('serviceImage').src = e.target.result;
+            };
+            serviceReader.readAsDataURL(serviceFile);
+        }
+
+        // Separate FileReader for button image
+        if (buttonFile) {
+            var buttonReader = new FileReader();
+            buttonReader.onload = function (e) {
+                document.getElementById('buttonImage').src = e.target.result;
+            };
+            buttonReader.readAsDataURL(buttonFile);
+        }
+    }
+
+    function clearServiceFields() {
+        $('#hdnserviceID').val('');
+        $('#serviceTitle').val('');
+        $('#serviceDescription').val('');
+        $('#servicePrice').val('');
+        $('#serviceDuration').val('');
+        $('#hdnButtonImage').val('');
+        $('#hdnServiceImage').val('');
+
+        // Reset image previews
+        $('#serviceImage').prop("src", defaultProfileImage);
+        $('#buttonImage').prop("src", defaultProfileImage);
+    }
+
+
+    function saveService(type) {
+
+        var serviceid = $('#hdnserviceID').val();
+
+            if (type == "submit" || serviceid == '' || serviceid == 0) {
+                serviceid = 0;  // Ensure new service gets ID 0
+            }
+
+            //if (type == "submit") {
+            //    var serviceid = 0;
+            //}
+            //else {
+            //    var serviceid = $('#hdnserviceID').val();
+            //}
+
+            var title = $('#serviceTitle').val();
+            var description = $('#serviceDescription').val();
+            var price = $('#servicePrice').val();
+            var duration = $('#serviceDuration').val();
+            var buttonImage = $('#hdnButtonImage').val();
+            var serviceImage = $('#hdnServiceImage').val();
+
+            $.ajax({
+                url: '../Admin/SaveService',
+                type: 'POST',
+                data: {
+                    saveType: type,
+                    serviceid: serviceid,
+                    title: title,
+                    description: description,
+                    price: price,
+                    duration: duration,
+                    buttonImage: buttonImage,
+                    serviceImage: serviceImage
+                },
+                success: function (result) {
+                    if (result.success) {
+                        alert("Service saved successfully.");
+                        closeModal();
+                        location.reload();
+                    }
+                    else {
+                        alert(result.error);
+                    }
+                }
+            });
+
+    }
+
+</script>
+

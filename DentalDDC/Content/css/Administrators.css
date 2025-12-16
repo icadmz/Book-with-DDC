@@ -1,0 +1,283 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&display=swap');
+
+
+body, .profile-container, .profile-section, label, .edit-btn, .field-row, .dental-chart-table {
+    font-family: 'Nunito', sans-serif;
+}
+
+.admin-dentists {
+    display: flex;
+    height: 100vh;
+}
+
+/* Main content styling */
+.main-content-dentists {
+    flex-grow: 1;
+    padding: 40px;
+    background-color: #fff;
+}
+
+    .main-content-dentists h1 {
+        font-size: 28px;
+        color: #343a40;
+    }
+
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center; /* Aligns items in the center vertically */
+/*    margin-bottom: 20px;*/
+}
+
+/* Flexbox for icon and title */
+.header-icon-title {
+    display: flex;
+    align-items: center;
+    gap: 10px; /* Space between the icon and the title */
+    margin-bottom: 20px;
+}
+
+    .header-icon-title i {
+        font-size: 28px;
+        color: #343a40; /* Optional: to match the title color */
+    }
+
+    .header-icon-title h1 {
+        font-size: 20px;
+        color: #343a40;
+        margin: 0; /* Remove default margin */
+        font-weight: bold;
+    }
+
+
+.dentists-header {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+.dentists-header i {
+    color: #fff;
+}
+
+.search-bar {
+    position: relative;
+    flex-grow: 1;
+    margin-right: 20px;
+}
+
+    .search-bar input {
+        width: 100%;
+        padding: 10px;
+        padding-right: 40px;
+        border: 1px solid #ced4da;
+        border-radius: 5px;
+    }
+
+.search-icon {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #6c757d;
+}
+
+/* Styling for Add Dentist button to match dentist card buttons */
+.add-dentist-btn {
+    font-family: 'Nunito', sans-serif;
+    padding: 10px 20px;
+    border-radius: 20px;
+    border: none;
+    font-size: 14px;
+    background-color: #9cc473;
+    color: white;
+    border: 2px solid #9cc473;
+    display: flex;
+    align-items: center;
+    gap: 10px; /* Space between text and icon */
+}
+
+    .add-dentist-btn:hover {
+        background-color: transparent;
+        border: 2px solid #9cc473;
+        color: #9cc473;
+    }
+
+/* Dentist card layout */
+.dentists-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.dentist-card {
+    background-color: #f8f9fa;
+    border: 1px solid #cacaca;
+    border-radius: 20px;
+    padding: 20px;
+    flex-direction: row; /* Use flexbox for layout */
+    gap: 20px; /* Space between image and text */
+    text-align: left; /* Align text to the left */
+}
+
+    .dentist-card img {
+        width: 100px;
+        height: 100px;
+    }
+
+    .dentist-card h2 {
+        font-size: 18px;
+        color: #343a40;
+        margin: 0; /* Remove default margin */
+    }
+
+/* Dentist info below the name */
+.dentist-info {
+    margin-top: 10px; /* Space above the info */
+    font-size: 14px; /* Font size for info */
+    color: #6c757d; /* Optional: muted color */
+    flex-direction: row;
+}
+
+.dentist-card .button-group {
+    display: flex;
+    gap: 10px; /* Adds space between the buttons */
+    justify-content: flex-start; /* Align to the left */
+    margin-top: 10px;
+}
+
+.dentist-card button {
+    font-family: 'Nunito', sans-serif;
+    padding: 8px 12px; /* Adjust padding */
+    border-radius: 20px;
+    border: none;
+    font-size: 14px;
+    background-color: #9cc473;
+    color: white;
+    border: 2px solid #9cc473;
+}
+
+    .dentist-card button:hover {
+        background-color: transparent;
+        border: 2px solid #9cc473;
+        color: #9cc473;
+    }
+
+.static-dropdown {
+  display: inline-block;
+}
+
+.static-dropdown select {
+  padding: 10px 15px;
+  font-size: 16px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  background-color: #f9f9f9;
+  color: #333;
+  width: auto;
+  cursor: not-allowed; /* Indicates it's not interactive */
+  appearance: none; /* Removes default dropdown styling for consistency */
+}
+
+.static-dropdown select:disabled {
+  background-color: #e9e9e9;
+  color: #666;
+}
+
+/* Custom styling for the file input button */
+.custom-file-upload {
+    display: inline-block;
+    width: 40px; /* Set equal width and height for a perfect circle */
+    height: 40px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 14px;
+    color: #fff;
+    background-color: #9cc473;
+    border: 2px solid #9cc473;
+    border-radius: 50%; /* Full circle */
+    cursor: pointer;
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+    left: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center; /* Center content inside */
+}
+
+    /* Hide the default file input */
+    .custom-file-upload input[type="file"] {
+        display: none;
+    }
+
+    /* Add hover effect */
+    .custom-file-upload:hover {
+        background-color: #7db85c;
+        border-color: #7db85c;
+    }
+
+/* DAY ROW */
+.admin-day-row {
+/*    opacity: 0;
+    height: 0;
+    overflow: hidden;
+    transition: opacity 0.5s ease, height 0.5s ease;*/
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+    gap: 10px;
+}
+
+    .admin-day-row.show {
+        opacity: 1;
+        height: auto;
+    }
+
+    .admin-day-row.hide {
+        opacity: 0;
+        height: 0;
+    }
+
+    .admin-day-row label {
+        font-weight: bold;
+        width: 80px;
+        text-align: left;
+    }
+
+    .admin-day-row input[type="time"] {
+        width: 100px;
+        padding: 5px;
+        font-size: 0.9rem;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+    }
+
+    .admin-day-row span {
+        margin: 0 5px;
+        font-weight: normal;
+    }
+
+input[type="checkbox"] {
+    margin-right: 5px;
+}
+
+.admin-day-row label {
+    font-weight: lighter;
+}
+
+/* Profile Pic */
+.admin-pfp-section {
+    flex: 1;
+    max-width: 48%;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.admin-pfp-section-container {
+    display: flex;
+    justify-content: center;
+    /*gap: 20px;
+    margin-top: 20px;*/
+}

@@ -1,0 +1,317 @@
+﻿@{
+    ViewBag.Title = "Patient Appointments";
+    Layout = "~/Views/Shared/_Layout2.cshtml";
+}
+
+<environment>
+    <link rel="stylesheet" href="~/Content/CSS/Appointments.css" />
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css">
+</environment>
+
+<div class="appointments-page">
+    <div class="appointments-content">
+        <div class="header-icon-title">
+            <i class="bi bi-clipboard-data"></i>
+            <h1>Sales Reports</h1>
+        </div>
+
+        <!-- Filters Section -->
+        <div class="date-filters">
+            <label for="fromDate">From</label>
+            <input type="date" id="fromDate" class="filter-input" />
+
+            <label for="untilDate">Until</label>
+            <input type="date" id="untilDate" class="filter-input" />
+
+            <!-- Apply Filter Button -->
+            <button class="btn btn-secondary" id="applyFilter" onclick="filterAppointments()">Apply Filter</button>
+            <div id="extractButtonContainer"></div>
+
+            <button class="btn btn-primary" id="printSalesReport" onclick="printSalesReport()">Print</button>
+        </div>
+
+        <!-- Appointments Table -->
+        <table id="tblReports" class="display" style="width:100%">
+            <thead>
+                <tr>
+                    <th>Payment ID</th>
+                    <th>Date</th>
+                    <th>Patient</th>
+                    <th>Reference ID</th>
+                    <th>Payment Method</th>
+                    <th>Amount</th>
+                </tr>
+            </thead>
+            </table>
+        </div>
+    </div>
+
+<script>
+    $(document).ready(function () {
+        hideLoader();
+        getSales();
+    });
+
+    function getSales() {
+
+        var fromDate = $('#fromDate').val();
+        var untilDate = $('#untilDate').val();
+
+        $('#tblReports').DataTable().destroy();
+
+        $('#tblReports').DataTable({
+            orderCellsTop: true,
+            fixedHeader: true,
+            dom: 'Bfrtip',
+            language: {
+                search: "",
+                searchPlaceholder: "Search"
+            },
+            buttons: {
+                dom: {
+                    button: {
+                        tag: 'button',
+                        className: ''
+                    }
+                },
+                buttons: [
+                    {
+                        extend: 'excelHtml5',
+                        text: '<i class="bi bi-file-earmark-arrow-down"></i> Extract',
+                        className: 'btn btn-primary',
+                        titleAttr: 'EXTRACT',
+                        filename: function () {
+                            var currentDate = new Date();
+                            var day = currentDate.getDate();
+                            var month = currentDate.getMonth() + 1;
+                            var year = currentDate.getFullYear();
+                            var hour = currentDate.getHours();
+                            var minute = currentDate.getMinutes();
+
+                            return 'Appointments_' + month + "-" + day + "-" + year + "_" + hour + "-" + minute;
+                        },
+                        title: '',
+                        exportOptions: {
+                            columns: ':visible',
+                            columns: "thead th:not(.noExport)",
+                        },
+                    },
+                ],
+                bAutoWidth: false,
+            },
+            ajax: {
+                'url': '@Url.Action("GetSalesReport")',
+                'data': function (d) {
+                    d.startdate = fromDate;
+                    d.enddate = untilDate;
+                },
+                'dataSrc': ''
+            },
+            columns: [
+                //{ "data": "appointmentid" },
+                //{ "data": "appointmentstart" },
+                //{ "data": "patientname" },
+                //{ "data": "doctorname" },
+                //{ "data": "servicename" },
+                //{ "data": "amount" },
+                //{ "data": "paymentmethod" }
+
+                { "data": "PaymentID"},
+                { "data": "date" },
+                { "data": "patientname" },
+                { "data": "ReferenceID" },
+                { "data": "PaymentMethod" },
+                { "data": "Amount" },
+            ],
+            "pageLength": "100",
+            "order": [[1, 'asc']],
+            "scrollX": true,
+            "autoWidth": false,
+            "initComplete": function () {
+                $('#extractButtonContainer').html($('.dt-buttons button'));
+            }
+        });
+    }
+
+    function filterAppointments() { //<-- dinagdag ko to kasi di nagana filter date (yung from until) pero meron code sa taas line 105
+        var fromDate = document.getElementById("fromDate").value;
+        var untilDate = document.getElementById("untilDate").value;
+
+        if (new Date(fromDate) > new Date(untilDate)) {
+            alert("From Date cannot be later than Until Date.");
+            return;
+        }
+
+        getSales(fromDate, untilDate);
+    }
+
+    function goToReschedulePage() {
+        window.location.href = "/RescheduleAppointment";
+    }
+
+    function confirmCancel() {
+        document.getElementById("cancelModal").style.display = "block";
+    }
+
+    function closeModal() {
+        document.getElementById("cancelModal").style.display = "none";
+    }
+
+    function cancelAppointment() {
+        closeModal();
+        alert("Appointment has been canceled."); // Replace with actual delete function
+    }
+
+    function printSalesReport() {
+        var fromDate = $('#fromDate').val();
+        var untilDate = $('#untilDate').val();
+
+        showLoader();
+        var logo = '<img src="../Content/assets/ddc-header.png" class="pdf-logo-center">';
+        var divTitle = '<br/> <h1 class="message">SALES REPORT</h1>' +
+            '<br/> <p> Prepared By: </p> <br/>' +
+            '<p> <strong>@DentalDDC.Library.Security.AppState.CurrentState.firstname @DentalDDC.Library.Security.AppState.CurrentState.lastname</strong> - @ViewBag.accessType </p>';
+
+
+        var styles = `
+    <style>
+        body, table, th, td, h1 {
+            font-family: "Arial", sans-serif;
+        }
+        table {
+            width: 97%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        th, td {
+            border: 1px solid black;
+            text-align: center;
+            padding: 8px;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+        td {
+            font-size: 12px; /* Set font size for table data rows */
+        }
+        .pdf-header {
+            text-align: center;
+            display: block; /* Ensures elements stack vertically */
+        }
+        .pdf-logo-center {
+            width: 60%;
+            display: block;
+            margin: 0 auto;
+        }
+        .message {
+            font-weight: bold;
+            font-family: "Arial", sans-serif;
+            font-size: 24px;
+            margin-top: 10px;
+        }
+        .row {
+            display: flex;
+            margin-bottom: 10px;
+        }
+        .label {
+            font-weight: bold;
+            flex: 0 0 20%; /* Adjust this width to control label size */
+        }
+        .value {
+            flex: 1; /* Takes the remaining space for the value */
+            margin-left: 5px; /* Reduce the margin to bring the value closer */
+        }
+    </style>
+`;
+        var tableHtml = `
+        <table>
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Patient</th>
+                    <th>Reference ID</th>
+                    <th>Payment Method</th>
+                    <th>Amount</th>
+                </tr>
+            </thead>
+            <tbody>`;
+
+        var tableRows = Array.from(document.querySelectorAll('#tblReports tbody tr'));
+        var sales = [];
+        var allData = new Array(tableRows.length);
+        var ajaxPromises = [];
+
+        // Build the hwList array with IDs
+        tableRows.forEach(function (row, index) {
+            var paymentid = row.cells[0].innerText.trim();
+            if (paymentid) {
+                sales.push({ id: `id${index}`, paymentid: paymentid }); // Add an ID prefix and save the hwId
+            }
+        });
+        console.log(sales);
+
+        // Loop through hwList by ID and make AJAX requests
+        sales.forEach(function (item, index) {
+            var ajaxCall = $.ajax({
+                url: '@Url.Action("GetSalesReportByID")',
+                dataType: 'JSON',
+                traditional: true,
+                data: {
+                    paymentid: item.paymentid
+                }
+            }).then(function (data) {
+                // Save results in the correct position
+                allData[index] = data.map(function (result) {
+                    return {
+                        //PaymentID: result.PaymentID,
+                        date: result.date || '',
+                        patientname: result.patientname || '',
+                        ReferenceID: result.ReferenceID || '',
+                        PaymentMethod: result.PaymentMethod || '',
+                        Amount: result.Amount || '',
+                    };
+                });
+            }).catch(function () {
+                console.error(`Error fetching data.`);
+            });
+            ajaxPromises.push(ajaxCall);
+        });
+
+
+        Promise.all(ajaxPromises).then(function () {
+            var finalData = allData.flat();
+            var itemNumber = 0;
+            var tempHtml = '';
+
+            finalData.forEach(function (result) {
+                itemNumber++;
+                tempHtml += `
+                <tr>
+                    <td>${result.date}</td>
+                    <td>${result.patientname}</td>
+                    <td>${result.ReferenceID}</td>
+                    <td>${result.PaymentMethod}</td>
+                    <td>${result.Amount}</td>
+                </tr>`;
+            });
+
+            tableHtml += tempHtml;
+            tableHtml += `</tbody></table>`;
+
+            var printWindow = window.open('', '', 'height=600,width=800');
+            printWindow.document.write('<html><head>');
+            printWindow.document.write(styles);
+            printWindow.document.write('</head><body>');
+            printWindow.document.write('<div class="pdf-header">');
+            printWindow.document.write(logo);
+            printWindow.document.write(divTitle);
+            printWindow.document.write('</div>');
+
+            printWindow.document.write(tableHtml);
+            printWindow.document.write('</body></html>');
+            printWindow.document.close();
+
+            hideLoader();
+        });
+    }
+</script>

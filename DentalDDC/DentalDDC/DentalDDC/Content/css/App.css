@@ -1,0 +1,778 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&display=swap');
+
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+    font-family: 'Nunito', sans-serif;
+    font-size: 14px;
+    background-color: white;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+}
+
+.container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding-top: 60px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+/* HEADER */
+
+.header {
+    
+    position: fixed;
+    top: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px; /* Adjust padding as needed */
+    width: 100%;
+    box-sizing: border-box;
+    background-color: #fff; /* Ensure a solid background for visibility */
+    z-index: 1000; /* Keep the header on top of other content */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.034); /* Optional shadow for better visibility */
+}
+
+.logo {
+  width: 200px; 
+}
+
+.nav {
+  display: flex;
+  gap: 20px; 
+}
+
+    .nav a {
+        font-family: 'Nunito', sans-serif;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        color: #333;
+        font-size: 14px;
+        transform: none;
+    }
+
+        .nav a:hover {
+            color: #333;
+            font-size: 14px;
+            font-weight: bold;
+            transform: scale(1.0);
+        }
+
+.header-buttons {
+  display: flex;
+  gap: 15px; 
+}
+
+.login-btn,
+.appoint-btn, .appoint-main-btn, .search-btn {
+  font-family: 'Nunito', sans-serif;
+  padding: 10px 20px;
+  border-radius: 20px;
+  border: none;
+  font-size: 14px;
+  cursor:pointer;
+}
+
+.login-btn {
+  background-color: transparent;
+  color: #9cc473;
+  border: 2px solid #9cc473;
+  text-decoration: none;
+}
+
+.appoint-btn, .search-btn {
+  background-color: #9cc473;
+  color: white;
+  border: 2px solid #9cc473;
+}
+
+.login-btn:hover, .appoint-btn:hover, .search-btn:hover {
+  background-color: #bad69e;
+  color: white;
+  border: 2px solid #bad69e;
+}
+
+/* HERO SECTION */
+
+.hero-section {
+  margin-top: 40px;
+  padding: 0px 20px; /* Increase top and bottom padding */
+  height: 80vh; /* Set a height of 80% of the viewport height */
+  display: flex;
+  flex-direction: column;
+  justify-content: center; /* Center content vertically */
+  align-items: center; /* Center content horizontally */
+  background-color: #fff; /* Optional: Add a background color */
+}
+
+.hero-section h1 {
+  font-size: 35px;
+  font-weight: normal;
+  margin-bottom: 0px;
+}
+
+.emphasize {
+  font-style: italic;
+  font-weight: 600;
+}
+
+.hero-section h2 {
+  margin-top: 0;
+  font-size: 38px;
+  color: #333;
+  margin-bottom: 0px;
+} 
+
+.hero-section p {
+  font-size: 14px;
+  color: #666;
+  margin-top: 20px;
+  margin-bottom: 40px;
+  max-width: 600px;
+  margin-left: auto; 
+  margin-right: auto; 
+  font-weight: lighter;
+}
+
+.appoint-main-btn {
+  background-color: #9cc473;
+  color: white;
+  border: 2px solid #9cc473;
+  padding: 10px 30px;
+  border: none;
+  border-radius: 100px;
+  font-size: 15px;
+  cursor: pointer;
+  margin-top: 0px;
+}
+
+.appoint-main-btn:hover {
+  background-color: #bad69e;
+  color: white;
+  border: 2px solid #bad69e;
+  padding: 10px 30px;
+  border: none;
+  border-radius: 100px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+/* Happy Teeth Image */
+.happy-teeth {
+  display: flex;
+  justify-content: center;
+  margin-top: 0px;
+}
+
+.tooth {
+  width: 450px;
+  margin: 0 0px;
+}
+
+/* SERVICES SECTION */
+.extra-info-container {
+    margin: 0 auto;
+    text-align: left; 
+    max-width: 3000px; 
+    max-height: 3000px;
+    display: flex;
+    flex-direction: column;
+    background-color: #ffffff;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 40px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.extra-info-container h2, .service-detail-content h2 {
+  font-size: 18px;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 20px;
+}
+
+.services-wrapper {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    position: relative;
+    z-index: 1;
+}
+
+.services-header {
+    text-align: left;
+    margin-bottom: 20px;
+}
+
+
+.services-title {
+    margin-bottom: 10px;
+    margin-right: 40px;
+    margin-top: 20px;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.button-container {
+    flex: 1;
+    max-width: 400px;
+    background: white; 
+    padding: 10px;
+    margin-right: 20px;
+}
+
+.button-list-container {
+    overflow-y: auto; /* Enable vertical scrolling here */
+    max-height: 300px; /* Match the height limit with the child element */
+    padding-right: 10px; /* Space for the scrollbar */
+    box-sizing: content-box; 
+}
+
+.button-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    overflow: hidden; /* Remove scrolling from the child element */
+    padding-right: 0; /* Ensure no additional padding */
+}
+
+.button-text {
+    font-size: 16px;
+}
+
+.button {
+  display: flex;
+  justify-content: space-between; /* Align text and image to the ends */
+  align-items: center;
+  font-family: 'Nunito', sans-serif;
+  font-size: 14px;
+  padding: 10px 20px;
+  width: 320px;
+  background-color: white;
+  color: #9cc473;
+  border: 2px solid #9cc473;
+  border-radius: 30px;
+  cursor: pointer;
+  text-align: left;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.service-name {
+    font-size: 14px;
+}
+.button img.button-image {
+  max-width: 30px; /* Adjust as necessary */
+  height: auto; /* Maintain aspect ratio */
+  margin-left: 10px; /* Space between text and image */
+}
+.button:hover {
+  border-color: #bddf9c; /* Change border color on hover */
+}
+.button:hover,
+.button.active {
+  background-color: #bddf9c;
+  color: white;
+}
+
+.button:hover img.button-image {
+  filter: brightness(0) invert(1); /* Invert the image color on hover */
+}
+
+@media (max-width: 768px) {
+  .button-list {
+      flex-basis: 100%; /* Stacking on mobile */
+      max-height: none; /* Remove max height on mobile */
+  }
+}
+
+/* Service Detail */
+.service-detail {
+    flex: 2;
+    padding: 20px;
+    padding-left: 0;
+    background: white;
+}
+
+.service-detail-content {
+  display: flex; /* Use flexbox for layout */
+  align-items: flex-start; /* Align items at the start */
+  width: 100%;
+  margin-top: 25px; 
+  margin-left: 40px;/* Full width of the container */
+}
+
+.service-detail img.service-image {
+    width: 300px; /* Fixed width for uniform size */
+    height: auto; /* Fixed height for uniform size */
+    margin-right: 40px;
+    padding: 5px; /* Space between image and text */
+    background-color: #ffffff;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+}
+
+.service-detail .service-description {
+    font-size: 14px;
+    color: #333;
+    max-width: 340px; /* Ensure description does not exceed this width */
+    text-align: left; /* Align text to the left */
+}
+
+.service-detail .service-description h2 {
+  margin-bottom: 5px;
+}
+
+.service-detail .service-description p {
+  margin-top: 20px;
+  margin-right: 30px;
+  line-height: 1.6;
+  font-size: 14px;
+  font-weight: lighter;
+}
+
+    .service-detail .service-description label {
+        margin-bottom: 0;
+    }
+
+/* Price Styling */
+.service-detail .service-price {
+    margin-top: 0;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+.service-detail .price-value {
+  font-size: 14px; /* Slightly larger font */
+  color: #000000; /* Change text color for better contrast */
+  background-color: #f1f1f1; /* Set background to highlight the price */
+  padding: 5px 8px; /* Add padding for a badge effect */
+  border-radius: 100px; /* Rounded corners */
+  display: inline-block; /* Make it behave like a badge */
+  margin-top: 0; /* Adjust margin */
+  margin-left: 0;
+  font-weight: lighter;
+}
+
+/* Price Label */
+.service-detail .price-label {
+    font-size: 14px; /* Same size as price */
+    color: #666; /* Color for the price label */
+    margin-right: 3px; /* Space between label and price */
+    font-weight: 100;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .button-container {
+    flex-direction: column;
+  }
+
+  .button-list {
+    flex-basis: 100%;
+  }
+
+  .service-detail {
+    flex-basis: 100%;
+    padding: 10px; /* Reduce padding on mobile for better space usage */
+}
+  }
+
+/* WHY DDC SECTION */
+.why-ddc {
+  margin-top: 90px ; /* Center the section horizontally */
+  /*padding: 60px; *//* Add padding for spacing */
+  background-color: #ffffff; /* Light background for contrast */
+  border-radius: 10px; /* Rounded corners */
+  max-width: 1200px; /* Max width for the section */
+  position: relative; /* Allows for absolute positioning of images */
+  margin-bottom: 60px; /* Adjust as needed */
+  overflow: hidden; /* Ensures floating elements are cleared */
+  margin-right:auto;
+  margin-left:auto;
+}
+
+.why-ddc-content {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.image-gallery {
+  position: relative; /* Allows for absolute positioning of images */
+  flex: 1; /* Take up space on the left */
+}
+
+.abstract-image {
+  position: absolute; /* Absolute positioning */
+  border-radius: 10px; /* Rounded corners for images */
+  
+}
+
+.abstract-image:nth-of-type(1) {
+  box-shadow: 15px 15px 10px rgba(0, 0, 0, 0.1);
+  width: 200px; /* Fixed width for the first image */
+  top: 20px; /* Position from the top */
+  left: 140%; /* Position from the left */
+}
+
+.abstract-image:nth-of-type(2) {
+  box-shadow: 15px 15px 10px rgba(0, 0, 0, 0.1);
+  width: 200px; /* Fixed width for the second image */
+  top: 240px; /* Position from the top */
+  left: 140%; /* Position from the left */
+}
+
+.abstract-image:nth-of-type(3) {
+  box-shadow: 15px 15px 10px rgba(0, 0, 0, 0.1);
+  width: 250px; /* Fixed width for the third image */
+  top: 100px; /* Position from the top */
+  left: 45%; /* Position from the left */
+}
+
+.why-ddc-info {
+    flex: 2; /* Allow text content to take up more space */
+    padding-left: 420px; /* Add padding to the left for spacing */
+}
+
+.why-ddc-info h2 {
+  font-size: 2.5em; /* Font size for the header */
+  color: #333;
+  margin-bottom: 30px; /* Margin below the header */
+  text-align: left; /* Align text to the left */
+}
+
+why-ddc-info p {
+    margin-top: 10px;
+}
+
+.why-ddc-item {
+  margin-bottom: 30px; /* Margin between items */
+}
+
+    .why-ddc-item h3 {
+        font-size: 16px;
+        color: #333;
+        margin-bottom: 10px; /* Margin below section titles */
+        text-align: left; /* Align text to the left */
+        background-color: #f1f1f1; /* Set background to highlight the price */
+        padding: 8px 8px; /* Add padding for a badge effect */
+        border-radius: 100px; /* Rounded corners */
+        width: 320px;
+    }
+
+.why-ddc-item p {
+  font-size: 14px;
+  color: #666;
+  text-align: left;
+}
+
+/* DENTISTS SECTION */
+.dentists {
+  text-align: center;
+  padding: 50px 20px;
+  background-color: #ffffff;
+}
+
+.dentists h1 {
+  font-size: 35px;
+  font-weight: normal;
+  margin-bottom: 30px;
+}
+
+.dentist-panels {
+    display: flex;
+    justify-content: center;
+    gap: 40px; /* Space between the two panels */
+    flex-wrap: wrap; /* Ensures it adjusts for mobile */
+}
+
+.panel {
+    padding: 30px;
+    width: 300px; /* Adjust as needed */
+    background-color: #ffffff;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    justify-content: center;
+}
+
+.panel img {
+  width: 100%;
+  max-width: 200px;
+  height: auto;
+  margin-bottom: 15px;
+}
+
+.panel h3 {
+  margin-top: 20px;
+  font-size: 16px;
+  font-weight: bold;
+  margin-bottom: 10px;
+  text-align: left;
+  margin-left: 15px;
+}
+
+.panel p {
+  font-size: 14px;
+  color: #666;
+  text-align: left;
+  margin: 5px 0;
+  margin-left: 15px;
+}
+
+.panel p i, .footer-column p i, .footer-column a i, .clinic-schedule li i {
+    margin-right: 8px;
+}
+
+/* CONTACT US SECTION */
+.contact-us {
+  padding: 40px;
+}
+
+.contact-us h1 {
+  text-align: center;
+  margin-bottom: 40px;
+  font-size: 35px;
+  color: #333;
+}
+
+.contact-container {
+  display: flex;
+  flex-wrap: wrap;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+}
+
+ .contact-map {
+  margin-left: 0;
+  padding: 20px;
+  background-color: white;
+  height: 100%;
+}
+
+ .contact-map p {
+     margin-top: 10px;
+ }
+
+ .contact-map p:hover {
+        color: #bad69e;
+    }   
+
+.contact-map img {
+    transition: opacity 0.3s ease; 
+}
+
+.contact-map img:hover {
+    opacity: 50%;
+}
+
+.clinic-schedule {
+    list-style: none; /* Remove default bullet points */
+    padding: 0; /* Remove default padding */
+    margin: 0; /* Remove default margin */
+    font-size: 14px; /* Adjust font size */
+    color: #333; /* Match text color with footer style */
+}
+
+    .clinic-schedule li {
+        margin-bottom: 10px; /* Add space between schedule items */
+    }
+
+
+.contact-form{
+  
+  padding: 40px;
+  background-color: white;
+  height: 100%;
+  width: auto;
+  margin-right: 0;
+}
+.contact-form form {
+  display: flex;
+  flex-direction: column;
+  
+}
+
+    .contact-form h2 {
+        font-size: 16px;
+        font-weight: bold;
+        margin-bottom: 10px;
+    }
+
+
+.form-group {
+  display: flex;
+  align-items: center; /* Vertically center label and input */
+  margin-bottom: 15px;
+}
+
+.form-group label {
+  width: 80px; /* Set width for label */
+  margin-right: 0px; /* Spacing between label and input */
+  text-align: left; /* Right-align the label to be close to the input */
+}
+
+.form-group input, .form-group textarea {
+  flex-grow: 1;
+  padding: 12px;
+  width: fit-content;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  box-sizing: border-box;
+  margin-left: 0px;
+}
+
+.form-group input:focus, .form-group textarea:focus {
+    border-color: #9cc473;
+  outline: none;
+}
+
+.form-group input {
+  height: 30px; 
+}
+
+.form-group textarea {
+  height: 150px; 
+  resize: none;
+}
+
+.contact-submit-btn {
+  background-color: #9cc473;
+  color: white;
+  border: 2px solid #9cc473;
+  padding: 10px 15px;
+  cursor: pointer;
+  border-radius: 20px;
+  margin-top: 10px;
+}
+
+.contact-submit-btn:hover {
+  background-color: transparent;
+  border: 2px solid #9cc473;
+  color:#9cc473;
+}
+
+
+.contact-map, .clinic-schedule {
+  margin-top: 0px;
+  
+}
+
+.map-image {
+  width: 500px;
+  height: auto;
+  border-radius: 8px;
+}
+
+.clinic-schedule ul {
+  list-style-type: none;
+  padding: 0;
+}
+
+
+/* Add media queries to handle large screens */
+@media (min-width: 768px) {
+  .contact-container {
+    flex-direction: row; /* Side-by-side layout for larger screens */
+    /*justify-content: space-between;*/
+  }
+  .contact-form, .contact-map, .clinic-schedule {
+    flex: 1;
+    max-width: 500px;
+  }
+}
+
+/* FOOTER SECTION */
+
+#contact-us {
+    margin-bottom: 20px; /* Add space before footer */
+}
+
+.footer {
+    display: grid;
+    grid-template-columns: repeat(3, 0.5fr);
+    gap: 0px;
+    background-color: #f4f4f4;
+    padding: 10px;
+    width: 100%;
+    position: relative;
+    box-sizing: border-box;
+    justify-content: center;
+    align-items: center;
+}
+
+.footer-column {
+    padding: 10px;
+    margin-top: 20px;
+    margin: 0 auto;
+    text-align: left;
+
+    display: flex;
+    flex-flow: column wrap;
+    height: 230px;
+    
+}
+
+.footer-column img {
+   width: 100px;
+   display: block;
+   margin: 0 auto;
+}
+
+.footer-column h4,
+.footer-column a,
+.footer-column p {
+    width: fit-content;
+}
+
+.footer-column h4 {
+    font-size: 16px;
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+.footer-column a {
+    display: block;
+    color: #333;
+    text-decoration: none;
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+    .footer-column p {
+        font-size: 14px;
+    }
+
+    .footer-column a:hover {
+        color: #bad69e;
+    }
+
+.footer .social-icons img {
+    width: 24px;
+    margin-right: 10px;
+}
+
+.footer-bottom {
+    grid-column: span 3;
+    text-align: center;
+    padding: 10px 0;
+    margin-top: 20px;
+    border-top: 1px solid #555; /* Subtle divider */
+    width: 80%; /* Reduce width of the entire divider */
+    margin-left: auto; /* Center the divider */
+    margin-right: auto;
+    margin-bottom: 40px;
+}

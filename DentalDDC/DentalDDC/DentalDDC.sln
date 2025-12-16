@@ -1,0 +1,40 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.12.35707.178
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DentalDDC.Core", "DentalDDC.Core\DentalDDC.Core.csproj", "{00198630-F005-457E-A3EE-797238349B62}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DentalDDC.Library", "DentalDDC.Library\DentalDDC.Library.csproj", "{83576BE1-A675-4B1B-81B9-B29EC241BEC6}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DentalDDC.Model", "DentalDDC.Model\DentalDDC.Model.csproj", "{B1AF86A7-0B15-472D-88B9-08EB7BFD066D}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DentalDDC", "DentalDDC\DentalDDC.csproj", "{F0065167-256B-4DA7-8E12-527ACC923A5E}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{00198630-F005-457E-A3EE-797238349B62}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{00198630-F005-457E-A3EE-797238349B62}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{00198630-F005-457E-A3EE-797238349B62}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{00198630-F005-457E-A3EE-797238349B62}.Release|Any CPU.Build.0 = Release|Any CPU
+		{83576BE1-A675-4B1B-81B9-B29EC241BEC6}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{83576BE1-A675-4B1B-81B9-B29EC241BEC6}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{83576BE1-A675-4B1B-81B9-B29EC241BEC6}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{83576BE1-A675-4B1B-81B9-B29EC241BEC6}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B1AF86A7-0B15-472D-88B9-08EB7BFD066D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B1AF86A7-0B15-472D-88B9-08EB7BFD066D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B1AF86A7-0B15-472D-88B9-08EB7BFD066D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B1AF86A7-0B15-472D-88B9-08EB7BFD066D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F0065167-256B-4DA7-8E12-527ACC923A5E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F0065167-256B-4DA7-8E12-527ACC923A5E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F0065167-256B-4DA7-8E12-527ACC923A5E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F0065167-256B-4DA7-8E12-527ACC923A5E}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

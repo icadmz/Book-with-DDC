@@ -1,0 +1,213 @@
+﻿@{
+    ViewBag.Title = "Login";
+    ViewBag.HideHeader = true;
+
+}
+
+<environment>
+    <link rel="stylesheet" href="~/Content/CSS/Login.css" />
+</environment>
+
+<main>
+
+    <div class="login-page">
+        <div class="left-columnp">
+            <div class="backhome-container">
+                <a href="javascript:history.back()" class="back-button"><i class="bi bi-arrow-left-circle-fill"></i></a>
+                <a href=".." class="home-button"><i class="bi bi-house-fill"></i></a>
+            </div>
+            <img src="~/Content/assets/signage.jpg" alt="Side" class="side-image" />
+        </div>
+        <div class="right-columnp">
+            <form>
+                <div class="login-header">
+                    <img src="~/Content/assets/logo.png" alt="Logo" class="login-logo" />
+                </div>
+                <h1><strong>Log in</strong></h1>
+                <div class="login-input-grp">
+                    <input type="text" id="txtEmail" placeholder="Email Address" required />
+                </div>
+                <div class="login-input-grp">
+                    <input type="password" id="txtPassword" placeholder="Password" required />
+                </div>
+                <div class="checkbox-container">
+                    <input type="checkbox" id="remember-me" class="remember-me-checkbox" />
+                    <label htmlFor="remember-me" class="remember-me-label">Remember Me</label>
+                    <a href="#" class="forgot-password" onclick="showModalForgot();"><strong>Forgot Password?</strong></a>
+                </div>
+
+                <button id="btnSubmit" title="Submit" class="login-button" type="button" onclick="login();">Log In</button>
+
+            </form>
+            <div class="login-footerp">
+                <a href="../Home/SignUp">Don't have an account? <strong>Create New</strong></a>
+                <button class="next-button"><i class="bi bi-chevron-right"></i></button>
+            </div>
+        </div>
+    </div>
+</main>
+
+<div class="modal-overlay" id="modalOverlay" style="display: none;"></div>
+<div class="modal" tabindex="-1" role="dialog" id="modalForgot" data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Forgot Password</h5>
+                <button type="button" class="btn btn-close" data-bs-dismiss="modal" aria-label="Close" onclick="closeModal('forgot');">
+                </button>
+            </div>
+            <div class="modal-body">
+                <p>Please enter your email to receive an OTP for resetting your password.</p>
+                <input type="text" id="txtEmail2" placeholder="Input your email address" required /> <br />
+                <input type="password" id="txtPassword2" placeholder="Password" style="width:100%" required disabled="disabled" /><br />
+                <input id="txtConfirm2" type="password" placeholder="Confirm Password" style="width:100%" required disabled="disabled" />
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" id="btnSendOTP" onclick="validateForm('sendOTP');">Send OTP</button>
+                <button type="button" class="btn btn-primary" id="btnChangePass" onclick="validateForm('changePass');" disabled="disabled">Change Password</button>
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" onclick="closeModal('forgot');">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript">
+    $(document).ready(function () {
+        hideLoader();
+    });
+
+    $(document).on("hidden.bs.modal", "#modalForgot", function () {
+        $("#modalOverlay").fadeOut();
+    });
+
+    $(document).on("hidden.bs.modal", "#modalOTP", function () {
+        $("#modalOverlay").fadeOut();
+    });
+
+    function login() {
+
+        if ($('#txtEmail').val() == '' || $('#txtPassword').val() == '') {
+            alert('All fields are required.')
+        }
+
+        else {
+
+            $.ajax({
+                url: '../Home/LoginUser',
+                type: 'POST',
+                data: {
+                    email: $('#txtEmail').val(),
+                    password: $('#txtPassword').val()
+
+                },
+                success: function (result) {
+                    if (result.success) {
+                        if (result.error != "Admin") {
+                            window.location.assign("../Patient/PatientDashboard");
+                            return false;
+                        }
+                        else {
+                            window.location.assign("../Admin/AdminDashboard");
+                            return false;
+                        }
+
+                    }
+                    else {
+                        alert(result.error);
+                    }
+                }
+
+            });
+        }
+
+    }
+
+    function showModalForgot() {
+
+        $('#modalForgot').modal('show');
+        $("#modalOverlay").fadeIn();
+    }
+
+    function validateForm(type) {
+        if ($('#txtEmail2').val() == '') {
+            alert("All fields are required.")
+        } if (type == "sendOTP") { // --> send OTP will check if email exists then send OTP
+            $('#btnSendOTP').prop('disabled', true);
+
+            // --> check if email exists
+            // --> save the email address to session
+            $.ajax({
+                url: '../Home/CheckEmail',
+                type: 'POST',
+                data: {
+                    email: $('#txtEmail2').val()
+                },
+                success: function (result) {
+                    if (result.success) {// --> if exists
+                        showModalOTP('forgot', $('#txtEmail2').val()); // --> for forgot pass
+
+                    }
+                    else {
+                        alert(result.error);
+                    }
+                }
+
+            });
+        }
+        else if (type == "changePass") { // --> change pass
+            if ($('#txtPassword2').val() == '' || $('#txtConfirm2').val() == '') {
+                alert("All fields are required.")
+            }
+            else if ($('#txtPassword2').val() != $('#txtConfirm2').val()) {
+                alert("Password doesn't match.")
+            }
+            else {
+                $.ajax({
+                    url: '../Home/SubmitForgot',
+                    type: 'POST',
+                    data: {
+                        email: $('#txtEmail2').val(),
+                        password: $('#txtPassword2').val()
+                    },
+                    success: function (result) {
+                        if (result.success) {// --> if exists
+                            alert("Change Password Successful.  You may now try to login.");
+                            window.location.assign("../Home/Login");
+                            return false;
+                        }
+                        else {
+                            alert(result.error);
+                        }
+                    }
+
+                });
+            }
+        }
+        else {
+
+        }
+    }
+
+    function submitUser(type) {
+
+        $.ajax({
+            url: '../Home/SubmitForgot',
+            type: 'POST',
+            data: {
+                email: $('#txtEmail2').val(),
+                password: $('#txtPassword2').val()
+
+            },
+            success: function (result) {
+                if (result.success) {
+                    alert("Successfully sign up");
+                    window.location.assign("../Home/Login");
+                    return false;
+                }
+                else {
+                    alert(result.error);
+                }
+            }
+        });
+    }
+</script>

@@ -1,0 +1,1048 @@
+﻿@{
+    ViewBag.Title = "Patient Appointments";
+    Layout = "~/Views/Shared/_Layout2.cshtml";
+}
+
+<environment>
+    <link rel="stylesheet" href="~/Content/CSS/Appointments.css" />
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css">
+</environment>
+
+<style>
+    .inline-label {
+        display: grid;
+        grid-template-columns: auto auto;
+        align-items: center;
+    }
+
+        .inline-label label {
+            margin-right: 10px;
+        }
+</style>
+
+<div class="appointments-page">
+    <div class="appointments-content">
+        <div class="header-icon-title">
+            <i class="bi bi-calendar-check"></i>
+            <h1>Appointments</h1>
+        </div>
+
+        <!-- Filters Section -->
+        <!--<div class="date-filters">
+            <label for="fromDate">From</label>
+            <input type="date" id="fromDate" class="filter-input" />
+
+            <label for="untilDate">Until</label>
+            <input type="date" id="untilDate" class="filter-input" />-->
+
+            <!-- Apply Filter Button -->
+            <!--<button class="btn btn-secondary" id="applyFilter">Apply Filter</button>
+            <div id="extractButtonContainer"></div>
+        </div>-->
+
+        <!-- Appointments Table -->
+        <table id="tblAppointments" class="display" style="width:100%">
+            <thead>
+                <tr>
+                    <th></th>
+                    <th>Action</th>
+                    @*<th>ID</th>*@
+                    <th>Patient</th>
+                    <th>Doctor</th>
+                    @*<th>Service</th>*@
+                    @*<th>Duration</th>*@
+                    <th>Start Time</th>
+                    <th>End Time</th>
+                    <th>Status</th>
+                    <th>Check In</th>
+                    <th>Check Out</th>
+                    <th>Amount</th>
+                    <th>Payment</th>
+                </tr>
+            </thead>
+            <tfoot>
+                <tr>
+                    <th></th>
+                    <th>Action</th>
+                    @*<th>ID</th>*@
+                    <th>Patient</th>
+                    <th>Doctor</th>
+                    @*<th>Service</th>*@
+                    @*<th>Duration</th>*@
+                    <th>Start Time</th>
+                    <th>End Time</th>
+                    <th>Status</th>
+                    <th>Check In</th>
+                    <th>Check Out</th>
+                    <th>Amount</th>
+                    <th>Payment</th>
+                </tr>
+            </tfoot>
+        </table>
+    </div>
+</div>
+
+<!-- Cancel Confirmation Modal -->
+<div id="cancelModal" class="modal">
+    <div class="modal-content">
+        <p>Are you sure you want to cancel this appointment?</p>
+        <button class="modal-button yes" onclick="cancelAppointment()">Yes</button>
+        <button class="modal-button no" onclick="closeModal()">No</button>
+    </div>
+</div>
+
+<!-- Edit Appointment Modal -->
+<div class="modal-overlay" id="modalOverlay" style="display: none;"></div>
+<div class="modal fade" id="modalAppoint" tabindex="-1" aria-labelledby="modalAppointLabel" aria-hidden="true" data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content" style="min-height: 500px;">
+            <!-- Fixed Height -->
+            <div class="modal-header">
+                <h5 class="modal-title"><i class="bi bi-plus-circle-fill"></i> Edit Appointment</h5>
+                <button type="button" class="btn-close" onclick="closeModal('appoint');"></button>
+            </div>
+            <div class="modal-body">
+                <div class="col-lg-12">
+                    <div class="row">
+                        <!-- Left Column: Dentist & Status -->
+                        <div class="col-lg-6">
+                            <div class="mb-3">
+                                <label class="form-label d-block text-start">Dentist</label>
+                                <label id="lblDentist" class="form-control text-start" disabled></label>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label d-block text-start" for="txtCheckIn">Check In</label>
+                                <input type="time" class="form-control" id="txtCheckIn" />
+                            </div>
+                        </div>
+
+                        <!-- Right Column: Check-in & Check-out -->
+                        <div class="col-lg-6">
+                            <div class="mb-3">
+                                <label class="form-label d-block text-start" for="ddStatus">Status</label>
+                                <select id="ddStatus" class="form-control" required onchange="statusChange()">
+                                    <option value="">Select a status</option>
+                                    <option value="Confirmed">Confirmed</option>
+                                    <option value="Checked In">Checked In</option>
+                                    <option value="Canceled">Canceled</option>
+                                    <option value="NoShow">No Show</option>
+                                    <option value="Complete">Complete</option>
+                                    <option value="Installment">Installment</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label d-block text-start" for="txtCheckOut">Check Out</label>
+                                <input type="time" class="form-control" id="txtCheckOut" />
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Services & Payment Section (Hidden Initially) -->
+                    <div id="pmComplete" style="display: none;" class="mt-4">
+                        <div class="row">
+                            <!-- Left Column: Services Table -->
+                            <div class="col-lg-12" id="pmServices">
+                                <label class="form-label d-block text-start">Services</label>
+                                <table id="tblServices" class="table table-striped table-bordered compact nowrap" style="width:100%">
+                                    <thead>
+                                        <tr>
+                                            <th>ID</th>
+                                            <th>Service</th>
+                                            <th>Price</th>
+                                            <th>No of Teeth</th>
+                                        </tr>
+                                    </thead>
+                                </table>
+                                <div class="text-end">
+                                    <button type="button" class="btn btn-primary mt-3" id="btnCompute">Compute Services</button>
+                                </div>
+                            </div>
+
+                            <!-- Right Column: Payment Details -->
+                            <div class="col-lg-12 mt-4" id="divPaymentFields">
+
+                                <div class="mb-3">
+                                    <label class="form-label d-block text-start">Total Amount <i>(- Reservation Fee)</i></label>
+                                    <label id="lblAmount" class="form-control text-start"></label>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label d-block text-start" for="ddDiscount">Discount (6%)</label>
+                                    <select id="ddDiscount" class="form-control" onchange="discountChange()">
+                                        <option value="">Select discount</option>
+                                        <option value="No">None</option>
+                                        <option value="Yes">PWD / Senior </option>
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label d-block text-start" for="ddPaymentMethod">Payment Method</label>
+                                    <select id="ddPaymentMethod" class="form-control" onchange="pmChange()" required>
+                                        <option value="">Select payment method</option>
+                                        <option value="Cash">Cash / Bank Transfer</option>
+                                        <option value="Online">GCash / Maya </option>
+                                        <option value="Installment">Cash Installment </option>
+                                    </select>
+                                </div>
+
+                                <!-- Cash Payment Section (Hidden Initially) -->
+                                <div id="pmcash" style="display:none">
+                                    <div class="mb-3">
+                                        <label class="form-label d-block text-start" for="txtAmtReceived">Amount Received</label>
+                                        <input type="text" class="form-control" id="txtAmtReceived" placeholder="Type amount received and enter..." required />
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label d-block text-start">Change/Balance</label>
+                                        <label id="lblChange" class="form-control text-start"></label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                </div>
+            <!-- Modal Footer -->
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" onclick="submitAppoint(); ">Submit</button>
+                <button type="button" class="btn btn-secondary" onclick="closeModal('appoint');clearAppointmentFields(); ">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+@*<div class="modal" tabindex="-1" role="dialog" id="modalCC" data-backdrop="static" data-keyboard="false">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Credit Card Details</h5>
+                    <button type="button" class="btn btn-close" data-dismiss="modal" aria-label="Close" onclick="closeModal('cc');">
+                    </button>
+                </div>
+                <div class="modal-body" style="text-align: left">
+                    <div id="payment_options">
+                        <form class="row ms-form-group" id="card-form">
+                            <div>
+                                <label for="card-number">Card Number</label>
+                                <div class="div_input" type="text" id="card-number"></div>
+                            </div>
+                            <div class="col-md mb-2">
+                                <label for="expiration-date">Expiration Date</label>
+                                <div id="expiration-date" class="div_input"></div>
+                            </div>
+                            <div class="col-md mb-2">
+                                <label for="cvv">Security Code</label>
+                                <div id="cvv" class="div_input"></div>
+                            </div>
+                            <div>
+                                <label for="email">Email</label>
+                                <input placeholder="username@email.com" type="email" id="email" class="div_input" required>
+                            </div>
+
+                        </form>
+                        <hr><hr>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" id="btnCCSubmit" onclick="submitPayment();">Submit</button>
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal" onclick="closeModal('cc');">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>*@
+
+<!-- Payment Appointment Modal -->
+@*<div class="modal" tabindex="-1" role="dialog" id="modalPayment" data-backdrop="static" data-keyboard="false">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="bi bi-plus-circle-fill"></i>Payment</h5>
+                    <button type="button" class="btn btn-close" data-dismiss="modal" aria-label="Close" onclick="closeModal('appoint');">
+                    </button>
+                </div>
+                <div class="row">
+                    <div class="d-flex justify-content-between align-items-center col-sm">
+                        <label for="appointId">Appointment ID:</label>
+                        <input type="text" id="appointId" class="form-control" readonly>
+                    </div>
+
+                    <div class="d-flex justify-content-between align-items-center col-sm">
+                        <label for="patientName">Patient Name:</label>
+                        <input type="text" id="patientName" class="form-control" readonly>
+                    </div>
+
+                    <div class="d-flex justify-content-between align-items-center col-sm">
+                        <label for="ddStatus">Status</label>
+                        <select id="ddStatus" name="Status" class="form-control compact-input profile-input" required>
+                            <option value="Confirmed">Confirmed</option>
+                            <option value="Canceled">Canceled</option>
+                            <option value="NoShow">No Show</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="txtPaymentMethod">Payment Method</label>
+                        <select id="txtPaymentMethod" name="PaymentMethod" class="form-control compact-input profile-input" required>
+                            <option value="">Select payment method</option>
+                            <option value="Cash">Cash</option>
+                            <option value="GCash">GCash</option>
+                            <option value="CC">Credit Card</option>
+                            <option value="BankTransfer">Bank Transfer (BPI)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" onclick="submitAppoint();">Paid</button>
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal" onclick="closeModal('appoint');">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>*@
+<!--end-->
+
+
+<input type="hidden" id="hdnID" />
+<input type="hidden" id="hdnServiceID" />
+
+<script>
+    $(document).ready(function () {
+
+        // try lang if gagana outside the table pero di gumana haha 
+        $('#applyFilter').on('click', function () {
+            var fromDate = new Date($('#fromDate').val());
+            var untilDate = new Date($('#untilDate').val());
+
+            table.rows().every(function () {
+                var rowData = this.data();
+                var startDate = new Date(rowData.StartDate);
+                var endDate = new Date(rowData.EndDate);
+
+                if (startDate >= fromDate && endDate <= untilDate) {
+                    $(this.node()).show();
+                } else {
+                    $(this.node()).hide();
+                }
+            });
+        });
+
+        showLoader();
+          var paymentstatus = '@DentalDDC.Library.Security.AppState.CurrentState.paymentstatus';
+          var referenceid = '@DentalDDC.Library.Security.AppState.CurrentState.referenceid';
+
+
+        retrievePayMongo(referenceid, "payment");  //-> retrieve Paymongo details\
+
+        getAppointments();
+
+    });
+
+    $(document).on("hidden.bs.modal", "#modalAppoint", function () {
+        $("#modalOverlay").fadeOut();
+    });
+
+        function pmChange() {
+
+            if ($('#ddPaymentMethod').val() == "Cash" || $('#ddPaymentMethod').val() == "Installment") {
+                document.getElementById("pmcash").style.display = "block";
+
+            }
+            else {
+                document.getElementById("pmcash").style.display = "none";
+            }
+    }
+    function statusChange() {
+
+        if ($('#ddStatus').val() == "Complete" || $('#ddStatus').val() == "Installment") {
+            document.getElementById("pmComplete").style.display = "block";
+            document.getElementById("pmServices").style.display = "block";
+        }
+        //else if ($('#ddStatus').val() == "Installment")
+        //{
+        //    document.getElementById("pmComplete").style.display = "block";
+        //    document.getElementById("pmServices").style.display = "none";
+
+        //}
+        else {
+            document.getElementById("pmComplete").style.display = "none";
+            document.getElementById("pmServices").style.display = "none";
+        }
+    }
+
+    function discountChange() {
+        var totalAmount = $('#lblAmount').text();
+        var service
+
+        if ($('#ddDiscount').val() == "Yes") {
+            totalAmount = totalAmount - (totalAmount * 0.06);
+        }
+        else {
+            totalAmount = totalAmount;
+        }
+        $('#lblAmount').text(totalAmount);
+
+        if (totalAmount < 20000) { 
+            $("#ddPaymentMethod option[value='Installment']").hide();
+        }
+        else {
+            $("#ddPaymentMethod option[value='Installment']").show();
+        }
+    }
+
+    function getServices() {
+        $('#tblServices').DataTable().destroy();
+
+        var table = $('#tblServices').DataTable({
+            "orderCellsTop": true,
+            "fixedHeader": true,
+            "ajax": {
+                'url': '@Url.Action("GetServicesAppoint")',
+                'dataSrc': ''
+            },
+            "columns": [
+                {  "data": "serviceid" },
+                { "data": "title" },
+                { "data": "price" },
+                { "data": "teethno" }
+            ],
+            /*"order": [[1, 'asc']],*/
+            "scrollX": true,
+            "autoWidth": false,
+            "bPaginate": false,
+            "bFilter": false,
+            "bInfo": false,
+            "initComplete": function () {
+                $('#modalAppoint').on('shown.bs.modal'), function (e) {
+                    $($.fn.dataTable.tables(true)).DataTable().columns.adjust();
+                }
+            }
+        });
+
+        $('#modalAppoint').on('shown.bs.collapse', function () {
+            $($.fn.dataTable.tables(true)).DataTable()
+                .columns.adjust();
+        });
+
+        $('#btnCompute').on('click', function (e) {
+            e.preventDefault();
+
+            var total = 0;
+            var total2 = 0; //--> total - res fee
+            var serviceIDs = "";
+            table.rows().every(function (rowIdx, tableLoop, rowLoop) {
+                // Get the textbox value in the last column of each row
+                var Row = this.data();
+                var noOfTeeth = parseInt(this.cell(rowIdx, 3).node().querySelector('input').value);
+                var price = parseInt(Row.price);
+
+                if (noOfTeeth > 0 && noOfTeeth!="NaN")  //--> check this.. should display amount
+                {
+                    total = total + (noOfTeeth * price);
+                    serviceIDs = serviceIDs + "," + Row.serviceid;
+                }
+            });
+            $('#hdnServiceID').val(serviceIDs.trim(','));
+            total2 = total - 500; //--> total - res fee
+            if (total == 0) {
+                alert("No services selected.")
+            } else {
+                $('#lblAmount').text(total2);
+            }
+
+            if (total2 < 20000) {
+                $("#ddPaymentMethod option[value='Installment']").hide();
+            }
+            else {
+                $("#ddPaymentMethod option[value='Installment']").show();
+            }
+        });
+
+        $('#txtAmtReceived').keyup(function (e) {
+            if (e.keyCode == 13) {
+                var change = 0;
+                if (parseInt($('#txtAmtReceived').val()) < parseInt($('#lblAmount').text()) && $('#ddPaymentMethod').val() == "Cash") { //--> if straight cash
+                    alert("Amount received should be bigger than the amount to be paid.")
+                }
+                {
+                    change = parseInt($('#txtAmtReceived').val()) - parseInt($('#lblAmount').text());
+                }
+                $('#lblChange').text(change);
+            }
+        });
+    }
+
+
+    //-> put data from DB to modal/textbox/dropdown
+    function editAppoint(appointmentID) {
+        var appoint = appointmentID;
+        $('#hdnID').val(appointmentID); //--> save for future use
+        $.ajax({
+            url: '../Shared/GetAppointmentsByID',
+            datatype: 'JSON',
+            data: { appointmentID: appointmentID },
+            success: function (data) {
+                $.each(data, function (i, result) {
+
+                    $('#lblDentist').text(result.doctorname);
+                    $('#ddService').val(result.serviceid);
+                    $('#ddStatus').val(result.status);
+                    $('#txtPaymentMethod').val(result.PaymentMethod);
+                    $('#txtDate').val(formatDate(result.StartDate));
+
+                    if (result.status == "Installment") {
+                        document.getElementById("pmComplete").style.display = "block";
+                        document.getElementById("pmServices").style.display = "none";
+                    }
+
+                    $('#lblAmount').text(result.balance);
+                   
+                })
+            }
+
+        });
+
+        $("#modalOverlay").fadeIn();
+
+        //if ($('#ddStatus').val() == "Installment") {
+        //    document.getElementById("pmComplete").style.display = "block";
+        //    document.getElementById("pmServices").style.display = "none";
+        //}
+        $('#modalAppoint').modal('show');
+        getServices();
+    }
+
+    function updateAppoint(appointmentID, status) {
+        if ($('#ddStatus').val() == "Checked In") { //--> checked in
+            if (confirm("Are you sure you want to " + status.toUpperCase() + " this appointment?") == true) {
+                //cancelAppoinment -> change status to cancel
+                $.ajax({
+                    url: '../Shared/UpdateAppointment',
+                    type: 'POST',
+                    data: {
+                        appointmentid: appointmentID,
+                        status: status
+
+                    },
+                    success: function (result) {
+                        if (result.success) {
+                            hideLoader();
+                            clearAppointmentFields();
+                            $('#modalAppoint').modal('hide');
+                            alert("Appointment is now " + status + ".")
+                            getAppointments();
+                            
+                        } else {
+                            alert(result.error);
+                        }
+                    }
+                });
+
+            } else {
+                $('#modalAppoint').modal('hide');
+            }
+
+        }
+        else {//--> canceled, no show
+            if (confirm("Are you sure you want to " + status.toUpperCase() + " this appointment?\nThe 500 pesos reservation free is NON-REFUNDABLE.") == true) {
+                //cancelAppoinment -> change status to cancel
+                $.ajax({
+                    url: '../Shared/UpdateAppointment',
+                    type: 'POST',
+                    data: {
+                        appointmentid: appointmentID,
+                        status: status
+
+                    },
+                    success: function (result) {
+                        if (result.success) {
+                            hideLoader();
+                            clearAppointmentFields();
+                            $('#modalAppoint').modal('hide');
+                            alert("Appointment is now " + status + ".")
+                            getAppointments();
+
+                        } else {
+                            alert(result.error);
+                        }
+                    }
+                });
+
+            } else {
+                $('#modalAppoint').modal('hide');
+            }
+        }
+    }
+
+        
+
+
+    function paymentAppoint(appointmentID, patientName) {
+        console.log("Appointment ID:", appointmentID); // Debugging
+        console.log("Patient Name:", patientName);
+
+        $('#appointId').val(appointmentID);
+        $('#hdnID').val(appointmentID);
+        $('#patientName').val(patientName);
+
+        $.ajax({
+            url: '../Shared/GetAppointmentsByID',
+            type: 'GET',
+            dataType: 'JSON',
+            data: { appointmentID: appointmentID },
+            success: function (data) {
+                if (data) {
+                    if (data.PatientName) {
+                        $('#patientName').val(data.patientName);
+                    }
+                    $('#ddStatus').val(data.Status);
+                    $('#ddPaymentMethod').val(data.PaymentMethod);
+                }
+            },
+            error: function () {
+                alert("Error fetching appointment details.");
+            }
+        });
+
+
+        $('#modalPayment').modal('show');
+    }
+
+    //--> installment is not allowed in online
+    function goToPaymongoByAppointmentID( amount, description, remarks, appointmentid, checkin, checkout) {  
+    const settings = {
+        async: true,
+        crossDomain: true,
+        url: 'https://api.paymongo.com/v1/checkout_sessions',
+        method: 'POST',
+        headers: {
+            accept: 'application/json',
+            'Content-Type': 'application/json',
+            authorization: 'Basic c2tfdGVzdF90R0tSdDFOWHY0cVAydHkyTDQ3a1htbWQ6'
+        },
+        processData: false,
+        data: '{"data":{"attributes":{"send_email_receipt":true,"show_description":true,"show_line_items":true,"line_items":[{"currency":"PHP","amount":' + amount +'00,"name":"Appointment","quantity":1}],"payment_method_types":["qrph","card","gcash","paymaya","brankas_bdo"],"success_url":"http://bookwithddc-001-site1.ktempurl.com/Shared/Appointments","description":"Reservation"}}}'
+        };
+
+
+    $.ajax(settings).done(res => {
+        console.log(res);
+
+         //--> save payment link
+           $.ajax({
+                   url: '../Patient/SubmitPaymentByOnline',
+                   type: 'POST',
+                   data: {
+                       userid: @DentalDDC.Library.Security.AppState.CurrentState.userid,
+                       amount: amount,
+                      appointmentid: appointmentid,
+                       referenceid: res.data.id,
+                       status: res.data.attributes.status,
+                       checkin: checkin,
+                       checkout: checkout,
+                       serviceid: $('#hdnServiceID').val()
+
+                   },
+                   success: function (result) {
+                       if (result.success) {
+                           clearAppointmentFields();
+                           //direct to page where retrieve a link
+                           window.open(res.data.attributes.checkout_url, '_blank');
+                       } else {
+                           alert(result.error);
+                       }
+                   }
+               });
+
+    });
+}
+
+    //--> submit the form to controller
+    function submitAppoint() {
+       
+
+
+        if ($('#ddStatus').val() == "Canceled") {
+            showLoader();
+            updateAppoint($('#hdnID').val(), "Canceled");
+        }
+        else if ($('#ddStatus').val() == "NoShow") {
+            showLoader();
+            updateAppoint($('#hdnID').val(), "NoShow");
+        }
+        else if ($('#ddStatus').val() == "Checked In") {
+            showLoader();
+            updateAppoint($('#hdnID').val(), "Checked In");
+        }
+        else {
+
+            if ($('#ddPaymentMethod').val() == "Online") {
+
+                goToPaymongoByAppointmentID($('#lblAmount').text(), "Payment for Service", "", $('#hdnID').val(), $('#txtCheckIn').val(), $('#txtCheckOut').val(), $('#ddService').val())
+            }
+            else {
+                if ($('#lblAmount').text() == "" || parseInt($('#lblAmount').val()) == 0) {
+                    alert("No Services selected.");
+                }
+                else if ($('#ddPaymentMethod').val() == "Cash" && ($('#txtAmtReceived').val() == "" || parseInt($('#txtAmtReceived').val()) == 0)) {
+                    alert("Put amount received. No payment made.")
+                }
+                else if ($('#ddDiscount').text() == "") {
+                    alert("No Discount selected.");
+                }
+                else if (($('#ddPaymentMethod').val() != "Installment" && $('#ddStatus').val() == "Installment") || ($('#ddPaymentMethod').val() == "Installment" && $('#ddStatus').val() != "Installment")) {
+                    alert("Installment status and payment method doesn't match.")
+                }
+                else {
+                    showLoader();
+
+                    var paymentstatus = "";
+                    if ($('#ddStatus').val() == "Installment") { 
+                        paymentstatus = "installment";
+                    }
+                    else {
+                        paymentstatus = "paid";
+                    }
+
+                    /*wala pa to sa controller*/
+                    $.ajax({
+                        url: '../Patient/SubmitPaymentByCash',
+                        type: 'POST',
+                        data: {
+                            userid: @DentalDDC.Library.Security.AppState.CurrentState.userid,
+                            totalAmount: $('#lblAmount').text(),//--> total amount is TOTAL
+                            amount: $('#txtAmtReceived').val(),//--> amount received
+                            appointmentid: $('#hdnID').val(),
+                            checkin: $('#txtCheckIn').val(),
+                            checkout: $('#txtCheckOut').val(),
+                            serviceid: $('#hdnServiceID').val(),
+                            paymentstatus: paymentstatus
+                          
+                        },
+                        success: function (result) {
+                            if (result.success) {
+                                alert("Payment Successful.");
+                                clearAppointmentFields();
+                                window.location.assign("../Shared/Appointments");
+                                return false;
+                            }
+                            else {
+                                alert(result.error);
+                            }
+                        }
+
+                    });
+                }
+            }
+        }
+    }
+
+    function getAppointments(fromDate = "", untilDate = "") {
+
+        var fromDate = $('#fromDate').val();
+        var untilDate = $('#untilDate').val();
+
+        $('#tblAppointments').DataTable().destroy();
+
+        var table = $('#tblAppointments').DataTable({
+            /*"dom": '<"top"l f>rt<"bottom"p><"clear">',*/
+            "scrollX": true,
+            "responsive": true,
+            "orderCellsTop": true,
+            "fixedHeader": true,
+            "dom": 'Bfrtip',
+            "language": {
+                "search": "",
+                "searchPlaceholder": "Search"
+            },
+            "buttons": [
+                {
+                    extend: 'excelHtml5',
+                    text: '<i class="bi bi-file-earmark-arrow-down"></i> Extract',
+                    className: 'btn btn-primary',
+                    titleAttr: 'EXTRACT',
+                    filename: function () {
+                        var currentDate = new Date();
+                        var day = currentDate.getDate();
+                        var month = currentDate.getMonth() + 1;
+                        var year = currentDate.getFullYear();
+                        var hour = currentDate.getHours();
+                        var minute = currentDate.getMinutes();
+                        return 'Appointments_' + month + "-" + day + "-" + year + "_" + hour + "-" + minute;
+                    },
+                    title: '',
+                    exportOptions: {
+                        columns: ':visible'
+                    }
+                }
+            ],
+            "pageLength":"100",
+            "language": {
+                "search": "",
+                "searchPlaceholder": "Search"
+            },
+            "ajax": {
+                'url': '@Url.Action("GetAppointments")',
+                'data': function (d) {
+                    //d.StartDate = fromDate;
+                    //d.EndDate = untilDate;
+                },
+                'dataSrc': ''
+            },
+            "columns": [
+                {
+                    "class": 'details-control',
+                    "orderable": false,
+                    "data": null,
+                    "defaultContent": ''
+                },
+                {
+                    "data": "ActionLink",
+                    "orderable": false,
+                    "searchable": false,
+                    "render": function (data, type, row) {
+                        return data;
+                    }
+                },
+                /*{ "data": "appointmentid" },*/
+                { "data": "patientname" },
+                { "data": "doctorname" },
+                /*{ "data": "servicename" },*/
+                /* { "data": "duration" },*/
+                { "data": "StartDate" },
+                { "data": "EndDate" },
+                { "data": "status" },
+                { "data": "checkin" },
+                { "data": "checkout" },
+                { "data": "amount" },
+                { "data": "PaymentMethod" }
+            ],
+            /*"order": [[1, 'asc']],*/
+            "initComplete": function () {
+                hideLoader();
+                $('#extractButtonContainer').html($('.dt-buttons button'));
+
+            }
+        });
+
+        // Add event listener for opening and closing details
+        $('#tblAppointments tbody').on('click', 'td.details-control', function () {
+            var tr = $(this).parents('tr');
+            var row = table.row(tr);
+
+            if (row.child.isShown()) {
+                // This row is already open - close it
+                row.child.hide();
+                tr.removeClass('shown');
+            }
+            else {
+                // Open this row
+                row.child(format(row.data())).show();
+                tr.addClass('shown');
+            }
+        });
+
+
+    // Formatting function for row details - modify as needed
+    function format(d) {
+        return (
+            '<dl>' +
+            '<dt>Services:</dt>' +
+            '<dd>' + d.servicename + '</dd>' +
+            '</dl>'
+        );
+    }
+
+    @*$('#tblAppointments').DataTable({
+        "orderCellsTop": true,
+        "fixedHeader": true,
+        "dom": 'lBfrtip',
+        "language": {
+            "search": "",
+            "searchPlaceholder": "Search"
+        },
+        "buttons": [
+            {
+                extend: 'excelHtml5',
+                text: '<i class="bi bi-file-earmark-arrow-down"></i> Extract',
+                className: 'btn btn-primary',
+                titleAttr: 'EXTRACT',
+                filename: function () {
+                    var currentDate = new Date();
+                    var day = currentDate.getDate();
+                    var month = currentDate.getMonth() + 1;
+                    var year = currentDate.getFullYear();
+                    var hour = currentDate.getHours();
+                    var minute = currentDate.getMinutes();
+                    return 'Appointments_' + month + "-" + day + "-" + year + "_" + hour + "-" + minute;
+                },
+                title: '',
+                exportOptions: {
+                    columns: ':visible'
+                }
+            }
+        ],
+        "ajax": {
+            'url': '@Url.Action("GetAppointments")',
+            'data': function (d) {
+                d.fromDate = fromDate;
+                d.untilDate = untilDate;
+            },
+            'dataSrc': function (json) {
+                return json.length ? json : [];
+            }
+        },
+        "columns": [
+            //{
+            //    "class": 'details-control',
+            //    "orderable": false,
+            //    "data": null,
+            //    "defaultContent": ''
+            //},
+            {
+                "data": "ActionLink",
+                "orderable": false,
+                "searchable": false,
+                "render": function (data, type, row) {
+                    return data;
+                }
+            },
+            /*{ "data": "appointmentid" },*/
+            { "data": "patientname" },
+            { "data": "doctorname" },
+            { "data": "servicename" },
+           /* { "data": "duration" },*/
+            { "data": "StartDate" },
+            { "data": "EndDate" },
+            { "data": "status" },
+            { "data": "checkin" },
+            { "data": "checkout" },
+            { "data": "amount" },
+            { "data": "paymentmethod" }
+        ],
+        "order": [[1, 'asc']],
+        "scrollX": true,
+        "autoWidth": false,
+        "initComplete": function () {
+            hideLoader();
+            $('#extractButtonContainer').html($('.dt-buttons button'));
+
+        }
+    });*@
+}
+
+    @*function getAppointments(fromDate = "", untilDate = "") {
+        $('#tblAppointments').DataTable().destroy();
+
+        $('#tblAppointments').DataTable({
+            orderCellsTop: true,
+            fixedHeader: true,
+            dom: 'Bfrtip',
+            language: {
+                search: "",
+                searchPlaceholder: "Search"
+            },
+            buttons: {
+                dom: {
+                    button: {
+                        tag: 'button',
+                        className: ''
+                    }
+                },
+                buttons: [
+                    {
+                        extend: 'excelHtml5',
+                        text: '<i class="bi bi-file-earmark-arrow-down"></i> Extract',
+                        className: 'btn btn-primary',
+                        titleAttr: 'EXTRACT',
+                        filename: function () {
+                            var currentDate = new Date();
+                            var day = currentDate.getDate();
+                            var month = currentDate.getMonth() + 1;
+                            var year = currentDate.getFullYear();
+                            var hour = currentDate.getHours();
+                            var minute = currentDate.getMinutes();
+
+                            return 'Appointments_' + month + "-" + day + "-" + year + "_" + hour + "-" + minute;
+                        },
+                        title: '',
+                        exportOptions: {
+                            columns: ':visible',
+                            columns: "thead th:not(.noExport)",
+                        },
+                    },
+                ],
+                bAutoWidth: false,
+            },
+            ajax: {
+                'url': '@Url.Action("GetAppointments")',
+                'data': function (d) {
+                    d.fromDate = fromDate;
+                    d.untilDate = untilDate;
+                },
+                'dataSrc': ''
+            },
+            lengthChange: false,
+            scrollY: "500px",
+            scrollX: true,
+            scrollCollapse: true,
+            autoWidth: true,
+            columns: [
+                { 'data': 'ActionLink' },
+                { 'class': 'text-center', 'data': 'appointmentid' },
+                { 'class': 'text-center', 'data': 'patientname' },
+                { 'class': 'text-center', 'data': 'doctorname' },
+                { 'class': 'text-center', 'data': 'servicename' },
+                { 'class': 'text-center', 'data': 'duration' },
+                { 'class': 'text-center', 'data': 'appointmentstart' },
+                { 'class': 'text-center', 'data': 'appointmentend' },
+                { 'class': 'text-center', 'data': 'status' },
+                { 'class': 'text-center', 'data': 'checkin' },
+                { 'class': 'text-center', 'data': 'checkout' },
+                { 'class': 'text-center', 'data': 'amount' },
+                { 'class': 'text-center', 'data': 'paymentmethod' },
+            ],
+            pageLength: 100,
+            deferRender: true,
+            scroller: true,
+            initComplete: function () {
+                $('#extractButtonContainer').html($('.dt-buttons button'));
+            }
+        });
+    }*@
+
+    function filterAppointments() { //<-- dinagdag ko to
+        var fromDate = document.getElementById("fromDate").value;
+        var untilDate = document.getElementById("untilDate").value;
+
+        if (new Date(fromDate) > new Date(untilDate)) {
+            alert("From Date cannot be later than Until Date.");
+            return;
+        }
+
+        getAppointments(fromDate, untilDate);
+    }
+
+    function goToReschedulePage() {
+        window.location.href = "/RescheduleAppointment";
+    }
+
+    function confirmCancel() {
+        $('#cancelModal').modal('show');
+    }
+
+    function closeModal() {
+        $('#cancelModal').modal('hide');
+        $("#modalOverlay").fadeOut();
+    }
+
+    function cancelAppointment() {
+        closeModal();
+        alert("Appointment has been canceled.");
+        $("#modalOverlay").fadeOut();
+    }
+
+    function clearAppointmentFields() {
+        $('#txtCheckIn').val('');
+        $('#txtCheckOut').val('');
+        $('#pmComplete').hide(); 
+    }
+</script>

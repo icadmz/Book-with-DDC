@@ -1,0 +1,87 @@
+﻿
+@{
+    ViewBag.Title = "Messages";
+    Layout = "~/Views/Shared/_Layout2.cshtml";
+}
+
+<environment>
+    <link rel="stylesheet" href="~/Content/CSS/Messages.css" />
+</environment>
+
+
+<div class="messages">
+    <div class="main-content-messages">
+        <h1>Messages</h1>
+        <p>Send and receive messages with the clinic staff and dentists.</p>
+
+        <!-- Chat Interface -->
+        <div class="chat-container">
+            <div class="chat-header">
+                <h3>Message Center</h3>
+                <p>Welcome, @ViewBag.Username!</p>
+            </div>
+
+            <!-- Display Chat Box -->
+            <div class="chat-box" id="chatBox">
+                @if (ViewBag.Messages != null)
+                {
+                    foreach (var message in ViewBag.Messages)
+                    {
+                        if (message.SenderID == ViewBag.CurrentUserID)
+                        {
+                            <!-- Messages sent by current user -->
+                            <div class="message sent">
+                                <p>@message.Content</p>
+                                <span>@message.DateSent</span>
+                            </div>
+                        }
+                        else
+                        {
+                            <!-- Messages received -->
+                            <div class="message received">
+                                <p>@message.Content</p>
+                                <span>@message.DateSent</span>
+                            </div>
+                        }
+                    }
+                }
+                else
+                {
+                    <p>No messages yet. Start a conversation!</p>
+                }
+            </div>
+
+            <!-- Send Message Form -->
+            <div class="chat-input">
+                <form method="post" action="../Shared/SendMessage">
+                    <!-- Sender ID is hidden and comes from ViewBag -->
+                    <input type="hidden" name="senderId" value="@ViewBag.CurrentUserID" />
+
+                    @if (ViewBag.AccessID == 2)
+                    {
+                        <!-- Patient's Message to Clinic (Receiver ID fixed as Clinic ID) -->
+                        <input type="hidden" name="recipientId" value="3" /> <!-- Clinic ID -->
+                        <textarea name="content" placeholder="Type your message..." required></textarea>
+                        <button type="submit" class="send-button">Send</button>
+                    }
+                    else if (ViewBag.AccessID == 3 || ViewBag.AccessID == 4)
+                    {
+                        <!-- Staff/Dentist selects a patient -->
+                        <label for="ReceiverID">Reply to Patient:</label>
+                        <select name="recipientId" required>
+                            <option value="">-- Select Patient --</option>
+                            @foreach (var patient in ViewBag.Patients)
+                            {
+                                <option value="@patient.UserID">@patient.FullName</option>
+                            }
+                        </select>
+                        <textarea name="content" placeholder="Type your message..." required></textarea>
+                        <button type="submit" class="send-button">Send</button>
+                    }
+                </form>
+            </div>
+
+        </div>
+    </div>
+</div>
+

@@ -1,0 +1,576 @@
+﻿@using DentalDDC.Models
+
+@{
+    ViewBag.Title = "Administrators";
+    Layout = "~/Views/Shared/_Layout2.cshtml";
+}
+
+<environment>
+    <link rel="stylesheet" href="~/Content/CSS/Administrators.css" />
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css">
+</environment>
+
+<main>
+    <div class="admin-dentists">
+        <div class="main-content-dentists">
+            <div class="header-container">
+                <div class="header-icon-title">
+                    <i class="bi bi-person-workspace"></i>
+                    <h1>Administrators</h1>
+                </div>
+
+            </div>
+            <div class="dentists-header">
+                    <label>View Filter</label>
+                    <select id="ddFilter" class="form-control compact-input profile-input" style="max-width: 200px; flex: 1;" onchange="getAdmins()">
+                        <option value="admins" selected>Admins</option>
+                        <option value="all">All Users</option>
+                    </select>
+            </div>
+            <table id="tblAdministrators" class="display" style="width:100%">
+                <thead>
+                    <tr>
+                        <th></th>
+                        <th>First Name</th>
+                        <th>Last Name</th>
+                        <th>Access Type</th>
+                        <th>Phone Number</th>
+                        <th>Email Address</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tfoot>
+                    <tr>
+                        <th></th>
+                        <th>First Name</th>
+                        <th>Last Name</th>
+                        <th>Access Type</th>
+                        <th>Phone Number</th>
+                        <th>Email Address</th>
+                        <th>Action</th>
+                    </tr>
+                </tfoot>
+            </table>
+
+        </div>
+    </div>
+</main>
+
+<!-- Add and Edit Administrator Modal -->
+<div class="modal-overlay" id="modalOverlay" style="display: none;"></div>
+
+<div class="modal" tabindex="-1" role="dialog" id="modalAdministrator" style="display: none;" data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title"><i class="bi bi-plus-circle-fill"></i>Administrator</h5>
+                <button type="button" class="btn btn-close" id="exitButton" data-bs-dismiss="modal" aria-label="Close" onclick="closeModal()"></button>
+            </div>
+            <div class="modal-body">
+                <form id="addAdminForm">
+                    <div class="admin-pfp-section-container">
+                        <div class="admin-pfp-section">
+                            <label for="AdminProfilePictureUpload" class="form-label">Profile Picture</label>
+                            <img id="adminProfilePic"
+                                 alt="Profile Picture" class="service-image" />
+                            <div id="fileUploadContainer">
+                                <label class="custom-file-upload">
+                                    <input type="file" id="AdminProfilePictureUpload" name="AdminProfilePictureUpload" accept="image/*" onchange="previewAndUploadPicture()" />
+                                    <i class="bi bi-upload"></i>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <input type="text" class="form-control" id="adminFirstName" placeholder="First Name" required />
+                    </div>
+                    <div class="mb-3">
+                        <input type="text" class="form-control" id="adminLastName" placeholder="Last Name" required />
+                    </div>
+                    <div class="mb-3">
+                        <select id="adminAccessID" name="AccessID" onchange="accessChange();" class="form-control compact-input profile-input" required>
+                            <option value="1">System Admin</option>
+                            <option value="3">Clinic Staff</option>
+                            <option value="4">Dentist</option>
+                            <option value="2">Patient</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <input type="email" class="form-control" id="adminEmail" placeholder="Email" required />
+                    </div>
+                    <div class="mb-3">
+                        <input type="number" class="form-control" id="adminPhone" placeholder="Phone Number" required />
+                    </div>
+                    <span id="divSched" style="display:none; float:left; text-align:left;">
+
+                        <!-- schedule if access id is for dentist -->
+                        <span class="admin-day-row">
+                            <input type="checkbox" id="mondayCheck" name="mondayCheck" onclick="toggleDayAvailability('monday')">
+                            <label for="mondayCheck">Monday</label>
+                            <input type="time" id="txtmondayStart" class="availability-input">
+                            <span>to</span>
+                            <input type="time" id="txtmondayEnd" class="availability-input"><br />
+                        </span>
+                        <span class="admin-day-row">
+                            <input type="checkbox" id="tuesdayCheck" onclick="toggleDayAvailability('tuesday')">
+                            <label for="tuesdayCheck">Tuesday</label>
+                            <input type="time" id="txttuesdayStart" class="availability-input">
+                            <span>to</span>
+                            <input type="time" id="txttuesdayEnd" class="availability-input"><br />
+                        </span>
+                        <span class="admin-day-row">
+                            <input type="checkbox" id="wednesdayCheck" onclick="toggleDayAvailability('wednesday')">
+                            <label for="wednesdayCheck">Wednesday</label>
+                            <input type="time" id="txtwednesdayStart" class="availability-input">
+                            <span>to</span>
+                            <input type="time" id="txtwednesdayEnd" class="availability-input"><br />
+                        </span>
+                        <span class="admin-day-row">
+                            <input type="checkbox" id="thursdayCheck" onclick="toggleDayAvailability('thursday')">
+                            <label for="thursdayCheck">Thursday</label>
+                            <input type="time" id="txtthursdayStart" class="availability-input">
+                            <span>to</span>
+                            <input type="time" id="txtthursdayEnd" class="availability-input"><br />
+                        </span>
+                        <span class="admin-day-row">
+                            <input type="checkbox" id="fridayCheck" onclick="toggleDayAvailability('friday')">
+                            <label for="fridayCheck">Friday</label>
+                            <input type="time" id="txtfridayStart" class="availability-input">
+                            <span>to</span>
+                            <input type="time" id="txtfridayEnd" class="availability-input"><br />
+                        </span>
+                        <span class="admin-day-row">
+                            <input type="checkbox" id="saturdayCheck" onclick="toggleDayAvailability('saturday')">
+                            <label for="saturdayCheck">Saturday</label>
+                            <input type="time" id="txtsaturdayStart" class="availability-input">
+                            <span>to</span>
+                            <input type="time" id="txtsaturdayEnd" class="availability-input"><br />
+                        </span>
+                        <span class="admin-day-row">
+                            <input type="checkbox" id="sundayCheck" onclick="toggleDayAvailability('sunday')">
+                            <label for="sundayCheck">Sunday</label>
+                            <input type="time" id="txtsundayStart" class="availability-input">
+                            <span>to</span>
+                            <input type="time" id="txtsundayEnd" class="availability-input">
+                        </span>
+                    </span>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="submit" class="btn btn-primary" id="addsaveAdminButton" onclick="UploadImage('submit');">Add User</button>
+                <button type="submit" class="btn btn-primary" id="editsaveAdminButton" onclick="UploadImage('edit');">Edit User</button>
+
+                <button type="button" class="btn btn-secondary" id="closeButton" data-bs-dismiss="modal" onclick="closeModal()">Cancel</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<input type="hidden" id="hdnProfilePicture" />
+<input type="hidden" id="hdnUserID" />
+<input type="hidden" id="hdnAccessID" />
+
+<script type="text/javascript">
+
+    var defaultProfileImage = '@Url.Content("~/Content/assets/default-profile.png")';
+
+    $(document).ready(function () {
+        hideLoader();
+        $("#addsaveAdminButton").on("click", function () {
+            UploadImage(type);
+        });
+
+        getAdmins();
+    });
+
+
+    function getAdmins() {
+
+        $('#tblAdministrators').DataTable().destroy();
+           var table = $('#tblAdministrators').DataTable({
+               "dom": 'Bfrtip',
+       "language": {
+           "search": "",
+           "searchPlaceholder": "Search"
+       },
+               "buttons": [
+                   {
+                       extend: 'excelHtml5',
+                       text: '<i class="bi bi-file-earmark-arrow-down"></i> Extract',
+                       className: 'btn btn-primary',
+                       titleAttr: 'EXTRACT',
+                       filename: function () {
+                           var currentDate = new Date();
+                           var day = currentDate.getDate();
+                           var month = currentDate.getMonth() + 1;
+                           var year = currentDate.getFullYear();
+                           var hour = currentDate.getHours();
+                           var minute = currentDate.getMinutes();
+                           return 'Administrators_' + month + "-" + day + "-" + year + "_" + hour + "-" + minute;
+                       },
+                       title: '',
+                       exportOptions: {
+                           columns: ':visible'
+                       }
+                   }
+               ],
+       "ajax": {
+           'url': '@Url.Action("GetAdmins")',
+           'data': {
+               filter: $('#ddFilter').val()
+           },
+           'dataSrc': ''
+       },
+       "columns": [
+           {
+               "class": 'details-control',
+               "orderable": false,
+               "data": null,
+               "defaultContent": ''
+           },
+           { "data": "FirstName" },
+           { "data": "LastName" },
+           { "data": "Name" },
+           { "data": "PhoneNumber" },
+           { "data": "EmailAddress" },
+           {
+               "data": "ActionLink",
+               "orderable": false,
+               "searchable": false,
+               "render": function (data, type, row) {
+                   return data;
+               }
+           }
+       ],
+       "order": [[1, 'asc']]
+   });
+
+   $('#tblAdministrators tbody').on('click', 'td.details-control', function () {
+       var tr = $(this).parents('tr');
+       var row = table.row(tr);
+
+       if (row.child.isShown()) {
+           // --> this row is already open - close it
+           row.child.hide();
+           tr.removeClass('shown');
+       }
+       else {
+           // --> open this row
+           row.child(format(row.data())).show();
+           tr.addClass('shown');
+       }
+   });
+    }
+
+    function format(d) {
+        return (
+            '<dl>' +
+            '<dt>Full name:</dt>' +
+            '<dd>' + d.FirstName + ' ' + d.LastName + '</dd>' +
+            '<dt>Access Type:</dt>' +
+            '<dd>' + d.Name + '</dd>' +
+            '<dt>Schedule:</dt>' +
+            '<dd>' + d.ScheduleDay + '</dd>' +
+            '</dl>'
+        );
+    }
+
+    $("#addAdminButton").on("click", openAddAdminModal);
+
+    $("#closeButton").on("click", closeModal);
+    $("#exitButton").on("click", closeModal);
+
+    $("#deleteAdmin").on("click", function () {
+        var userid = $('#hdnUserID').val();
+
+        if (confirm("Are you sure you want to delete this admin?")) {
+            deleteAdmin(userid);
+        }
+    });
+
+    function deleteAdmin(userid) {
+        $.ajax({
+            url: '../Admin/DeleteAdmin',
+            type: 'POST',
+            data: {
+                userid: userid
+            },
+            success: function (result) {
+                if (result.success) {
+                    alert("Admin deleted successfully.");
+                    location.reload();
+                } else {
+                    alert(result.error);
+                }
+            },
+            error: function (xhr, status, error) {
+                alert("An error occurred: " + error);
+            }
+        });
+    }
+
+    function editAdmin(userid) {
+
+    $.ajax({
+        url: '../Admin/GetAdminsByID',
+        dataType: 'JSON',
+        data: {
+            userid: userid
+
+        },
+        success: function (data) {
+            $.each(data, function (i, result) {
+
+                $('#hdnUserID').val(result.UserID);
+                $('#hdnAccessID').val(result.AccessID);
+
+                $('#adminFirstName').val(result.FirstName);
+                $('#adminLastName').val(result.LastName);
+                document.getElementById("adminAccessID").value = result.AccessID; //--> pre selected ung dropdown based sa database
+                $('#adminPhone').val(result.PhoneNumber);
+                $('#adminEmail').val(result.EmailAddress);
+                $('#adminProfilePic').prop("src", result.ProfilePicture != null && result.ProfilePicture != "" ? result.ProfilePicture : "@Url.Content("~/Content/assets/default-profile.png")");
+
+                var accessid = $('#hdnAccessID').val();
+                //$("#modalAdministrator").show();
+                openEditAdminModal(accessid, userid); //--> bato access ID for schedule
+
+            });
+        }
+    });
+}
+    // #region modal
+    function openAddAdminModal() {
+
+        $("#modalOverlay").fadeIn();
+        $("#modalAdministrator").fadeIn();
+
+        $('#hdnUserID').val("");
+        $('#hdnAccessID').val("");
+
+        $('#adminFirstName').val("");
+        $('#adminLastName').val("");
+        document.getElementById("adminAccessID").value = 1;
+        $('#adminPhone').val("");
+        $('#adminEmail').val("");
+        $('#adminProfilePic').prop("src", "@Url.Content("~/Content/assets/default-profile.png")");
+
+        //document.getElementById("divSched").style.visibility = "hidden";
+        document.getElementById("addsaveAdminButton").style.display = "block";
+        document.getElementById("editsaveAdminButton").style.display = "none";
+    }
+
+    function openEditAdminModal(accessid, id) {
+
+        if (accessid == 4) {
+            document.getElementById("divSched").style.display = "block";
+            displaySchedule(id);
+        }
+        else {
+            document.getElementById("divSched").style.display = "none";
+        }
+
+        $("#modalOverlay").fadeIn();
+        $("#modalAdministrator").fadeIn();
+        //$('#adminProfilePic').prop("src", "@Url.Content("~/Content/assets/default-profile.png")");
+
+        document.getElementById("addsaveAdminButton").style.display = "none";
+        document.getElementById("editsaveAdminButton").style.display = "block";
+    }
+
+    function closeModal() {
+        $("#modalOverlay").fadeOut();
+        $("#modalAdministrator").fadeOut();
+    }
+    // #endregion
+
+    function accessChange() {
+
+        var accessid = document.getElementById("adminAccessID").value;
+
+        if (document.getElementById("adminAccessID").value != 4) {
+            document.getElementById("divSched").style.display = "none";
+        }
+        else {
+            document.getElementById("divSched").style.display = "block";
+            displaySchedule(id);
+        }
+    }
+
+    function toggleDayAvailability(day) {
+
+        const isChecked = document.getElementById(`${day}Check`).checked;
+        const startTime = document.getElementById(`txt${day}Start`);
+        const endTime = document.getElementById(`txt${day}End`);
+
+
+        // --> Enable or disable the inputs based on the checkbox state
+        if (isChecked) {
+            /*document.getelementbyId(`${day}Check`).attr('value', 'true');*/
+
+            startTime.disabled = false;
+            endTime.disabled = false;
+
+            if (!startTime.value) startTime.value = "10:00";
+            if (!endTime.value) endTime.value = "17:00";
+
+        } else {
+            /*document.getelementbyId(`${day}Check`).attr('value', 'false');*/
+
+            startTime.disabled = true;
+            endTime.disabled = true;
+            startTime.value = "00:00";
+            endTime.value = "00:00";
+        }
+    }
+
+    function UploadImage(type) {
+        var data = new FormData();
+        var files = $('[type="file"]').get(0).files;
+
+        if (files.length > 0) {
+            data.append("file", files[0]);
+
+            $.ajax({
+                type: "POST",
+                url: '../Shared/ImageUpload',
+                data: data,
+                cache: false,
+                contentType: false,
+                processData: false,
+                async: false,
+                success: function (data) {
+                    $('#hdnProfilePicture').val(data.error); 
+                    saveAdmin(type); 
+                },
+                error: function () {
+                    alert("Error uploading image. Please try again.");
+                }
+            });
+        } else {
+            // if no file selected, keep the current profile picture
+            saveAdmin(type);
+            clearAdminFields();
+        }
+    }
+
+    function previewAndUploadPicture() {
+        var adminPfpInput = document.getElementById('AdminProfilePictureUpload');
+
+        var adminPfpFile = adminPfpInput.files[0];
+
+        if (adminPfpFile) {
+            var adminPfpReader = new FileReader();
+            adminPfpReader.onload = function (e) {
+                document.getElementById('adminProfilePic').src = e.target.result;
+            };
+            adminPfpReader.readAsDataURL(adminPfpFile);
+        }
+    }
+
+    function clearAdminFields() {
+        $('#adminFirstName').val('');
+        $('#adminLastName').val('');
+        $('adminAccessID').val('');
+        $('#adminPhone').val('');
+        $('#adminEmail').val('');
+        $('#adminProfilePic').prop("src", defaultProfileImage);
+        $('#mondayCheck, #tuesdayCheck, #wednesdayCheck, #thursdayCheck, #fridayCheck, #saturdayCheck, #sundayCheck').prop("checked", off);
+        $('#txtmondayStart, #txtmondayEnd, #txttuesdayStart, #txttuesdayEnd, #txtwednesdayStart, #txtwednesdayEnd, #txtthursdayStart, #txtthursdayEnd, #txtfridayStart, #txtfridayEnd, #txtsaturdayStart, #txtsaturdayEnd, #txtsundayStart, #txtsundayEnd').val('');
+    }
+
+    function saveAdmin(type) {
+
+        if (type == "submit") {
+            var userid = 0;
+
+        }
+        else {
+            var userid = $('#hdnUserID').val();
+        }
+
+        var profilePicture = $('#hdnProfilePicture').val();
+        var firstName = $('#adminFirstName').val();
+        var lastName = $('#adminLastName').val();
+        var accessID = $('#adminAccessID').val();
+        var phoneNumber = $('#adminPhone').val();
+        var emailAddress = $('#adminEmail').val();
+
+        $.ajax({
+            url: '../Admin/SaveAdmin',
+            type: 'POST',
+            data: {
+                saveType: type,
+                userid: userid,
+                profilePicture: profilePicture,
+                firstName: firstName,
+                lastName: lastName,
+                accessID: accessID,
+                phoneNumber: phoneNumber,
+                emailAddress: emailAddress,
+
+                mondayCheck: $("input[id='mondayCheck']").is(':checked') ? "on" : "off",
+                tuesdayCheck: $("input[id='tuesdayCheck']").is(':checked') ? "on" : "off",
+                wednesdayCheck: $("input[id='wednesdayCheck']").is(':checked') ? "on" : "off",
+                thursdayCheck: $("input[id='thursdayCheck']").is(':checked') ? "on" : "off",
+                fridayCheck: $("input[id='fridayCheck']").is(':checked') ? "on" : "off",
+                saturdayCheck: $("input[id='saturdayCheck']").is(':checked') ? "on" : "off",
+                sundayCheck: $("input[id='sundayCheck']").is(':checked') ? "on" : "off",
+
+                mondayStart: $('#txtmondayStart').val() || "00:00",
+                mondayEnd: $('#txtmondayEnd').val() || "00:00",
+                tuesdayStart: $('#txttuesdayStart').val() || "00:00",
+                tuesdayEnd: $('#txttuesdayEnd').val() || "00:00",
+                wednesdayStart: $('#txtwednesdayStart').val() || "00:00",
+                wednesdayEnd: $('#txtwednesdayEnd').val() || "00:00",
+                thursdayStart: $('#txtthursdayStart').val() || "00:00",
+                thursdayEnd: $('#txtthursdayEnd').val() || "00:00",
+                fridayStart: $('#txtfridayStart').val() || "00:00",
+                fridayEnd: $('#txtfridayEnd').val() || "00:00",
+                saturdayStart: $('#txtsaturdayStart').val() || "00:00",
+                saturdayEnd: $('#txtsaturdayEnd').val() || "00:00",
+                sundayStart: $('#txtsundayStart').val() || "00:00",
+                sundayEnd: $('#txtsundayEnd').val() || "00:00"
+            },
+            success: function (result) {
+                if (result.success) {
+                    alert("Admin saved successfully.");
+                    closeModal();
+                    location.reload();
+                }
+                else {
+                    alert(result.error);
+                }
+            }
+        });
+    }
+
+    function displaySchedule(id) {
+        $.ajax({
+            url: '../Home/GetScheduleByUserID',
+            dataType: 'JSON',
+            data: {
+                id: id
+            },
+            success: function (data) {
+                $.each(data, function (i, result) {
+                    const day = result.ScheduleDay.toLowerCase();
+                    const checkbox = document.getElementById(`${day}Check`);
+                    const startTime = document.getElementById(`txt${day}Start`);
+                    const endTime = document.getElementById(`txt${day}End`);
+
+                    if (checkbox && startTime && endTime) {
+                        checkbox.checked = true;
+                        startTime.value = result.ScheduleStart;
+                        endTime.value = result.ScheduleEnd;
+                    }
+                });
+            },
+            error: function (xhr, status, error) {
+                console.log("Error fetching schedule:", error);
+            }
+        });
+    }
+
+</script>
+

@@ -1,0 +1,212 @@
+﻿@using Newtonsoft.Json;
+
+@{
+    ViewBag.Title = "PatientDashboard";
+    Layout = "~/Views/Shared/_Layout2.cshtml";
+}
+
+<environment>
+    <link rel="stylesheet" href="~/Content/CSS/PatientDashboard.css" />
+</environment>
+
+<div class="patient-dashboard">
+    <div class="main-content-dashboard">
+        <div class="dashboard-header-icon-title">
+            <i class="bi bi-grid"></i>
+            <h1>Dashboard</h1>
+        </div>
+        <p>Welcome, <strong>@DentalDDC.Library.Security.AppState.CurrentState.firstname @DentalDDC.Library.Security.AppState.CurrentState.lastname</strong></p>
+
+        <div class="dashboard-content-container">
+            <!-- Dashboard Summary Cards -->
+            <div class="patient-dashboard-cards-container">
+
+                <div class="dashboard-card">
+                    <h3>Available Dentists</h3>
+                    <div class="dentists-list">
+                        <div class="dentist-item">
+                            <img src="~/Content/assets/dentist1.jpg" class="dentist-pfp" />
+                            <p>
+                                <span class="appointment-title"> Carites M. Dominguez <br /> </span> <!-- dentist name -->
+                                <span class="appointment-doctor"> 10am - 5pm </span> <!-- today's schedule -->
+                            </p>
+                        </div>
+                        <div class="dentist-item">
+                            <img src="~/Content/assets/dentist2.jpg" class="dentist-pfp" />
+                            <p>
+                                <span class="appointment-title"> Dana M. Dominguez <br /> </span> <!-- dentist name -->
+                                <span class="appointment-doctor"> 10am - 5pm </span> <!-- today's schedule -->
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-card">
+                    <h3>Teeth Status</h3>
+                    <canvas id="teethStatusChart"></canvas>
+                </div>
+
+                <div class="dashboard-card">
+                    <h3>Services Booked</h3>
+                    <canvas id="servicesChart"></canvas>
+                </div>
+            </div>
+
+
+            <!-- Calendar -->
+            <div class="calendar-container">
+                <div id="calendar"></div>
+                <h3 id="appointmentsToday">Appointments for Today</h3>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Load Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+
+    $(document).ready(function () {
+        generateCalendar();
+        hideLoader();
+    });
+
+    var services = @Html.Raw(JsonConvert.SerializeObject(ViewBag.ServiceCounts));
+    var serviceTitles = services.map(s => s.Title);
+    var serviceCounts = services.map(s => s.ServiceCount);
+
+    var dentalChart = @Html.Raw(JsonConvert.SerializeObject(ViewBag.ToothStatusCounts));
+    var teethStatuses = dentalChart.map(d => d.ToothStatus);
+    var teethStatusCounts = dentalChart.map(d => d.StatusCount);
+
+    function generateCalendar() {
+        const calendar = $("#calendar");
+        const today = new Date();
+        const month = today.toLocaleString('default', { month: 'long' });
+        const year = today.getFullYear();
+        const day = today.getDate();
+
+        let calendarHTML = `<h3>${month} ${year}</h3><div class='calendar-grid'>`;
+        for (let i = 1; i <= 31; i++) {
+            if (i === day) {
+                calendarHTML += `<div class='calendar-day today'>${i}</div>`;
+            } else {
+                calendarHTML += `<div class='calendar-day'>${i}</div>`;
+            }
+        }
+        calendarHTML += `</div>`;
+        calendar.html(calendarHTML);
+
+        displayAppointmentsForToday();
+    }
+
+    //function displayAppointmentsForToday() {
+    //    const today = new Date().toISOString().split('T')[0];
+    //    const appointmentsContainer = $("<div class='appointments-container'></div>");
+
+    //    const appointments = [
+    //        { time: "10:20 - 11:00 AM", title: "Service Name", doctor: "Dentist Name", priority: "yes" },
+    //        { time: "14:00 - 15:20 PM", title: "Service Name", doctor: "Dentist Name", priority: "no" },
+    //        { time: "15:30 - 16:00 PM", title: "Service Name", doctor: "Dentist Name", priority: "no" },
+    //        { time: "16:30 - 17:00 PM", title: "Service Name", doctor: "Dentist Name", priority: "no" }
+    //    ];
+
+    //    let appointmentsHTML = `<div class='appointments-list'>`;
+
+    //    // Loop through appointments and display them
+    //    appointments.forEach(appt => {
+    //        appointmentsHTML += `
+    //    <div class='appointment-item ${appt.priority}'>
+    //        <div class='appointment-time'>${appt.time}</div>
+    //        <div class='appointment-title'>${appt.title}</div>
+    //        <div class='appointment-doctor'>${appt.doctor}</div>
+    //    </div>`;
+    //    });
+
+    //    appointmentsHTML += `</div>`; // Close appointments-list div
+
+    //    appointmentsContainer.html(appointmentsHTML);
+    //    $(".calendar-container").append(appointmentsContainer);
+    //}
+
+    // Teeth Status Doughnut Chart
+
+    function displayAppointmentsForToday() {
+        const appointments = @Html.Raw(JsonConvert.SerializeObject(ViewBag.TodayAppointments));
+
+        if (!appointments || appointments.length === 0) {
+            $(".calendar-container").append("<p>No appointments for today</p>");
+            return;
+        }
+
+        const appointmentsContainer = $("<div class='appointments-container'></div>");
+        let appointmentsHTML = `<div class='appointments-list'>`;
+
+        appointments.forEach(appt => {
+            const startTime = new Date(appt.AppointmentStart).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: true });
+            const endTime = new Date(appt.AppointmentEnd).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: true });
+
+            appointmentsHTML += `
+                <div class='appointment-item ${appt.Status.toLowerCase()}'>
+                    <div class='appointment-time'>${startTime} - ${endTime}</div>
+                    <div class='appointment-title'>${appt.Title}</div>
+                    <div class='appointment-doctor'>${appt.PatientName}</div>
+                </div>`;
+        });
+
+        appointmentsHTML += `</div>`; // Close appointments-list div
+
+        appointmentsContainer.html(appointmentsHTML);
+        $(".calendar-container").append(appointmentsContainer);
+    }
+
+    new Chart(document.getElementById('teethStatusChart'), {
+        type: 'doughnut',
+        data: {
+            labels: teethStatuses,
+            datasets: [{
+                data: teethStatusCounts, // Example values
+                backgroundColor: ['#9cc473', '#73c49c', '#c4739c', '#739cc4', '#c4c173']
+            }]
+        },
+        options: {
+            cutout: '60%', // Adjusts the hole size in the center
+            plugins: {
+                legend: {
+                    position: 'bottom',
+                    labels: {
+                        font: {
+                            family: "'Nunito', sans-serif",
+                            size: 14
+                        }
+                    }
+                }
+            }
+        }
+    });
+
+    // Services Offered Chart
+    new Chart(document.getElementById('servicesChart'), {
+        type: 'pie',
+        data: {
+            labels: serviceTitles,
+            datasets: [{
+                data: serviceCounts,
+                backgroundColor: ['#9cc473', '#73c49c', '#c4739c', '#739cc4', '#c4c173']
+            }]
+        },
+        options: {
+            plugins: {
+                legend: {
+                    labels: {
+                        font: {
+                            family: "'Nunito', sans-serif",  // Set custom font
+                            size: 14,  // Font size
+                        }
+                    }
+                }
+            }
+        }
+    });
+</script>

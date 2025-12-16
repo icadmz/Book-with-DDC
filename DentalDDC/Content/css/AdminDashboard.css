@@ -1,0 +1,219 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&display=swap');
+
+
+body {
+    font-family: 'Nunito', sans-serif;
+}
+
+/* GENERAL */
+.admin-dashboard {
+    display: flex;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.main-content-dashboard {
+    flex-grow: 1;
+    padding: 40px;
+    background-color: #fff;
+    max-height: 100vh;
+}
+
+.main-content-dashboard p {
+    font-size: 14px;
+    color: #333333;
+}
+
+/* PAGE HEADING */
+.dashboard-header-icon-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+    .dashboard-header-icon-title i {
+        font-size: 28px;
+        color: #343a40; 
+    }
+
+    .dashboard-header-icon-title h1 {
+        font-size: 20px;
+        color: #343a40;
+        margin: 0;
+        font-weight: bold;
+    }
+
+/* Dashboard Cards */
+ .dashboard-content-container {
+        display: flex;
+        gap: 20px;
+        align-items: flex-start;
+    }
+
+.calendar-container,
+.dashboard-cards-container {
+    flex: 1;
+    max-height: 1000px; /* Adjust based on your layout */
+    overflow: hidden;
+}
+
+    .calendar-container {
+        flex: 1;
+        background: white;
+        padding: 20px;
+        border: 1px solid #e0e0e0;
+        border-radius: 10px;
+        box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.1);
+    }
+        .calendar-container h3 {
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+    .calendar-grid {
+      display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        gap: 5px;
+        text-align: center;
+        flex-grow: 1;
+        overflow: hidden;
+    }
+    .calendar-day {
+        padding: 10px;
+        border-radius: 5px;
+        background: #f4f4f4;
+    }
+    .calendar-day.today {
+        background: #9cc473;
+        color: white;
+        font-weight: bold;
+    }
+#appointmentsToday {
+    margin-top: 20px;
+}
+
+.dashboard-cards-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* Two cards per row */
+    gap: 20px;
+    flex: 2;
+}
+
+.dashboard-card {
+    background: white;
+    padding: 20px;
+    border: 1px solid #e0e0e0;
+    border-radius: 10px;
+    text-align: center;
+    flex: 1;
+    box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+    .dashboard-card canvas {
+        width: 100% !important;
+        max-height: 156px;
+        margin-top: 10px;
+    }
+
+    .dashboard-card h3 {
+        margin-bottom: 10px;
+        color: #333333;
+        font-weight: bold;
+        font-size: 16px;
+    }
+
+/* APPOINTMENT FOR TODAY */
+.appointments-container {
+    margin-top: 5px;
+    padding: 0 15px 0 0;
+    background: white;
+    border-radius: 10px;
+
+    max-height: 20vh;
+    overflow-y: auto;
+}
+
+.appointment-item {
+    display: flex;
+    flex-direction: column;
+    padding: 10px;
+    margin: 10px 0;
+    border-left: 5px solid  #cacaca; /* Default grey for appointments */
+    background: #f9f9f9;
+    border-radius: 5px;
+    padding-left: 15px;
+}
+
+    .appointment-item.yes {
+        border-left-color: #9cc473; /* high-priority */
+    }
+
+    .appointment-item.no {
+        border-left-color: #cacaca; /* standard */
+    }
+    
+.appointment-time {
+    font-size: 12px;
+    font-weight: bold;
+    color: #555;
+}
+
+.appointment-title {
+    font-size: 14px;
+    font-weight: bold;
+    color: #222;
+    margin-top: 5px;
+}
+
+.appointment-dentist {
+    font-size: 12px;
+    color: #666;
+}
+
+
+/* Recent Appointments Table */
+.recent-appointments {
+    margin-top: 30px;
+    background: white;
+    padding: 20px;
+    border: 1px solid #e0e0e0;
+    border-radius: 10px;
+    box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+    .recent-appointments h2 {
+        margin-bottom: 10px;
+        font-size: 16px;
+        font-weight: bold;
+    }
+
+.recent-appointment-icon-title {
+    margin-left: 10px;
+    display: flex;
+    align-items: center;
+}
+
+.recent-appointment-icon-title i {
+    margin-right: 8px; /* Adds space to the right of the <i> element */
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+/*thead {
+    background-color: #f3f3f3;
+}*/
+
+th, td {
+    padding: 10px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+/* Hover Effect */
+tbody tr:hover {
+    background-color: #f8f9fa;
+}

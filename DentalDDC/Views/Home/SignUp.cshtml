@@ -1,0 +1,271 @@
+﻿@{
+    ViewBag.Title = "Sign Up";
+    ViewBag.HideHeader = true;
+}
+
+<environment>
+    <link rel="stylesheet" href="~/Content/CSS/Signup.css" />
+</environment>
+
+<main>
+
+    <div class="signup-page">
+        <div class="left-columnp">
+            <div class="backhome-container">
+                <a href="javascript:history.back()" class="back-button"><i class="bi bi-arrow-left-circle-fill"></i></a>
+                <a href=".." class="home-button"><i class="bi bi-house-fill"></i></a>
+            </div>
+            <img src="~/Content/assets/signage.jpg" alt="Side" class="side-image" />
+        </div>
+        <div class="right-columnp">
+            <form>
+                <div class="signup-header">
+                    <img src="~/Content/assets/logo.png" alt="Logo" class="login-logo" />
+                </div>
+                <h1><strong>Create Account</strong></h1>
+                <div class="input-grp">
+                    <input id="txtFirstName" type="text" placeholder="First Name" required />
+                    <input id="txtLastName" type="text" placeholder="Last Name" required />
+                </div>
+                <input id="txtEmail" type="email" placeholder="Email" required />
+                <div class="input-grp">
+                    <input id="txtPassword" type="password" placeholder="Password" required />
+                    <input id="txtConfirm" type="password" placeholder="Confirm Password" required />
+                </div>
+                <div class="checkbox-container">
+                    <input type="checkbox"
+                           id="chkAccept"
+                           class="remember-me-checkbox" required />
+                    <label htmlFor="remember-me" class="remember-me-label">I accept the</label>
+                    <a href="#" class="terms-and-conditions" onclick="showModalTerms();"><strong>Terms and Conditions</strong></a>
+                </div>
+                <button id="btnSubmit" title="Submit" class="signup-button" onclick="validateForm('submit');" type="button">Sign up</button>
+
+            </form>
+
+            <div class="signup-footer">
+                <a href="../Home/Login">Already have an account? <strong>Log in here</strong></a>
+                <button class="next-button"><i class="bi bi-chevron-left"></i></button>
+            </div>
+        </div>
+    </div>
+</main>
+
+<!-- Terms of Service Modal -->
+<div class="modal-overlay" id="modalOverlay"></div>
+<div class="modal" tabindex="-1" role="dialog" id="modalTerms" data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title"> <i class="bi bi-file-text"></i> Terms of Service</h5>
+                <button type="button" class="btn btn-close" data-bs-dismiss="modal" aria-label="Close" onclick="closeModal('terms'); hideOverlay();"></button>
+            </div>
+            <div class="modal-body terms-of-service">
+                <h3>Terms of Service</h3>
+                <p><strong>Effective Date:</strong> December 2, 2024</p>
+                <p>Welcome to Book with DDC, a web-based appointment management system designed for Dominguez Dental Clinic (DDC). By accessing or using this platform, you agree to comply with and be bound by the following Terms of Service (ToS). If you do not agree with these terms, you must discontinue using the system.</p>
+                <hr>
+                <h4>1. Definitions</h4>
+                <ul>
+                    <li><strong>Platform.</strong> Refers to the "Book with DDC" web-based application.</li>
+                    <li><strong>User.</strong> Any individual accessing or using the platform, including patients and administrators.</li>
+                    <li>
+                        <strong>Admin.</strong> A user with administrative access to the platform. Admins include:
+                        <ul>
+                            <li><strong>System Admin.</strong> Responsible for maintaining the technical functionality of the platform, managing user accounts, and addressing system-related issues.</li>
+                            <li><strong>Dentist Admin.</strong> A licensed dentist who manages appointments, patient dental charts, and clinical records.</li>
+                            <li><strong>Clinic Staff Admin.</strong> Non-dentist administrative personnel who manage schedules, notifications, and general patient interactions.</li>
+                        </ul>
+                    </li>
+                    <li><strong>Patient.</strong> A registered user booking appointments or accessing patient-specific features.</li>
+                </ul>
+                <hr>
+                <h4>2. User Accounts</h4>
+                <ul>
+                    <li><strong>Eligibility.</strong> Users of all ages are welcome to use the platform. However, individuals under the age of 18 must include the contact information of a parent or legal guardian in their profile to ensure appropriate oversight and consent.</li>
+                    <li><strong>Registration.</strong> Users must provide accurate and complete information during registration. You are responsible for maintaining the confidentiality of your login credentials.</li>
+                    <li><strong>Account Security.</strong> Notify DDC immediately of unauthorized access or security breaches.</li>
+                </ul>
+                <hr>
+                <h4>3. Services Provided</h4>
+                <p>The platform offers the following services, tailored to different user roles:</p>
+                <ul>
+                    <li>
+                        <strong>Patients</strong> can book, reschedule, and cancel appointments, view and manage their records, appointment history, and payment details, as well as browse available clinic services.
+                    </li>
+                    <li>
+                        <strong>Admins</strong> can manage profiles, services, appointments, patient records, and payments.
+                    </li>
+                    <li>
+                        <strong>System Admins</strong> can oversee Dentist Admin and Clinic Staff Admin accounts.
+                    </li>
+                </ul>
+                <hr>
+                <h4>4. Appointment Booking and Cancellation</h4>
+                <ul>
+                    <li><strong>Booking.</strong> Patients can request appointments through the platform, subject to approval by clinic staff. A reservation fee of ₱500 is required at the time of booking, which will be deducted from the total payment after the appointment.</li>
+                    <li>
+                        <strong>Cancellations.</strong>
+                        Patients are not eligible for a refund of the ₱500 reservation fee if they cancel their appointment.
+                        The clinic reserves the right to reschedule or cancel appointments due to unforeseen circumstances. If the clinic cancels, the reservation fee will be refunded.
+                    </li>
+                    <li>
+                        <strong> Installment Payments for Specific Treatments. </strong>
+                        Please note that certain specialized services, such as orthodontic treatment, may be subject to installment payment plans. When undertaking such services, patients acknowledge and agree to fulfill the complete payment as outlined in a separate agreement with Dominguez Dental Clinic.
+                    </li>
+                </ul>
+                <hr>
+                <h4>5. User Responsibilities</h4>
+                <ul>
+                    <li>Use the platform solely for its intended purpose.</li>
+                    <li>Do not engage in fraudulent activities or misuse the platform's features.</li>
+                    <li>Provide truthful information during registration and booking.</li>
+                </ul>
+                <hr>
+                <h4>6. Privacy and Data Protection</h4>
+                <ul>
+                    <li><strong>Data Collection.</strong> The platform collects and processes user information as outlined in the Privacy Policy.</li>
+                    <li><strong>Data Security.</strong> While we implement measures to protect your data, you acknowledge that no system is completely secure.</li>
+                </ul>
+                <hr>
+                <h4>7. Restrictions and Prohibited Uses</h4>
+                <p>You agree not to:</p>
+                <ul>
+                    <li>Attempt to access restricted areas of the platform without authorization.</li>
+                    <li>Use the platform for illegal activities.</li>
+                    <li>Copy, modify, or reverse-engineer the platform.</li>
+                </ul>
+                <hr>
+                <h4>8. Limitation of Liability</h4>
+                <p>Dominguez Dental Clinic is not liable for:</p>
+                <ul>
+                    <li>Indirect, incidental, or consequential damages arising from the use of the platform.</li>
+                    <li>Appointment delays or cancellations caused by factors beyond our control.</li>
+                </ul>
+                <hr>
+                <h4>9. Termination</h4>
+                <p>DDC reserves the right to suspend or terminate user accounts for violating these terms or engaging in prohibited activities.</p>
+                <hr>
+                <h4>10. Changes to Terms</h4>
+                <p>DDC may update these terms at any time. Continued use of the platform after changes signifies acceptance of the updated ToS.</p>
+                <hr>
+                <h4>11. Governing Law</h4>
+                <p>These terms are governed by the laws of the Philippines. Disputes will be resolved in courts located in Cavite.</p>
+                <hr>
+                <h4>12. Contact Information</h4>
+                <p>For questions or concerns regarding these terms, please contact:</p>
+                <ul>
+                    <p><strong>Dominguez Dental Clinic</strong></p>
+                    <p>509, Bayan Luma 3, Imus, Cavite, Philippines</p>
+                    <p>Email: <a href="mailto:dominguezdental95@gmail.com">dominguezdental95@gmail.com</a></p>
+                    <p>Phone: <a href="tel:+639454651659">+63 945 465 1659</a></p>
+                </ul>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-bs-dismiss="modal" aria-label="Close" onclick="acceptTerms(); closeModal('terms');">Accept</button>
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" aria-label="Close" onclick="declineTerms(); closeModal('terms');">Decline</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript">
+
+    $(document).ready(function () {
+        hideLoader();
+    });
+
+    $(document).on("hidden.bs.modal", "#modalTerms", function () {
+        $("#modalOverlay").fadeOut();
+    });
+
+    $(document).on("hidden.bs.modal", "#modalOTP", function () {
+        $("#modalOverlay").fadeOut();
+    });
+
+    function validateForm(type) {
+        var passCount = $('#txtPassword').val().length;
+        if ($('#txtFirstName').val() == '' || $('#txtLastName').val() == '' || $('#txtEmail').val() == '' || $('#txtPassword').val() == '' || $('#txtConfirm').val() == ''
+            || document.getElementById("chkAccept").checked == false) {
+            alert("All fields are required.")
+        }
+        else if (passCount < 8 || passCount > 20)
+        {
+            alert("Password should be minimum 8 and maximum 20 characters.")
+        }
+        else if ($('#txtPassword').val() != $('#txtConfirm').val()) {
+            alert("Password doesn't match.")
+        }
+        else if (document.getElementById("chkAccept").checked == false) {
+            alert("Need to accept Terms and Conditions.")
+        }
+        else {
+
+            showModalOTP('submitUser', $('#txtEmail').val());
+        }
+    }
+
+    function submitUser(type, firstname, lastname, email, password, accessID) {
+
+        var firstname = $('#txtFirstName').val();
+
+        $.ajax({
+            url: '../Home/SubmitUser',
+            type: 'POST',
+            data: {
+                saveType: type,
+                firstname: firstname,
+                lastname: lastname,
+                email: email,
+                password: password,
+                accessID: 2 //--> user
+
+            },
+            success: function (result) {
+                if (result.success) {
+                    hideLoader();
+                    alert("Sign Up Successful. You may now try to login.");
+                    window.location.assign("../Home/Login");
+                    return false;
+                }
+                else {
+                    alert(result.error);
+                }
+            }
+
+        });
+
+    }
+
+    function showOverlay() {
+        $('#modalOverlay').fadeIn(); 
+    }
+
+    function hideOverlay() {
+        $('#modalOverlay').fadeOut(); 
+    }
+
+    function showModalTerms() {
+        showOverlay();
+        $('#modalTerms').modal('show');
+    }
+
+    function closeModal(type) {
+        if (type == "terms") {
+            hideOverlay();
+            $('#modalTerms').modal('hide');
+        }
+    }
+
+    function acceptTerms() {
+        $('#chkAccept').prop('checked', true);
+        closeModal('terms');
+    }
+
+    function declineTerms() {
+        $('#chkAccept').prop('checked', false);
+        closeModal('terms');
+        hideOverlay();
+    }
+
+</script>

@@ -1,0 +1,275 @@
+﻿@{
+    ViewBag.Title = "Home Page";
+}
+
+
+<environment>
+    <link rel="stylesheet" href="~/Content/CSS/App.css" />
+</environment>
+
+<main>
+
+    <!-- Hero Section -->
+    <div class="container" style=" margin-left: auto; margin-right: auto;">
+        <section id="start">
+            <main class="hero-section">
+                <h1>Find Your <span class="emphasize">Smile</span> at</h1>
+                <h2><strong>Dominguez Dental Clinic</strong></h2>
+                <p>Dominguez Dental Clinic is a trusted dental service provider in Imus, Cavite that offers high quality dental care to patients in a comfortable and welcoming environment. Book your appointment with our dentist now.</p>
+                <button class="appoint-main-btn" onclick="handleStartBooking()">Start Booking</button>
+                <div class="happy-teeth">
+                    <img src="~/Content/assets/tooth.png" alt="Happy Tooth 1" class="tooth" />
+                </div>
+            </main>
+        </section>
+
+        <!-- Services Section -->
+        <section id="services" class="extra-info-container">
+            <div class="services-wrapper">
+                <div class="button-container">
+                    <h1 class="services-title">Our Services</h1>
+                    <div class="button-list-container">
+                        <div class="button-list" id="services-list">
+                            @{int i = 1;}
+                            @foreach (var item in ViewBag.Services)
+                            {
+                                <button class="button" onclick="displayService(@item.ServiceID);">
+                                    <span class="button-text">@item.Title</span>
+                                    <img src="@item.ButtonImage" alt="@item.Title" class="button-image" />
+                                </button>
+                                i++;
+                            }
+                        </div>
+                    </div>
+                </div>
+                <div class="service-detail">
+                    <div class="service-detail-content">
+                        <img id="imgService" class="service-image" />
+                        <div class="service-description">
+                            <h2><strong><label id="lblTitle"></label></strong></h2>
+                            <div class="service-price">
+                                <span class="price-label">Base Price</span>
+                                <span class="price-value"><strong>Php <label id="lblPrice"></label>.00</strong></span>
+                            </div>
+                            <p><strong><label id="lblDescription"></label></strong></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Why DDC Section -->
+        <section id="why-ddc" class="why-ddc">
+            <div class="why-ddc-content">
+                <div class="image-gallery">
+                    <img src="~/Content/assets/whyddc-2.jpg" alt="Abstract Image 1" class="abstract-image" />
+                    <img src="~/Content/assets/whyddc-3.jpg" alt="Abstract Image 2" class="abstract-image" />
+                    <img src="~/Content/assets/whyddc-1.jpg" alt="Abstract Image 3" class="abstract-image" />
+                </div>
+
+                <div class="why-ddc-info">
+                    <h2>Why <span class="emphasize"><strong>DDC?</strong></span></h2>
+                    <div class="why-ddc-item">
+                        <h3><i class="bi bi-person-heart" style="margin-right: 8px;"></i>Patient Centered Care</h3>
+                        <p>At Dominguez Dental Clinic, we prioritize our patients' needs and comfort. Our approach ensures that each patient receives personalized care tailored to their unique requirements.</p>
+                    </div>
+                    <div class="why-ddc-item">
+                        <h3><i class="bi bi-award-fill" style="margin-right: 8px;"></i>Experienced and Qualified Team</h3>
+                        <p>Our team of dental professionals is highly trained and experienced, bringing years of expertise to provide the best possible care for our patients.</p>
+                    </div>
+                    <div class="why-ddc-item">
+                        <h3><i class="bi bi-person-badge" style="margin-right: 8px;"></i>Comprehensive Services</h3>
+                        <p>We offer a wide range of dental services to address all your oral health needs, from routine check-ups to advanced treatments, ensuring comprehensive care under one roof.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Meet the Dentists Section -->
+        <section id="dentistssec">
+            <div class="dentists">
+                <h1>Meet Our <span class="emphasize"><strong>Dentists</strong></span></h1>
+                <div class="dentist-panels">
+                    <div class="panel">
+                        <img src="~/Content/assets/dentist1.jpg" alt="Dentist 1" />
+                        <h3>Dr. Carites M. Dominguez</h3>
+                        <p><i class="bi bi-mortarboard"></i>Doctor of Dental Medicine 1991</p>
+                        <p><i class="bi bi-building"></i>University of the East</p>
+                    </div>
+                    <div class="panel">
+                        <img src="~/Content/assets/dentist2.jpg" alt="Dentist 2" />
+                        <h3>Dr. Dana M. Dominguez</h3>
+                        <p><i class="bi bi-mortarboard"></i>Doctor of Dental Medicine 2017</p>
+                        <p><i class="bi bi-building"></i>University of the East</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Us Section -->
+        <section id="contact-us" class="contact-us">
+            <h1>Contact <span class="emphasize"><strong>Us</strong></span></h1>
+            <div class="contact-container">
+
+                <!-- contact form -->
+                <div class="contact-form">
+                    <form id="contact-form">
+                        <div class="form-group">
+                            <label htmlFor="name">Name</label>
+                            <input type="text" id="name" name="name" placeholder="Your Name" required />
+                        </div>
+
+                        <div class="form-group">
+                            <label htmlFor="email">Email</label>
+                            <input type="email" id="email" name="email" placeholder="Your Email" required />
+                        </div>
+
+                        <div class="form-group">
+                            <label htmlFor="message">Message</label>
+                            <textarea id="message" name="message" rows="4" placeholder="Your Message" required></textarea>
+                        </div>
+                        <button type="submit" class="contact-submit-btn">Send Message</button>
+                    </form>
+                </div>
+
+                <!-- map image -->
+                <div class="contact-map">
+                    <a href="https://www.google.com/maps/place/Dominguez+Dental+Clinic,+Dr.+Carites+M.Dominguez+%2F+Dr.+Danessa+M.+Dominguez/14.4166013,120.9350521,16z/data=!4m6!3m5!1s0x3397d2fc54fb3607:0xba8a1ff58295d714!8m2!3d14.416551!4d120.935166!16s%2Fg%2F1pzsxsrhl?entry=ttu&g_ep=EgoyMDI0MTAwMi4xIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer" style="text-decoration: none; color: #9cc473;">
+                        <img src="~/Content/assets/map.png" alt="Clinic Location" class="map-image" />
+                        <p><i class="bi bi-geo-alt-fill"></i>509, Bayan Luma 3, Imus, Cavite, Philippines</p>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <footer class="footer">
+        <!-- First Column -->
+        <div class="footer-column">
+            <img src="~/Content/assets/logo.png" alt="DDC Logo">
+            <a href="https://www.facebook.com/dominguezdentalclinic" target="_blank">
+                <i class="bi bi-facebook"></i>
+                Dominguez Dental Clinic
+            </a>
+            <p>
+                <i class="bi bi-envelope-fill"></i>
+                dominguezdental95@gmail.com
+            </p>
+            <p>
+                <i class="bi bi-telephone-fill"></i>
+                +63 945 465 1659
+            </p>
+        </div>
+
+        <!-- Second Column -->
+        <div class="footer-column">
+            <h4>Navigate</h4>
+            <a href="#start">Home</a>
+            <a href="#services">Services</a>
+            <a href="#why-ddc">Why DDC</a>
+            <a href="#dentistssec">Dentists</a>
+            <a href="#contact-us">Contact Us</a>
+        </div>
+
+        <!-- Third Column -->
+        <div class="footer-column">
+            <h4>Clinic Schedule</h4>
+            <ul class="clinic-schedule">
+                <li><i class="bi bi-calendar-check-fill"></i>Mon - Fri: 10:00 AM - 5:00 PM</li>
+                <li><i class="bi bi-calendar-check-fill"></i>Sat: 9:00 AM - 5:00 PM</li>
+                <li><i class="bi bi-calendar-x-fill"></i>Sun: Closed</li>
+            </ul>
+        </div>
+
+        <!-- Footer Bottom -->
+        <div class="footer-bottom">
+            &copy; 2024 Dominguez Dental Clinic
+        </div>
+    </footer>
+</main>
+
+<script type="text/javascript">
+
+    var defaultProfileImage = '@Url.Content("~/Content/assets/default-profile.png")';
+
+    $(document).ready(function () {
+        hideLoader();
+        displayService(1); // --> initial
+
+        $('#contact-form').on('submit', function (e) {
+            e.preventDefault();
+
+            var name = $('#name').val();
+            var email = $('#email').val();
+            var message = $('#message').val();
+
+            $.ajax({
+                url: '../Home/SendContactMessage',
+                type: 'POST',
+                data: {
+                    name: name,
+                    email: email,
+                    message: message
+                },
+                success: function (response) {
+                    alert('Your message has been sent successfully!');
+                    $('#contact-form')[0].reset(); // --> reset form after successful submission
+                },
+                error: function (xhr, status, error) {
+                    alert('There was an error sending your message. Please try again.');
+                }
+            });
+        });
+
+    });
+
+    function displayService(i) {
+
+        $.ajax({
+            url: '../Home/GetServiceByID',
+            dataType: 'JSON',
+            data: {
+                id: i
+
+            },
+            success: function (data) {
+                $.each(data, function (i, result) {
+
+                    $('#lblTitle').text(result.Title);
+                    $('#lblDescription').text(result.Description);
+                    $('#lblPrice').text(result.Price);
+                    //document.getElementById("imgService").src = result.Image;
+                    $('#imgService').prop("src", result.Image != null ? result.Image : defaultProfileImage);
+                });
+            }
+        });
+    }
+
+    function handleStartBooking() {
+        // --> check if the user is logged in and has accessID 2
+        $.ajax({
+            url: '../Home/CheckCurrentUser',
+            type: 'GET',
+            success: function (response) {
+                if (response.isLoggedIn) {
+                    if (response.accessID === 2) {
+                        // --> user is logged in and has accessID 2 (patient), proceed to the Booking page
+                        window.location.href = '../Patient/Booking';
+                    } else {
+                        // --> user is logged in but does not have accessID 2 (admin), show error and redirect
+                        alert('Booking is for patients only. Redirecting to Admin...');
+                        window.location.href = '../Admin/AdminDashboard';
+                    }
+                } else {
+                    // --> user is not logged in, redirect to the Signup page
+                    window.location.href = '../Home/SignUp';
+                }
+            },
+            error: function () {
+                alert('Unable to verify user state. Please try again.');
+            }
+        });
+    }
+
+</script>

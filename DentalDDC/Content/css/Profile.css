@@ -1,0 +1,509 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&display=swap');
+
+
+body, .profile-container, .profile-section, label, .edit-btn, .field-row, .dental-chart-table {
+    font-family: 'Nunito', sans-serif;
+}
+
+
+/* SLIDESHOW DENTAL CHART */
+.slideshow {
+    width: 80%;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.slide {
+    position: relative;
+    display: none;
+    text-align: center;
+}
+
+    .slide.active {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+.slideshow img {
+    width: 100%; /* Make it responsive */
+    height: auto; /* Maintain aspect ratio */
+    max-height: 300px; /* Adjust max height if needed */
+    border-radius: 15px;
+    object-fit: cover;
+}
+
+.caption {
+    font-size: 1rem;
+    color: #555;
+    margin-top: 5px;
+    text-align: center;
+    width: 100%;
+}
+
+/* Navigation Buttons */
+.slideprev, .slidenext {
+    cursor: pointer;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #9cc473;
+    font-size: 1.5rem;
+    background: none;
+    border: none;
+    z-index: 1;
+    padding: 10px;
+}
+
+.slideprev {
+    left: -20px; /* Adjusted for smaller images */
+}
+
+.slidenext {
+    right: -20px; /* Adjusted for smaller images */
+}
+
+    .slideprev:hover, .slidenext:hover {
+        color: #bad69e;
+    }
+
+/* General Container Styling */
+.profile-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 14px;
+}
+
+.profile-info-container {
+    display: flex;
+    flex-direction: column; /* Changed from row to column for consistent width control */
+    gap: 20px;
+}
+
+/* Profile Section Styling */
+.profile-section {
+    background-color: #ffffff;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Profile Info Grid */
+.profile-info-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* Equal columns */
+    gap: 20px; /* Consistent spacing */
+    width: 100%;
+}
+
+/* Profile Picture Section */
+.profile-picture-column {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+.profile-picture-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.profile-picture-section p {
+    margin-top: 0;
+}
+
+    .profile-picture-section h2 {
+        margin-bottom: 0;
+    }
+
+.profile-picture {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #e0e0e0;
+    margin-bottom: 10px;
+}
+
+/* Personal Info Fields Styling */
+.personal-info-column {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    width: 100%;
+}
+
+.field-row {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-bottom: 10px;
+}
+
+label {
+    margin-bottom: 5px;
+}
+
+/* Compact Input Styling */
+.compact-input, .profile-input {
+    padding: 8px; /* Provides adequate internal padding */
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 14px;
+    width: 100%; /* Ensures it takes full column width */
+}
+
+/* Profile Input Styling */
+.profile-input {
+    background-color: #f9f9f9;
+    transition: border-color 0.2s ease-in-out;
+}
+
+    .profile-input:focus {
+        border-color: #9cc473;
+        outline: none;
+    }
+
+.form-control {
+    width: 100%;
+    padding: 8px;
+    border-radius: 4px;
+    border: 1px solid #ddd;
+    font-size: 14px;
+}
+
+/* Custom styling for the file input button */
+.custom-file-upload {
+    display: inline-block;
+    width: 40px; /* Set equal width and height for a perfect circle */
+    height: 40px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 14px;
+    color: #fff;
+    background-color: #9cc473;
+    border: 2px solid #9cc473;
+    border-radius: 50%; /* Full circle */
+    cursor: pointer;
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+    
+    left: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center; /* Center content inside */
+}
+
+    /* Hide the default file input */
+    .custom-file-upload input[type="file"] {
+        display: none;
+    }
+
+    /* Add hover effect */
+    .custom-file-upload:hover {
+        background-color: #7db85c;
+        border-color: #7db85c;
+    }
+
+
+/* Medical History Grid */
+.medical-history-section {
+    background-color: #ffffff;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+    .medical-history-section h2, .profile-section h2 {
+        color: #333;
+        
+        margin-bottom: 20px;
+        text-align: left;
+    }
+
+.medical-history-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+/* Card-like styling for grouped sections */
+.medical-history-group {
+    background-color: #f9f9f9;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 20px;
+    flex: 1 1 45%;
+    min-width: 300px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    margin-bottom: 20px;
+}
+
+    .medical-history-group h3 {
+        font-size: 16px;
+        margin-bottom: 15px;
+        color: #5A5A5A;
+        border-bottom: 2px solid #9cc473;
+        padding-bottom: 10px;
+    }
+
+/* Label and Input Styling */
+.medical-history-field-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+
+    .medical-history-field-row label {
+        flex: 1;
+        font-size: 14px;
+        color: #333;
+    }
+
+.radio-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.medical-history-input {
+    flex: 1;
+    padding: 8px;
+    border-radius: 4px;
+    border: 1px solid #ddd;
+    font-size: 14px;
+    width: 80%;
+    transition: border-color 0.2s;
+    gap: 5px;
+}
+
+    .medical-history-input:focus {
+        border-color: #9cc473;
+        outline: none;
+    }
+
+/* Medical Input Styling */
+.medical-input {
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 14px;
+    width: 100%;
+    background-color: #f2f8f2;
+    transition: border-color 0.2s ease-in-out;
+}
+
+    .medical-input:focus {
+        border-color: #9cc473;
+        outline: none;
+    }
+
+.medical-edit-btn {
+
+    width: 48%;
+    padding: 12px;
+    border: 2px solid #9cc473;
+    border-radius: 20px;
+    background-color: white;
+    font-size: 14px;
+    font-family: 'Nunito', sans-serif;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+    .medical-edit-btn:hover {
+        background-color: #bad69e; /* Light green on hover */
+        border-color: #bad69e;
+        color: white;
+    }
+
+
+/* Dental Chart Styling */
+.dental-chart-grid {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 5px;
+    margin-bottom: 20px;
+    width: 100%;
+}
+/*.dental-chart-grid {
+    display: flex;
+    gap: 5px;
+}*/
+
+.dentists-header {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    margin-bottom: 15px; /* Adds spacing between the button and the table */
+}
+
+.slideshow-column {
+    flex: 1; /* Allows it to shrink if needed */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: auto; /* Prevents unnecessary height */
+    max-width: fit-content; /* Ensures it only takes necessary width */
+}
+
+.dental-chart-column {
+    flex: 2; /* Takes more space */
+}
+
+.dental-chart-image {
+    width: 100%;
+    max-width: 200px;
+    height: auto;
+}
+
+.dental-chart-table-container {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+
+.dental-chart-table {
+    width: 100%;
+    border-collapse: collapse;
+    border: 1px solid #ccc;
+}
+
+    .dental-chart-table th, .dental-chart-table td {
+        padding: 12px;
+        border: 1px solid #ddd;
+        text-align: center;
+    }
+
+    .dental-chart-table th {
+        background-color: #f3f3f3;
+        font-weight: bold;
+    }
+
+/* Schedule Grid Styling */
+.schedule-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.schedule-column {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.schedule-section {
+    font-family: 'Nunito', sans-serif;
+    padding: 20px;
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    max-width: 600px;
+    margin: auto;
+}
+
+.day-row {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+    gap: 10px;
+}
+
+    .day-row label {
+        font-weight: bold;
+        
+        width: 80px;
+    }
+
+    .day-row input[type="time"] {
+        width: 100px;
+        padding: 5px;
+        font-size: 0.9rem;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+    }
+
+    .day-row span {
+        margin: 0 5px;
+        font-weight: normal;
+    }
+
+input[type="checkbox"] {
+    margin-right: 5px;
+}
+
+.day-row label {
+    font-weight: lighter;
+}
+
+
+
+
+/* Adjust h2 */
+h2 {
+    font-size: 18px;
+    font-weight: bold;
+    text-align: center;
+}
+
+/* BUTTONS */
+
+.profile-buttons, .medical-buttons {
+    margin-top: 10px;
+    margin-bottom: 15px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    justify-content: flex-end;
+    width: auto; /* Ensures the container only takes up necessary space */
+}
+
+.edit-btn, .save-btn {
+    font-family: 'Nunito', sans-serif;
+    padding: 10px 20px;
+    border-radius: 20px;
+    border: none;
+    font-size: 14px;
+    background-color: #9cc473;
+    color: white;
+    border: 2px solid #9cc473;
+    cursor: pointer;
+}
+
+.edit-btn:hover, .save-btn:hover {
+    background-color: transparent;
+    border: 2px solid #9cc473;
+    color: #9cc473;
+}
+
+.cancel-btn {
+    font-family: 'Nunito', sans-serif;
+    padding: 10px 20px;
+    border-radius: 20px;
+    border: none;
+    font-size: 14px;
+    background-color: #cacaca;
+    color: white;
+    border: 2px solid #cacaca;
+    cursor: pointer;
+}
+
+    .cancel-btn:hover {
+        background-color: #a8a8a8;
+        border: 2px solid #a8a8a8;
+        color: white;
+    }

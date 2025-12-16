@@ -1,0 +1,927 @@
+﻿
+@{
+    ViewBag.Title = "PatientProfile";
+    Layout = "~/Views/Shared/_Layout2.cshtml";
+}
+
+<environment>
+    <link rel="stylesheet" href="~/Content/CSS/Profile.css" />
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css">
+</environment>
+
+<main>
+    <div class="profile-container">
+        <button type="button" class="btn btn-primary" style="margin-bottom: 10px;" id="backButton"><i class="bi bi-arrow-left"></i> Back</button>
+        <div class="profile-info-container">
+            <!-- Profile Info Section -->
+            <div class="profile-section">
+                <div class="profile-info-grid">
+                    <div class="profile-picture-column">
+                        <div class="profile-picture-section">
+                            @*<img id="profilePicture"
+                                src="@(string.IsNullOrEmpty(Model.ProfilePicture) ? Url.Content("~/Content/assets/default-profile.png") : Model.ProfilePicture)"
+                                alt="Profile Picture"
+                                class="profile-picture" />*@
+                            <img id="profilePicture"
+                                 @*src="@(string.IsNullOrEmpty(ViewBag.User.ProfilePicture) ? Url.Content("~/Content/assets/default-profile.png") : ViewBag.User.ProfilePicture)"*@
+                                 alt="Profile Picture"
+                                 class="profile-picture" />
+                            <div id="fileUploadContainer" style="display: none;">
+                                <label class="custom-file-upload">
+                                    <input type="file" id="ProfilePictureUpload" value="@ViewBag.User.ProfilePicture" name="ProfilePictureUpload" accept="image/*" onchange="previewAndUploadPicture()" />
+                                    <i class="bi bi-upload"></i>
+                                </label>
+                            </div>
+                            <h2>@Model.FirstName @Model.LastName</h2>
+                            <p>@Model.AccessType</p>
+                        </div>
+                    </div>
+                    <div class="personal-info-column">
+                        <div class="field-row">
+                            <label>Email</label>
+                            <label id="lblEmail" class="form-control compact-input profile-input" disabled required> @ViewBag.User.EmailAddress </label>
+                        </div>
+                        <div class="field-row">
+                            <label>Phone Number</label>
+                            <input id="txtPhoneNumber" type="text" value="@ViewBag.User.PhoneNumber" class="form-control compact-input profile-input" disabled required />
+                        </div>
+                        <div class="field-row">
+                            <label>Address</label>
+                            <input id="txtAddress" type="text" value="@ViewBag.User.Address" class="form-control compact-input profile-input" disabled required />
+                        </div>
+                    </div>
+                    <div class="personal-info-column">
+                        <div class="field-row">
+                            <label>Sex</label>
+                            <select id="ddSex" name="Sex" class="form-control compact-input profile-input" disabled required>
+                                <option value="M" selected="@(ViewBag.User.Sex == 'M' ? true : false)">Male</option>
+                                <option value="F" selected="@(ViewBag.User.Sex == 'F' ? true : false)">Female</option>
+                                <option value="O" selected="@(ViewBag.User.Sex == 'O' ? true : false)">Other</option>
+                            </select>
+                        </div>
+                        <div class="field-row">
+                            <label>Civil Status</label>
+                            <select id="ddCivilStatus" name="CivilStatus" value="@ViewBag.User.CivilStatus" class="form-control compact-input profile-input" disabled required>
+                                <option value="Single" selected="@(ViewBag.User.CivilStatus == "Single" ? true : false)">Single</option>
+                                <option value="Married" selected="@(ViewBag.User.CivilStatus == "Married" ? true : false)">Married</option>
+                                <option value="Divorced" selected="@(ViewBag.User.CivilStatus == "Divorced" ? true : false)">Divorced</option>
+                                <option value="Widowed" selected="@(ViewBag.User.CivilStatus == "Widowed" ? true : false)">Widowed</option>
+                            </select>
+                        </div>
+
+
+                        <div class="field-row">
+                            <label>Occupation</label>
+                            <input id="txtOccupation" type="text" value="@ViewBag.User.Occupation" class="form-control compact-input profile-input" disabled required />
+                        </div>
+
+
+                    </div>
+                    <div class="personal-info-column">
+                        <div class="field-row">
+                            <label>Birthday</label>
+                            <input id="txtBirthday" type="date" name="txtBirthday" class="form-control compact-input profile-input" disabled required />
+                        </div>
+
+                        <div class="field-row">
+                            <label>Guardian Name</label>
+                            <input id="txtGuardianName" type="text" value="@ViewBag.User.GuardianName" class="form-control compact-input profile-input" disabled required />
+                        </div>
+                        <div class="field-row">
+                            <label>Guardian Phone</label>
+                            <input id="txtGuardianPhone" type="text" value="@ViewBag.User.GuardianPhoneNumber" class="form-control compact-input profile-input" disabled required />
+                        </div>
+
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="medical-history-section">
+            <h2>Medical History</h2>
+
+            <div class="medical-history-container">
+
+                <!-- Chronic Conditions Section -->
+                <div class="medical-history-group">
+                    <h3>Chronic Conditions</h3>
+                    <div class="medical-history-field-row">
+                        <label>Anemia</label>
+                        <div class="radio-group">
+                            <input type="radio" id="anemiaYes" name="anemia" value="true" class="medical-input" disabled />
+                            <label for="anemia">Yes</label>
+
+                            <input type="radio" id="anemiaNo" name="anemia" value="false" class="medical-input" disabled checked="checked" />
+                            <label for="anemia">No</label>
+                        </div>
+                    </div>
+                    <div class="medical-history-field-row">
+                        <label>Diabetes</label>
+                        <div class="radio-group">
+                            <input type="radio" id="diabetesYes" name="diabetes" value="true" class="medical-input" disabled />
+                            <label for="diabetes">Yes</label>
+
+                            <input type="radio" id="diabetesNo" name="diabetes" value="false" class="medical-input" disabled checked="checked" />
+                            <label for="diabetes">No</label>
+                        </div>
+                    </div>
+                    <div class="medical-history-field-row">
+                        <label>Hepatitis</label>
+                        <div class="radio-group">
+                            <input type="radio" id="hepatitisYes" name="hepatitis" value="true" class="medical-input" disabled />
+                            <label for="hepatitis">Yes</label>
+
+                            <input type="radio" id="hepatitisNo" name="hepatitis" value="false" class="medical-input" disabled checked="checked" />
+                            <label for="hepatitis">No</label>
+                        </div>
+                    </div>
+                    <div class="medical-history-field-row">
+                        <label>Asthma</label>
+                        <div class="radio-group">
+                            <input type="radio" id="asthmaYes" name="asthma" value="true" class="medical-input" disabled />
+                            <label for="asthma">Yes</label>
+
+                            <input type="radio" id="asthmaNo" name="asthma" value="false" class="medical-input" disabled checked="checked" />
+                            <label for="asthma">No</label>
+                        </div>
+                    </div>
+                    <div class="medical-history-field-row">
+                        <label>Abnormal Heart Condition</label>
+                        <div class="radio-group">
+                            <input type="radio" id="abnormalHeartConditionYes" name="abnormalHeartCondition" value="true" class="medical-input" disabled />
+                            <label for="abnormalHeartCondition">Yes</label>
+
+                            <input type="radio" id="abnormalHeartConditionNo" name="abnormalHeartCondition" value="false" class="medical-input" disabled checked="checked" />
+                            <label for="abnormalHeartCondition">No</label>
+                        </div>
+                    </div>
+                    <div class="medical-history-field-row">
+                        <label>Abnormal Bleeding from a cut</label>
+                        <div class="radio-group">
+                            <input type="radio" id="abnormalBleedingYes" name="abnormalBleeding" value="true" class="medical-input" disabled />
+                            <label for="abnormalBleeding">Yes</label>
+
+                            <input type="radio" id="abnormalBleedingNo" name="abnormalBleeding" value="false" class="medical-input" disabled checked="checked" />
+                            <label for="abnormalBleeding">No</label>
+                        </div>
+                    </div>
+                    <div class="medical-history-field-row">
+                        <label>Rheumatic Heart Disease</label>
+                        <div class="radio-group">
+                            <input type="radio" id="rheumaticHeartDiseaseYes" name="rheumaticHeartDisease" value="true" class="medical-input" disabled />
+                            <label for="rheumaticHeartDisease">Yes</label>
+
+                            <input type="radio" id="rheumaticHeartDiseaseNo" name="rheumaticHeartDisease" value="false" class="medical-input" disabled checked="checked" />
+                            <label for="rheumaticHeartDisease">No</label>
+                        </div>
+                    </div>
+                    <div class="medical-history-field-row">
+                        <label>Heart Murmur</label>
+                        <div class="radio-group">
+                            <input type="radio" id="heartMurmurYes" name="heartMurmur" value="true" class="medical-input" disabled />
+                            <label for="heartMurmurYes">Yes</label>
+
+                            <input type="radio" id="heartMurmurNo" name="heartMurmur" value="false" class="medical-input" disabled checked="checked" />
+                            <label for="heartMurmurNo">No</label>
+                        </div>
+                    </div>
+                    <div class="medical-history-field-row">
+                        <label>High Blood Pressure</label>
+                        <div class="radio-group">
+                            <input type="radio" id="highBloodPressureYes" name="highBloodPressure" value="true" class="medical-input" disabled />
+                            <label for="highBloodPressure">Yes</label>
+
+                            <input type="radio" id="highBloodPressureNo" name="highBloodPressure" value="false" class="medical-input" disabled checked="checked" />
+                            <label for="highBloodPressureNo">No</label>
+                        </div>
+                    </div>
+                    <div class="medical-history-field-row">
+                        <label>Blood Pressure (if known)</label>
+                        <input id="txtBloodPressure" type="text" value="@ViewBag.User.BloodPressure" class="medical-history-input medical-input" disabled required />
+                    </div>
+                </div>
+
+                <!-- Allergies Section -->
+                <div class="medical-history-group">
+                    <h3>Allergies</h3>
+                    <div class="medical-history-field-row">
+                        <label>Allergies</label>
+                        <div class="radio-group">
+                            <input type="radio" id="allergiesYes" name="allergies" value="true" class="medical-input" disabled />
+                            <label for="allergies">Yes</label>
+
+                            <input type="radio" id="allergiesNo" name="allergies" value="false" class="medical-input" disabled checked="checked" />
+                            <label for="allergies">No</label>
+                        </div>
+                    </div>
+                    <div class="medical-history-field-row">
+                        <label>Penicillin Allergy</label>
+                        <div class="radio-group">
+                            <input type="radio" id="penicillinYes" name="penicillin" value="true" class="medical-input" disabled>
+                            <label for="penicillin">Yes</label>
+
+                            <input type="radio" id="penicillinNo" name="penicillin" value="false" class="medical-input" disabled checked="checked" />
+                            <label for="penicillin">No</label>
+                        </div>
+                    </div>
+                    <div class="medical-history-field-row">
+                        <label>Local Anesthetic Allergy</label>
+                        <div class="radio-group">
+                            <input type="radio" id="localAnestheticYes" name="localAnesthetic" value="true" class="medical-input" disabled>
+                            <label for="localAnesthetic">Yes</label>
+
+                            <input type="radio" id="localAnestheticNo" name="localAnesthetic" value="false" class="medical-input" disabled checked="checked" />
+                            <label for="localAnesthetic">No</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Medications Section -->
+                <div class="medical-history-group">
+                    <h3>Medications</h3>
+                    <div class="medical-history-field-row">
+                        <label>Taking Medication</label>
+                        <div class="radio-group">
+                            <input type="radio" id="takingMedicineYes" name="takingMedicine" value="true" class="medical-input" disabled>
+                            <label for="takingMedicine">Yes</label>
+
+                            <input type="radio" id="takingMedicineNo" name="takingMedicine" value="false" class="medical-input" disabled checked="checked" />
+                            <label for="takingMedicine">No</label>
+                        </div>
+                    </div>
+                    <div class="medical-history-field-row">
+                        <label>If yes, what?</label>
+                        <input id="txtMedicineDetails" type="text" value="@ViewBag.User.MedicineDetails" class="medical-history-input medical-input" disabled required />
+                    </div>
+                    <div class="medical-history-field-row">
+                        <label>Under Physician Care</label>
+                        <div class="radio-group">
+                            <input type="radio" id="underPhysicianCareYes" name="underPhysicianCare" value="true" class="medical-input" disabled>
+                            <label for="underPhysicianCare">Yes</label>
+
+                            <input type="radio" id="underPhysicianCareNo" name="underPhysicianCare" value="false" class="medical-input" disabled checked="checked">
+                            <label for="underPhysicianCare">No</label>
+                        </div>
+                    </div>
+                    <div class="medical-history-field-row">
+                        <label>Name of Physician</label>
+                        <input id="txtPhysicianName" type="text" value="@ViewBag.User.PhysicianName" class="medical-history-input medical-input" disabled required />
+                    </div>
+                    <div class="medical-history-field-row">
+                        <label>Physician Phone Number</label>
+                        <input id="txtPhysicianPhoneNumber" type="text" value="@ViewBag.User.PhysicianPhoneNumber" class="medical-history-input medical-input" disabled required />
+                    </div>
+                </div>
+
+                <!-- Emergency Contact Section -->
+                <div class="medical-history-group">
+                    <h3>Emergency Contact</h3>
+                    <div class="medical-history-field-row">
+                        <label>Emergency Contact Person</label>
+                        <input id="txtEmergencyContactPerson" type="text" value="@ViewBag.User.EmergencyContactPerson" class="medical-history-input medical-input" disabled required />
+                    </div>
+                    <div class="medical-history-field-row">
+                        <label>Emergency Contact Phone</label>
+                        <input id="txtEmergencyContactPhoneNumber" type="text" value="@ViewBag.User.EmergencyContactPhoneNumber" class="medical-history-input medical-input" disabled required />
+                    </div>
+                    <div class="medical-history-field-row">
+                        <label>Home Address</label>
+                        <input id="txtEmergencyContactAddress" type="text" value="@ViewBag.User.EmergencyContactAddress" class="medical-history-input medical-input" disabled required />
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="profile-section">
+            <h2>Dental Chart</h2>
+
+            <div class="dental-chart-grid">
+                <!-- First column: Slideshow -->
+                <div class="dental-chart-column slideshow-column">
+                    <div class="slideshow">
+                        <div class="slide active">
+                            <img src="~/Content/assets/permanent_teeth.png" alt="Slide 1">
+                            <div class="caption">Permanent Teeth Chart</div>
+                        </div>
+                        <div class="slide">
+                            <img src="~/Content/assets/primary_baby_teeth.png" alt="Slide 2">
+                            <div class="caption">Primary (Baby) Teeth Chart</div>
+                        </div>
+                        <div class="slideprev" onclick="changeSlide(-1)"><i class="bi bi-chevron-left"></i></div>
+                        <div class="slidenext" onclick="changeSlide(1)"><i class="bi bi-chevron-right"></i></div>
+                    </div>
+                </div>
+                <!-- Second column: Table -->
+                <div class="dental-chart-column">
+                    <div class="dental-chart-table-container">
+                        <div class="dentists-header">
+                            @if (@DentalDDC.Library.Security.AppState.CurrentState.accessID == 4)
+                            {
+                            <button type="button" class="btn btn-primary" id="addDentalChartButton">
+                                Add Dental Chart
+                            </button>            
+                            }
+                        </div>
+                        <table id="tblDentalChart" class="display" style="width:100%">
+                            <thead>
+                                <tr>
+                                    @*<th></th>*@
+                                    <th>Entry ID</th>
+                                    <th>Tooth Number</th>
+                                    <th>Status</th>
+                                    <th>Last Updated</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tfoot>
+                                <tr>
+                                    @*<th></th>*@
+                                    <th>Entry ID</th>
+                                    <th>Tooth Number</th>
+                                    <th>Status</th>
+                                    <th>Last Updated</th>
+                                    <th>Action</th>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    <div class="profile-section">
+        <h2>Appointment History</h2>
+        <!-- Filters Section -->
+        <div class="date-filters">
+            @*<label for="fromDate">From</label>
+            <input type="date" id="fromDate" class="filter-input" />
+
+            <label for="untilDate">Until</label>
+            <input type="date" id="untilDate" class="filter-input" />
+
+             Apply Filter Button 
+            <button class="btn btn-secondary" id="applyFilter" onclick="filterAppointments()">Apply Filter</button>*@
+            <div id="extractButtonContainer"></div>
+        </div>
+
+        <!-- Appointments Table -->
+        <table id="tblAppointments" class="display" style="width:100%">
+            <thead>
+                <tr>
+                    @*<th></th>*@
+                    @*<th>Action</th>*@
+                    @*<th>ID</th>*@
+                    <th>Patient</th>
+                    <th>Doctor</th>
+                    <th>Service</th>
+                    @*<th>Duration</th>*@
+                    <th>Start Time</th>
+                    <th>End Time</th>
+                    <th>Status</th>
+                    <th>Check In</th>
+                    <th>Check Out</th>
+                    <th>Amount</th>
+                    <th>Payment</th>
+                </tr>
+            </thead>
+            <tfoot>
+                <tr>
+                    @*<th></th>*@
+                    @*<th>Action</th>*@
+                    @*<th>ID</th>*@
+                    <th>Patient</th>
+                    <th>Doctor</th>
+                    <th>Service</th>
+                    @*<th>Duration</th>*@
+                    <th>Start Time</th>
+                    <th>End Time</th>
+                    <th>Status</th>
+                    <th>Check In</th>
+                    <th>Check Out</th>
+                    <th>Amount</th>
+                    <th>Payment</th>
+                </tr>
+            </tfoot>
+        </table>
+    </div>
+ </div>
+    
+</main>
+
+<!-- Add and Edit Dental Chart Modal -->
+<div class="modal-overlay" id="modalOverlay" style="display: none;"></div>
+
+<div class="modal" tabindex="-1" role="dialog" id="modalDentalChart" style="display: none;" data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    <i class="bi bi-file-medical"></i>
+                    Dental Chart
+                </h5>
+                <button type="button" class="btn btn-close" id="exitButton" data-bs-dismiss="modal" aria-label="Close" onclick="closeModal()"></button>
+            </div>
+            <div class="modal-body">
+                <form id="dentalChartForm">
+                    <div class="mb-3">
+                        <input type="text" class="form-control" id="txtToothNum" placeholder="Tooth Number" required />
+                    </div>
+                    <div class="mb-3">
+                        <input type="text" class="form-control" id="txtToothStatus" placeholder="Tooth Status" required />
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="submit" class="btn btn-primary" id="addSaveDCbtn" onclick="saveTeeth('submit')">Add</button>
+                <button type="submit" class="btn btn-primary" id="editSaveDCbtn" onclick="saveTeeth('edit')">Edit</button>
+                <button type="button" class="btn 
+                        " id="closeButton" data-bs-dismiss="modal" onclick="closeModal()">Cancel</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<input type="hidden" id="hdnEntryID" />
+<input type="hidden" id="hdnUserID" />
+
+<script type="text/javascript">
+    $(document).ready(function () {
+        hideLoader();
+        $('#hdnUserID').val('@ViewBag.User.UserID');
+        getAppointments();
+
+        // #region medical history
+        if ('@ViewBag.User.Anemia' == 'True') {
+            $('#anemiaYes').prop('checked', 'checked');
+            $('#anemiaYes').prop('checked', 'checked');
+        }
+        if ('@ViewBag.User.Anemia' == 'False') {
+            $('#anemiaNo').prop('checked', 'checked');
+        }
+
+        if ('@ViewBag.User.Diabetes' == 'True') {
+            $('#diabetesYes').prop('checked', 'checked');
+        }
+        if ('@ViewBag.User.Diabetes' == 'False') {
+            $('#diabetesNo').prop('checked', 'checked');
+        }
+
+        if ('@ViewBag.User.Hepatitis' == 'True') {
+            $('#hepatitisYes').prop('checked', 'checked');
+        }
+        if ('@ViewBag.User.Hepatitis' == 'False') {
+            $('#hepatitisNo').prop('checked', 'checked');
+        }
+
+        if ('@ViewBag.User.Asthma' == 'True') {
+            $('#asthmaYes').prop('checked', 'checked');
+        }
+        if ('@ViewBag.User.Asthma' == 'False') {
+            $('#asthmaNo').prop('checked', 'checked');
+        }
+
+        if ('@ViewBag.User.AbnormalHeartCondition' === 'True') {
+            $('#abnormalHeartConditionYes').prop('checked', true);
+        }
+        if ('@ViewBag.User.AbnormalHeartCondition' === 'False') {
+            $('#abnormalHeartConditionNo').prop('checked', true);
+        }
+
+        if ('@ViewBag.User.AbnormalBleeding' === 'True') {
+            $('#abnormalBleedingYes').prop('checked', true);
+        }
+        if ('@ViewBag.User.AbnormalBleeding' === 'False') {
+            $('#abnormalBleedingNo').prop('checked', true);
+        }
+
+        if ('@ViewBag.User.RheumaticHeartDisease' === 'True') {
+            $('#rheumaticHeartDiseaseYes').prop('checked', true);
+        }
+        if ('@ViewBag.User.RheumaticHeartDisease' === 'False') {
+            $('#rheumaticHeartDiseaseNo').prop('checked', true);
+        }
+
+        if ('@ViewBag.User.HeartMurmur' === 'True') {
+            $('#heartMurmurYes').prop('checked', true);
+        }
+        if ('@ViewBag.User.HeartMurmur' === 'False') {
+            $('#heartMurmurNo').prop('checked', true);
+        }
+
+        if ('@ViewBag.User.HighBloodPressure' === 'True') {
+            $('#highBloodPressureYes').prop('checked', true);
+        }
+        if ('@ViewBag.User.HighBloodPressure' === 'False') {
+            $('#highBloodPressureNo').prop('checked', true);
+        }
+
+        if ('@ViewBag.User.Allergies' === 'True') {
+            $('#allergiesYes').prop('checked', true);
+        }
+        if ('@ViewBag.User.Allergies' === 'False') {
+            $('#allergiesNo').prop('checked', true);
+        }
+
+        if ('@ViewBag.User.Penicillin' === 'True') {
+            $('#penicillinYes').prop('checked', true);
+        }
+        if ('@ViewBag.User.Penicillin' === 'False') {
+            $('#penicillinNo').prop('checked', true);
+        }
+
+        if ('@ViewBag.User.LocalAnesthetic' === 'True') {
+            $('#localAnestheticYes').prop('checked', true);
+        }
+        if ('@ViewBag.User.LocalAnesthetic' === 'False') {
+            $('#localAnestheticNo').prop('checked', true);
+        }
+
+        if ('@ViewBag.User.TakingMedicine' === 'True') {
+            $('#takingMedicineYes').prop('checked', true);
+        }
+        if ('@ViewBag.User.TakingMedicine' === 'False') {
+            $('#takingMedicineNo').prop('checked', true);
+        }
+
+        if ('@ViewBag.User.UnderPhysicianCare' === 'True') {
+            $('#underPhysicianCareYes').prop('checked', true);
+        }
+        if ('@ViewBag.User.UnderPhysicianCare' === 'False') {
+            $('#underPhysicianCareNo').prop('checked', true);
+        }
+
+        // #endregion
+
+        // --> birthday
+        $("#txtBirthday").val(formatDate("@ViewBag.User.Birthday"))
+
+        var table = $('#tblDentalChart').DataTable({
+            "autoWidth": false,
+            "dom": 'Bfrtip',
+            "language": {
+                "search": "",
+                "searchPlaceholder": "Search"
+            },
+            "buttons": [
+                {
+                    extend: 'excelHtml5',
+                    text: '<i class="bi bi-file-earmark-arrow-down"></i> Extract',
+                    className: 'btn btn-primary',
+                    titleAttr: 'EXTRACT',
+                    filename: function () {
+                        var currentDate = new Date();
+                        var day = currentDate.getDate();
+                        var month = currentDate.getMonth() + 1;
+                        var year = currentDate.getFullYear();
+                        var hour = currentDate.getHours();
+                        var minute = currentDate.getMinutes();
+                        return 'DentalChart_' + month + "-" + day + "-" + year + "_" + hour + "-" + minute;
+                    },
+                    title: '',
+                    exportOptions: {
+                        columns: ':visible'
+                    }
+                }
+            ],
+            "ajax": {
+                'url': '@Url.Action("GetDentalChartByID")',
+                'data': function (d) {
+                    d.userid = @ViewBag.User.UserID;
+                },
+                'dataSrc': ''
+            },
+            "columns": [
+                //{
+                //    "class": 'details-control',
+                //    "orderable": false,
+                //    "data": null,
+                //    "defaultContent": ''
+                //},
+                { "data": "EntryID" },
+                { "data": "ToothNumber" },
+                { "data": "ToothStatus" },
+                { "data": "LastUpdated" },
+                {
+                    "data": "ActionLink",
+                    "orderable": false,
+                    "searchable": false,
+                    "render": function (data, type, row) {
+                        return data;
+                    }
+                }
+            ],
+            "order": [[1, 'asc']]
+        });
+
+        if (@DentalDDC.Library.Security.AppState.CurrentState.accessID != 4) {
+             table.columns([5]).visible(false);
+        }
+
+          displayProfilePic("@ViewBag.User.UserID");
+
+    });
+
+    function displayProfilePic(id) {
+    $.ajax({
+        url: '../Home/GetProfilePicture',
+        dataType: 'JSON',
+        data: {
+            id:id
+
+        },
+        success: function (data) {
+            $.each(data, function (i, result) {
+                $('#profilePicture').prop("src", (result.ProfilePicture != null && result.ProfilePicture != "")  ? result.ProfilePicture : "@Url.Content("~/Content/assets/default-profile.png")");
+
+            });
+        }
+    });
+}
+
+    $("#backButton").on("click", function () {
+        window.history.back();
+    });
+
+    $("#addDentalChartButton").on("click", openAddDentalChartModal);
+
+    $("#closeButton").on("click", closeModal);
+    $("#exitButton").on("click", closeModal);
+
+    $("#deleteDentalChart").on("click", function () {
+        var entryid = $('#hdnEntryID').value;
+
+        if (confirm("Are you sure you want to delete this dental chart?")) {
+            deleteDentalChart(entryid);
+        }
+    });
+
+    let slideIndex = 1;
+    showSlide(slideIndex);
+
+    function changeSlide(n) {
+        showSlide(slideIndex += n);
+    }
+
+    function showSlide(n) {
+        const slides = document.getElementsByClassName("slide");
+        if (n > slides.length) { slideIndex = 1; }
+        if (n < 1) { slideIndex = slides.length; }
+        for (let i = 0; i < slides.length; i++) {
+            slides[i].classList.remove("active");
+        }
+        slides[slideIndex - 1].classList.add("active");
+    }
+
+    function toggleEditMode() {
+
+        const editButton = document.getElementById('EditButton');
+        const saveButton = document.getElementById('SaveButton');
+        const cancelButton = document.getElementById('CancelButton');
+        const inputs = document.querySelectorAll('input, select, textarea');
+        const fileUploadContainer = document.getElementById('fileUploadContainer');
+        const availabilityCheckboxes = document.querySelectorAll("input[type='checkbox']");
+        const availabilityInputs = document.querySelectorAll('.availability-input');
+
+        // --> check current state and toggle between edit and view
+        const isEditMode = editButton.style.display !== 'none';
+
+        // --> toggle button visibility
+        editButton.style.display = isEditMode ? 'none' : 'inline-block';
+        saveButton.style.display = isEditMode ? 'inline-block' : 'none';
+        cancelButton.style.display = isEditMode ? 'inline-block' : 'none';
+
+        // --> enable or disable input
+        inputs.forEach(input => {
+            input.disabled = !isEditMode;
+        });
+
+        // enable of disable checkboxes
+        availabilityCheckboxes.forEach(checkbox => {
+            checkbox.disabled = !isEditMode;
+        });
+
+        // Enable or disable time inputs based on checkboxes
+        availabilityInputs.forEach(input => {
+            const day = input.id.replace(/Start|End/, ''); // Extract the day from the ID
+            const checkbox = document.getElementById(`${day}Check`);
+            if (checkbox) {
+                input.disabled = !isEditMode || !checkbox.checked; // Enable only if in edit mode and checkbox is checked
+            }
+        });
+
+        // Show or hide the file upload container
+        if (fileUploadContainer) {
+            fileUploadContainer.style.display = isEditMode ? 'block' : 'none';
+        }
+    }
+
+    function deleteDentalChart(entryid) {
+        $.ajax({
+            url: '../Admin/DeleteDentalChart',
+            type: 'POST',
+            data: {
+                entryid: entryid
+            },
+            success: function (result) {
+                if (result.success) {
+                    alert("Dental Chart deleted successfully.");
+                    location.reload();
+                } else {
+                    alert(result.error);
+                }
+            },
+            error: function (xhr, status, error) {
+                alert("An error occurred: " + error);
+            }
+        });
+    }
+
+    function closeModal() {
+        $("#modalOverlay").fadeOut();
+        $("#modalDentalChart").fadeOut();
+    }
+
+    function saveTeeth(type) {
+
+
+        if (type == "submit") {
+            var entryid = 0;
+
+        }
+        else {
+            var entryid = $('#hdnEntryID').val();
+        }
+
+        var userid = @ViewBag.User.UserID;
+        var toothNumber = $('#txtToothNum').val();
+        var toothStatus = $('#txtToothStatus').val();
+
+        $.ajax({
+            url: '../Admin/SaveDentalChart',
+            type: 'POST',
+            data: {
+                saveType: type,
+                userid: userid,
+                entryid: entryid,
+                toothNumber: toothNumber,
+                toothStatus: toothStatus
+            },
+            success: function (result) {
+                if (result.success) {
+                    alert("Tooth saved successfully.");
+                    closeModal();
+                    location.reload();
+                }
+                else {
+                    alert(result.error);
+                }
+            }
+        });
+    }
+
+    function editDentalChart(entryid) {
+        $.ajax({
+            url: '../Admin/GetDentalChartByEntryID',
+            dataType: 'JSON',
+            data: {
+                userid: '@ViewBag.User.UserID',
+                entryid: entryid
+            },
+            success: function (data) {
+                $.each(data, function (i, result) {
+                    $('#hdnEntryID').val(result.EntryID);
+                    $('#hdnUserID').val(result.UserID); // Ensure we store the patient's user ID
+
+                    $('#txtToothNum').val(result.ToothNumber);
+                    $('#txtToothStatus').val(result.ToothStatus);
+                    openEditDentalChartModal();
+                });
+            }
+        });
+    }
+
+    // #region modal
+    function openAddDentalChartModal() {
+        $("#modalOverlay").fadeIn();
+        $("#modalDentalChart").fadeIn();
+
+        $('#hdnEntryID').val("");
+        $('#hdnUserID').val(""); // Reset patient ID
+
+        $('#txtToothNum').val("");
+        $('#txtToothStatus').val("");
+
+        document.getElementById("addSaveDCbtn").style.display = "block";
+        document.getElementById("editSaveDCbtn").style.display = "none";
+    }
+
+    function openEditDentalChartModal() {
+        $("#modalOverlay").fadeIn();
+        $("#modalDentalChart").fadeIn();
+
+        document.getElementById("addSaveDCbtn").style.display = "none";
+        document.getElementById("editSaveDCbtn").style.display = "block";
+    }
+
+    function getAppointments(fromDate = "", untilDate = "") {
+    $('#tblAppointments').DataTable().destroy();
+
+    $('#tblAppointments').DataTable({
+        "scrollX": true,
+        "responsive": true,
+        "orderCellsTop": true,
+        "fixedHeader": true,
+        "dom": 'Bfrtip',
+        "language": {
+            "search": "",
+            "searchPlaceholder": "Search"
+        },
+        "buttons": [
+            {
+                extend: 'excelHtml5',
+                text: '<i class="bi bi-file-earmark-arrow-down"></i> Extract',
+                className: 'btn btn-primary',
+                titleAttr: 'EXTRACT',
+                filename: function () {
+                    var currentDate = new Date();
+                    var day = currentDate.getDate();
+                    var month = currentDate.getMonth() + 1;
+                    var year = currentDate.getFullYear();
+                    var hour = currentDate.getHours();
+                    var minute = currentDate.getMinutes();
+                    return 'Appointments_' + month + "-" + day + "-" + year + "_" + hour + "-" + minute;
+                },
+                title: '',
+                exportOptions: {
+                    columns: ':visible'
+                }
+            }
+        ],
+        "ajax": {
+            'url': '@Url.Action("GetAppointmentsByPatientID")',
+            'data': function (d) {
+
+                d.userid = @DentalDDC.Library.Security.AppState.CurrentState.userid, //--> user access
+                 d.patientid = @ViewBag.User.UserID //--> user access
+            },
+            'dataSrc': function (json) {
+                return json.length ? json : [];
+            }
+        },
+        "columns": [
+            //{
+            //    "class": 'details-control',
+            //    "orderable": false,
+            //    "data": null,
+            //    "defaultContent": ''
+            //},
+            //{
+            //    "data": "ActionLink",
+            //    "orderable": false,
+            //    "searchable": false,
+            //    "render": function (data, type, row) {
+            //        return data;
+            //    }
+            //},
+            //{ "data": "appointmentid" },
+            { "data": "patientname" },
+            { "data": "doctorname" },
+            { "data": "servicename" },
+           /* { "data": "duration" },*/
+            { "data": "StartDate" },
+            { "data": "EndDate" },
+            { "data": "status" },
+            { "data": "checkin" },
+            { "data": "checkout" },
+            { "data": "amount" },
+            { "data": "PaymentMethod" }
+        ],
+        "order": [[1, 'asc']],
+        "scrollX": true,
+        "autoWidth": true,
+        "initComplete": function () {
+            //$('#extractButtonContainer').html($('.dt-buttons button'));
+        }
+    });
+
+      @*if (@DentalDDC.Library.Security.AppState.CurrentState.accessID != 2) {
+       table.columns([5]).visible(false);
+   }*@
+}
+
+    function filterAppointments() { //<-- dinagdag ko to
+        var fromDate = document.getElementById("fromDate").value;
+        var untilDate = document.getElementById("untilDate").value;
+
+        if (new Date(fromDate) > new Date(untilDate)) {
+            alert("From Date cannot be later than Until Date.");
+            return;
+        }
+
+        getAppointments(fromDate, untilDate);
+    }
+</script>
+
+
+

@@ -1,0 +1,664 @@
+﻿@{
+    ViewBag.Title = "Patient Appointments";
+    Layout = "~/Views/Shared/_Layout2.cshtml";
+}
+
+<environment>
+    <link rel="stylesheet" href="~/Content/CSS/Appointments.css" />
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css">
+</environment>
+
+<div class="appointments-page">
+    <div class="appointments-content">
+        <div class="header-icon-title">
+            <i class="bi bi-clipboard-data"></i>
+            <h1>Reports</h1>
+        </div>
+
+        <!-- Appointments Summary -->
+        <div class="profile-section">
+            <h2>Appointments Summary</h2>
+
+            <!-- Filters Section -->
+            <div class="date-filters">
+                <label for="fromDateA">From</label>
+                <input type="date" id="fromDateA" class="filter-input" />
+                <label for="untilDateA">Until</label>
+                <input type="date" id="untilDateA" class="filter-input" />
+
+                <!-- Buttons -->
+                <button class="btn btn-secondary" id="applyFilterA" onclick="filterAppointments()">Apply Filter</button>
+                @*<div id="extractButtonContainerA"></div>*@
+                <button class="btn btn-primary" id="printAppointmentsReport" onclick="printAppointmentsReport()">Print</button>
+            </div>
+
+            <!-- Appointments Table -->
+            <table id="tblAppointments" class="display" style="width:100%">
+                <thead>
+                    <tr>
+                        <th>Appointment ID</th>
+                        <th>Patient</th>
+                        <th>Dentist</th>
+                        <th>Start Time</th>
+                        <th>End Time</th>
+                        <th>Service</th>
+                        <th>Status</th>
+                        <th>Remarks</th>
+                    </tr>
+                </thead>
+                <tfoot>
+                    <tr>
+                        <th>Appointment ID</th>
+                        <th>Patient</th>
+                        <th>Dentist</th>
+                        <th>Start Time</th>
+                        <th>End Time</th>
+                        <th>Service</th>
+                        <th>Status</th>
+                        <th>Remarks</th>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+
+        <!-- Gross Sales -->
+        <div class="profile-section">
+            <h2>Gross Sales</h2>
+
+            <!-- Filters Section -->
+            <div class="date-filters">
+                <label for="fromDate">From</label>
+                <input type="date" id="fromDate" class="filter-input" />
+                <label for="untilDate">Until</label>
+                <input type="date" id="untilDate" class="filter-input" />
+
+                <!-- Buttons -->
+                <button class="btn btn-secondary" id="applyFilter" onclick="filterSales()">Apply Filter</button>
+                @*<div id="extractButtonContainer"></div>*@
+                <button class="btn btn-primary" id="printSalesReport" onclick="printSalesReport()">Print</button>
+            </div>
+
+            <!-- Gross Sales Table -->
+            <table id="tblReports" class="display" style="width:100%">
+                <thead>
+                    <tr>
+                        <th>Payment ID</th>
+                        <th>Date</th>
+                        <th>Patient</th>
+                        @*<th>Reference ID</th>
+                        <th>Payment Method</th>*@
+                        <th>Amount</th>
+                    </tr>
+                </thead>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(document).ready(function () {
+        hideLoader();
+        getAppointments();
+        getSales();
+    });
+
+    function getAppointments() {
+
+        var fromDateA = $('#fromDateA').val();
+        var untilDateA = $('#untilDateA').val();
+
+
+        $('#tblAppointments').DataTable().destroy();
+
+        $('#tblAppointments').DataTable({
+            orderCellsTop: true,
+            fixedHeader: true,
+            dom: 'Bfrtip',
+            language: {
+                search: "",
+                searchPlaceholder: "Search"
+            },
+            buttons: {
+                dom: {
+                    button: {
+                        tag: 'button',
+                        className: ''
+                    }
+                },
+                buttons: [
+                    {
+                        extend: 'excelHtml5',
+                        text: '<i class="bi bi-file-earmark-arrow-down"></i> Extract',
+                        className: 'btn btn-primary',
+                        titleAttr: 'EXTRACT',
+                        filename: function () {
+                            var currentDate = new Date();
+                            var day = currentDate.getDate();
+                            var month = currentDate.getMonth() + 1;
+                            var year = currentDate.getFullYear();
+                            var hour = currentDate.getHours();
+                            var minute = currentDate.getMinutes();
+
+                            return 'Appointments_' + month + "-" + day + "-" + year + "_" + hour + "-" + minute;
+                        },
+                        title: '',
+                        exportOptions: {
+                            columns: ':visible',
+                            columns: "thead th:not(.noExport)",
+                        },
+                    },
+                ],
+                bAutoWidth: false,
+            },
+            ajax: {
+                'url': '@Url.Action("GetAppointmentsReport")',
+                'data': function (d) {
+                    d.startdate = fromDateA;
+                    d.enddate = untilDateA;
+                },
+                'dataSrc': ''
+            },
+            columns: [
+                { "data": "AppointmentID"},
+                { "data": "patientname" },
+                { "data": "doctorname" },
+                { "data": "StartDate" },
+                { "data": "EndDate" },
+                { "data": "ServiceName"},
+                { "data": "Status" },
+                { "data": "Remarks" },
+            ],
+            "pageLength": "100",
+            "order": [[1, 'asc']],
+            "scrollX": true,
+            "autoWidth": false,
+        //    "initComplete": function () {
+        //        $('#extractButtonContainerA').html($('.dt-buttons button'));
+        //    }
+        });
+    }
+
+    function getSales() {
+
+        var fromDate = $('#fromDate').val();
+        var untilDate = $('#untilDate').val();
+
+        $('#tblReports').DataTable().destroy();
+
+        $('#tblReports').DataTable({
+            orderCellsTop: true,
+            fixedHeader: true,
+            dom: 'Bfrtip',
+            language: {
+                search: "",
+                searchPlaceholder: "Search"
+            },
+            buttons: {
+                dom: {
+                    button: {
+                        tag: 'button',
+                        className: ''
+                    }
+                },
+                buttons: [
+                    {
+                        extend: 'excelHtml5',
+                        text: '<i class="bi bi-file-earmark-arrow-down"></i> Extract',
+                        className: 'btn btn-primary',
+                        titleAttr: 'EXTRACT',
+                        filename: function () {
+                            var currentDate = new Date();
+                            var day = currentDate.getDate();
+                            var month = currentDate.getMonth() + 1;
+                            var year = currentDate.getFullYear();
+                            var hour = currentDate.getHours();
+                            var minute = currentDate.getMinutes();
+
+                            return 'Gross Sales_' + month + "-" + day + "-" + year + "_" + hour + "-" + minute;
+                        },
+                        title: '',
+                        exportOptions: {
+                            columns: ':visible',
+                            columns: "thead th:not(.noExport)",
+                        },
+                    },
+                ],
+                bAutoWidth: false,
+            },
+            ajax: {
+                'url': '@Url.Action("GetSalesReport")',
+                'data': function (d) {
+                    d.startdate = fromDate;
+                    d.enddate = untilDate;
+                },
+                'dataSrc': ''
+            },
+            columns: [
+                { "data": "PaymentID"},
+                { "data": "date" },
+                { "data": "patientname" },
+                //{ "data": "ReferenceID" },
+                //{ "data": "PaymentMethod" },
+                { "data": "AmountWithCurrency" },
+            ],
+            "pageLength": "100",
+            "order": [[1, 'asc']],
+            "scrollX": true,
+            "autoWidth": false,
+        //    "initComplete": function () {
+        //        $('#extractButtonContainer').html($('.dt-buttons button'));
+        //    }
+        });
+    }
+
+    function filterAppointments() { 
+        var fromDateA = document.getElementById("fromDateA").value;
+        var untilDateA = document.getElementById("untilDateA").value;
+
+        if (new Date(fromDateA) > new Date(untilDateA)) {
+            alert("From Date can not be later than Until Date.");
+            return;
+        }
+
+        getAppointments();
+    }
+
+
+    function filterSales() { 
+        var fromDate = document.getElementById("fromDate").value;
+        var untilDate = document.getElementById("untilDate").value;
+
+        if (new Date(fromDate) > new Date(untilDate)) {
+            alert("From Date can not be later than Until Date.");
+            return;
+        }
+
+        getSales(fromDate, untilDate);
+    }
+
+    function goToReschedulePage() {
+        window.location.href = "/RescheduleAppointment";
+    }
+
+    function confirmCancel() {
+        document.getElementById("cancelModal").style.display = "block";
+    }
+
+    function closeModal() {
+        document.getElementById("cancelModal").style.display = "none";
+    }
+
+    function cancelAppointment() {
+        closeModal();
+        alert("Appointment has been canceled.");
+    }
+
+    function printAppointmentsReport() {
+        var fromDateA = $('#fromDateA').val();
+        var untilDateA = $('#untilDateA').val();
+
+        showLoader();
+        var logo = '<img src="../Content/assets/ddc-header.png" class="pdf-logo-center">';
+        var dateRangeText = '';
+
+        const monthNames = ["January", "February", "March", "April", "May", "June",
+            "July", "August", "September", "October", "November", "December"
+        ];
+
+        const formatDate = (dateObj) => {
+            const year = dateObj.getFullYear();
+            const month = monthNames[dateObj.getMonth()];
+            const day = String(dateObj.getDate()).padStart(2, '0');
+            return `${month} ${day}, ${year}`;
+        };
+
+        if (fromDateA && untilDateA) {
+            const fromDateObj = new Date(fromDateA);
+            const untilDateObj = new Date(untilDateA);
+
+            const formattedFromDate = formatDate(fromDateObj);
+            const formattedUntilDate = formatDate(untilDateObj);
+
+            dateRangeText = `<p>For the period of <strong> ${formattedFromDate} - ${formattedUntilDate} </strong> </p>`;
+        } else if (fromDateA) {
+            const fromDateObj = new Date(fromDateA);
+            const formattedFromDate = formatDate(fromDateObj);
+            dateRangeText = `<p>Starting from <strong> ${formattedFromDate} </strong> </p>`;
+        } else if (untilDateA) {
+            const untilDateObj = new Date(untilDateA);
+            const formattedUntilDate = formatDate(untilDateObj);
+            dateRangeText = `<p>Up until <strong> ${formattedUntilDate} </strong> </p>`;
+        } else {
+            dateRangeText = `<p>For all dates</p>`;
+        }
+
+        var divTitle = '<br/> <h1 class="message">APPOINTMENT SUMMARY REPORT</h1>' +
+            dateRangeText +
+            '<p> Prepared By: <strong>@DentalDDC.Library.Security.AppState.CurrentState.firstname @DentalDDC.Library.Security.AppState.CurrentState.lastname</strong> - @ViewBag.accessType </p>';
+
+        var styles = `
+    <style>
+        body, table, th, td, h1 {
+            font-family: "Arial", sans-serif;
+        }
+        table {
+            width: 97%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        th, td {
+            border: 1px solid black;
+            text-align: center;
+            padding: 8px;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+        td {
+            font-size: 12px; /* Set font size for table data rows */
+        }
+        .pdf-header {
+            text-align: center;
+            display: block; /* Ensures elements stack vertically */
+        }
+        .pdf-logo-center {
+            width: 60%;
+            display: block;
+            margin: 0 auto;
+        }
+        .message {
+            font-weight: bold;
+            font-family: "Arial", sans-serif;
+            font-size: 24px;
+            margin-top: 10px;
+        }
+        .row {
+            display: flex;
+            margin-bottom: 10px;
+        }
+        .label {
+            font-weight: bold;
+            flex: 0 0 20%; /* Adjust this width to control label size */
+        }
+        .value {
+            flex: 1; /* Takes the remaining space for the value */
+            margin-left: 5px; /* Reduce the margin to bring the value closer */
+        }
+    </style>
+`;
+        var tableHtml = `
+        <table>
+            <thead>
+                <tr>
+                    <th>Appointment ID</th>
+                    <th>Patient</th>
+                    <th>Dentist</th>
+                    <th>Start Time</th>
+                    <th>End Time</th>
+                    <th>Service</th>
+                    <th>Status</th>
+                    <th>Remarks</th>
+                </tr>
+            </thead>
+            <tbody>`;
+
+        var tableRows = Array.from(document.querySelectorAll('#tblAppointments tbody tr'));
+        var appointments = [];
+        var allData = new Array(tableRows.length);
+        var ajaxPromises = [];
+
+        tableRows.forEach(function (row, index) {
+            var appointmentid = row.cells[0].innerText.trim();
+            if (appointmentid) {
+                appointments.push({ id: `id${index}`, appointmentid: appointmentid }); // Add an ID prefix and save the appointmentId
+            }
+        });
+        console.log(appointments);
+
+        appointments.forEach(function (item, index) {
+            var ajaxCall = $.ajax({
+                url: '@Url.Action("GetAppointmentsReportByID")',
+                dataType: 'JSON',
+                traditional: true,
+                data: {
+                    appointmentid: item.appointmentid
+                }
+            }).then(function (data) {
+                allData[index] = data.map(function (result) {
+                    return {
+                        AppointmentID: result.AppointmentID || '',
+                        patientname: result.patientname || '',
+                        doctorname: result.doctorname || '',
+                        StartDate: result.StartDate || '',
+                        EndDate: result.EndDate || '',
+                        ServiceName: result.ServiceName || '',
+                        Status: result.Status || '',
+                        Remarks: result.Remarks || ''
+                    };
+                });
+            }).catch(function () {
+                console.error(`Error fetching appointment data.`);
+            });
+            ajaxPromises.push(ajaxCall);
+        });
+
+
+        Promise.all(ajaxPromises).then(function () {
+            var finalData = allData.flat();
+            var itemNumber = 0;
+            var tempHtml = '';
+
+            finalData.forEach(function (result) {
+                itemNumber++;
+                tempHtml += `
+                    <tr>
+                        <td>${result.AppointmentID}</td>
+                        <td>${result.patientname}</td>
+                        <td>${result.doctorname}</td>
+                        <td>${result.StartDate}</td>
+                        <td>${result.EndDate}</td>
+                        <td>${result.ServiceName}</td>
+                        <td>${result.Status}</td>
+                        <td>${result.Remarks}</td>
+                    </tr>`;
+            });
+
+            tableHtml += tempHtml;
+            tableHtml += `</tbody></table>`;
+
+            var printWindow = window.open('', '', 'height=600,width=800');
+            printWindow.document.write('<html><head>');
+            printWindow.document.write(styles);
+            printWindow.document.write('</head><body>');
+            printWindow.document.write('<div class="pdf-header">');
+            printWindow.document.write(logo);
+            printWindow.document.write(divTitle);
+            printWindow.document.write('</div>');
+
+            printWindow.document.write(tableHtml);
+            printWindow.document.write('</body></html>');
+            printWindow.document.close();
+            //printWindow.print();
+            hideLoader();
+        });
+    }
+
+        function printSalesReport() {
+        var fromDate = $('#fromDate').val();
+        var untilDate = $('#untilDate').val();
+
+        showLoader();
+        var logo = '<img src="../Content/assets/ddc-header.png" class="pdf-logo-center">';
+        var dateRangeText = '';
+
+        const monthNames = ["January", "February", "March", "April", "May", "June",
+            "July", "August", "September", "October", "November", "December"
+        ];
+
+        const formatDate = (dateObj) => {
+            const year = dateObj.getFullYear();
+            const month = monthNames[dateObj.getMonth()]; // Get the full month name
+            const day = String(dateObj.getDate()).padStart(2, '0');
+            return `${month} ${day}, ${year}`;
+        };
+
+        if (fromDate && untilDate) {
+            const fromDateObj = new Date(fromDate);
+            const untilDateObj = new Date(untilDate);
+
+            const formattedFromDate = formatDate(fromDateObj);
+            const formattedUntilDate = formatDate(untilDateObj);
+
+            dateRangeText = `<p>For the period of <strong> ${formattedFromDate} - ${formattedUntilDate} </strong> </p>`;
+        } else if (fromDate) {
+            const fromDateObj = new Date(fromDate);
+            const formattedFromDate = formatDate(fromDateObj);
+            dateRangeText = `<p>Starting from <strong> ${formattedFromDate} </strong> </p>`;
+        } else if (untilDate) {
+            const untilDateObj = new Date(untilDate);
+            const formattedUntilDate = formatDate(untilDateObj);
+            dateRangeText = `<p>Up until <strong> ${formattedUntilDate} </strong> </p>`;
+        } else {
+            dateRangeText = `<p>For all dates</p>`;
+        }
+
+        var divTitle = '<br/> <h1 class="message">GROSS SALES REPORT</h1>' +
+            dateRangeText +
+            '<p> Prepared By: <strong>@DentalDDC.Library.Security.AppState.CurrentState.firstname @DentalDDC.Library.Security.AppState.CurrentState.lastname</strong> - @ViewBag.accessType </p>';
+
+        var styles = `
+    <style>
+        body, table, th, td, h1 {
+            font-family: "Arial", sans-serif;
+        }
+        table {
+            width: 97%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        th, td {
+            border: 1px solid black;
+            text-align: center;
+            padding: 8px;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+        td {
+            font-size: 12px; /* Set font size for table data rows */
+        }
+        .pdf-header {
+            text-align: center;
+            display: block; /* Ensures elements stack vertically */
+        }
+        .pdf-logo-center {
+            width: 60%;
+            display: block;
+            margin: 0 auto;
+        }
+        .message {
+            font-weight: bold;
+            font-family: "Arial", sans-serif;
+            font-size: 24px;
+            margin-top: 10px;
+        }
+        .row {
+            display: flex;
+            margin-bottom: 10px;
+        }
+        .label {
+            font-weight: bold;
+            flex: 0 0 20%; /* Adjust this width to control label size */
+        }
+        .value {
+            flex: 1; /* Takes the remaining space for the value */
+            margin-left: 5px; /* Reduce the margin to bring the value closer */
+        }
+    </style>
+`;
+        var tableHtml = `
+        <table>
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Patient</th>
+                    <th>Amount</th>
+                </tr>
+            </thead>
+            <tbody>`;
+
+        var tableRows = Array.from(document.querySelectorAll('#tblReports tbody tr'));
+        var sales = [];
+        var allData = new Array(tableRows.length);
+        var ajaxPromises = [];
+
+        tableRows.forEach(function (row, index) {
+            var paymentid = row.cells[0].innerText.trim();
+            if (paymentid) {
+                sales.push({ id: `id${index}`, paymentid: paymentid }); // Add an ID prefix and save the hwId
+            }
+        });
+        console.log(sales);
+
+        sales.forEach(function (item, index) {
+            var ajaxCall = $.ajax({
+                url: '@Url.Action("GetSalesReportByID")',
+                dataType: 'JSON',
+                traditional: true,
+                data: {
+                    paymentid: item.paymentid
+                }
+            }).then(function (data) {
+                // Save results in the correct position
+                allData[index] = data.map(function (result) {
+                    return {
+                        //PaymentID: result.PaymentID,
+                        date: result.date || '',
+                        patientname: result.patientname || '',
+                        //ReferenceID: result.ReferenceID || '',
+                        //PaymentMethod: result.PaymentMethod || '',
+                        Amount: result.AmountWithCurrency || '',
+                    };
+                });
+            }).catch(function () {
+                console.error(`Error fetching data.`);
+            });
+            ajaxPromises.push(ajaxCall);
+        });
+
+
+        Promise.all(ajaxPromises).then(function () {
+            var finalData = allData.flat();
+            var itemNumber = 0;
+            var tempHtml = '';
+
+            finalData.forEach(function (result) {
+                itemNumber++;
+                tempHtml += `
+                <tr>
+                    <td>${result.date}</td>
+                    <td>${result.patientname}</td>
+                    <td>${result.Amount}</td>
+                </tr>`;
+            });
+
+            tableHtml += tempHtml;
+            tableHtml += `</tbody></table>`;
+
+            var printWindow = window.open('', '', 'height=600,width=800');
+            printWindow.document.write('<html><head>');
+            printWindow.document.write(styles);
+            printWindow.document.write('</head><body>');
+            printWindow.document.write('<div class="pdf-header">');
+            printWindow.document.write(logo);
+            printWindow.document.write(divTitle);
+            printWindow.document.write('</div>');
+
+            printWindow.document.write(tableHtml);
+            printWindow.document.write('</body></html>');
+            printWindow.document.close();
+            //printWindow.print();
+            hideLoader();
+        });
+    }
+</script>

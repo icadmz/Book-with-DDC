@@ -1,0 +1,177 @@
+﻿
+@{
+    ViewBag.Title = "Patients";
+    Layout = "~/Views/Shared/_Layout2.cshtml";
+}
+
+<environment>
+    <link rel="stylesheet" href="~/Content/CSS/Administrators.css" />
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css">
+</environment>
+
+<main>
+    <div class="admin-patients">
+        <div class="main-content-patients">
+            <div class="header-icon-title">
+                <i class="bi bi-people"></i>
+                <h1>Patients</h1>
+            </div>
+            <table id="tblPatients" class="display" style="width:100%">
+                <thead>
+                    <tr>
+                        <th></th>
+                        <th>User ID</th>
+                        <th>First Name</th>
+                        <th>Last Name</th>
+                        <th>Phone Number</th>
+                        <th>Email Address</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tfoot>
+                    <tr>
+                        <th></th>
+                        <th>User ID</th>
+                        <th>First Name</th>
+                        <th>Last Name</th>
+                        <th>Phone Number</th>
+                        <th>Email Address</th>
+                        <th>Action</th>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+    </div>
+</main>
+
+<input type="hidden" id="hdnUserID" />
+
+<script type="text/javascript">
+    $(document).ready(function () {
+        hideLoader();
+        var table = $('#tblPatients').DataTable({
+            "dom": 'Bfrtip',
+            "language": {
+                "search": "",
+                "searchPlaceholder": "Search"
+            },
+            "ajax": {
+                'url': '@Url.Action("GetPatients")',
+                'dataSrc': ''
+            },
+            "buttons": [
+                {
+                    extend: 'excelHtml5',
+                    text: '<i class="bi bi-file-earmark-arrow-down"></i> Extract',
+                    className: 'btn btn-primary',
+                    titleAttr: 'EXTRACT',
+                    filename: function () {
+                        var currentDate = new Date();
+                        var day = currentDate.getDate();
+                        var month = currentDate.getMonth() + 1;
+                        var year = currentDate.getFullYear();
+                        var hour = currentDate.getHours();
+                        var minute = currentDate.getMinutes();
+                        return 'Patients_' + month + "-" + day + "-" + year + "_" + hour + "-" + minute;
+                    },
+                    title: '',
+                    exportOptions: {
+                        columns: ':visible'
+                    }
+                }
+            ],
+            "columns": [
+                {
+                    "class": 'details-control',
+                    "orderable": false,
+                    "data": null,
+                    "defaultContent": ''
+                },
+                { "data": "UserID" },
+                { "data": "FirstName" },
+                { "data": "LastName" },
+                { "data": "PhoneNumber" },
+                { "data": "EmailAddress" },
+                {
+                    "data": "ActionLink",
+                    "orderable": false,
+                    "searchable": false,
+                    "render": function (data, type, row) {
+                        return data;
+                    }
+                }
+            ],
+            "order": [[1, 'asc']]
+        });
+
+        $('#tblPatients tbody').on('click', 'td.details-control', function () {
+            var tr = $(this).parents('tr');
+            var row = table.row(tr);
+
+            if (row.child.isShown()) {
+                row.child.hide();
+                tr.removeClass('shown');
+            }
+            else {
+                row.child(format(row.data())).show();
+                tr.addClass('shown');
+            }
+        });
+    })
+
+    $("#viewPatient").on("click", function () {
+        var userid = $('#hdnUserID').val();
+        viewPatient(userid);
+    });
+
+    function viewPatient(userid) {
+        $.ajax({
+            url: '../Admin/ViewPatient',
+            type: 'POST',
+            data: {
+                userid: userid
+            },
+            success: function (result) {
+                if (result.success) {
+                    window.location.assign("../Admin/PatientProfile?userid=" + userid);
+                } else {
+                    alert(result.error); 
+                }
+            },
+            error: function (xhr, status, error) {
+                alert("An error occurred: " + error); 
+            }
+        });
+    }
+
+    $("#deletePatient").on("click", function () {
+        var userid = $('#hdnUserID').val();
+
+        if (confirm("Are you sure you want to delete this patient?")) {
+            deletePatient(userid);
+        }
+    });
+
+    function deletePatient(userid) {
+        $.ajax({
+            url: '../Admin/DeletePatient', 
+            type: 'POST',
+            data: {
+                userid: userid 
+            },
+            success: function (result) {
+                if (result.success) {
+                    alert("Patient deleted successfully.");
+                    location.reload(); 
+                } else {
+                    alert(result.error); 
+                }
+            },
+            error: function (xhr, status, error) {
+                alert("An error occurred: " + error); 
+            }
+        });
+    }
+</script>
+
+

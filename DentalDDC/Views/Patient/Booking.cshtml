@@ -1,0 +1,368 @@
+﻿@{
+    ViewBag.Title = "Book an Appointment";
+    Layout = "~/Views/Shared/_Layout2.cshtml";
+}
+<environment>
+    <link rel="stylesheet" href="~/css/Booking.css" />
+</environment>
+
+<div class="booking">
+    <!-- Main Content -->
+    <div class="main-content-booking">
+        <div class="dashboard-header-icon-title">
+            <i class="bi bi-book"></i>
+            <h1>Book an Appointment</h1>
+        </div>
+        <div class="welcome">
+            <p>
+                Please fill in the form to book an appointment.<br /><br />
+                Reservation fee of <strong> 500 pesos</strong>, via online payment, should be paid to confirm booking reservation. This will be deducted on your final total amount upon visiting the clinic.<br />
+                <strong>Note: </strong> In case of cancellation or no show, 500 pesos reservation fee is <strong>Non-Transferrable</strong> and <strong> Non-Refundable.</strong>
+            </p><br />
+
+            <label>Book Next Visit <i>(for Installment Services Only)</i></label>
+            <select id="ddInstallment" style="width:30%" class="form-control compact-input profile-input" onchange="editAppoint()">
+                <option value="">Select an appointment</option>
+                @foreach (var data in ViewBag.Appointments)
+                {
+                    <option value="@data.appointmentid">@data.servicename - @data.checkin</option>
+                }
+            </select>
+        </div>
+
+        <!-- Booking Form -->
+
+        <div id="step1" class="step">
+            <div class="flex-container">
+                <div class="patient-info">
+                    <div class="step-section">
+
+                        <form id="formStep1" method="post">
+                            <div class="flex-container">
+                                <div class="flex-item">
+                                    <label>First Name</label>
+                                    <input id="txtFirstName" type="text" class="form-control compact-input profile-input" name="FirstName" value="@DentalDDC.Library.Security.AppState.CurrentState.firstname" placeholder="First Name" required readonly />
+                                </div>
+                                <div class="flex-item">
+                                    <label>Last Name</label>
+                                    <input id="txtLastName" type="text" class="form-control compact-input profile-input" name="LastName" value="@DentalDDC.Library.Security.AppState.CurrentState.lastname" placeholder="Last Name" required readonly />
+                                </div>
+                            </div>
+                            <div class="flex-container">
+                                <div class="flex-item">
+                                    <label>Phone Number</label>
+                                    <input id="txtPhoneNumber" type="text" class="form-control compact-input profile-input" name="PhoneNumber" value="@DentalDDC.Library.Security.AppState.CurrentState.phonenumber" placeholder="Phone Number" required pattern="^[0-9]{10,11}$" />
+                                </div>
+                                <div class="flex-item">
+                                    <label>Birthday</label>
+                                    <input id="txtBirthday" type="date" class="form-control compact-input profile-input" name="txtBirthday" />
+                                </div>
+                            </div>
+                            <div class="flex-container">
+                                <div class="flex-item-small">
+                                    <label>Sex</label>
+                                    <select id="ddSex" name="Sex" class="form-control compact-input profile-input" required>
+                                        <option value="M" selected="@(ViewBag.User.Sex == 'M' ? true : false)">Male</option>
+                                        <option value="F" selected="@(ViewBag.User.Sex == 'F' ? true : false)">Female</option>
+                                        <option value="O" selected="@(ViewBag.User.Sex == 'O' ? true : false)">Other</option>
+                                    </select>
+
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                <div class="appointment-info">
+                    <div class="step-section">
+
+                        <div class="flex-container" id="divService">
+                            <div class="flex-item">
+                                <label>Service</label>
+                                <select id="ddService" name="Service" required>
+                                    <option value="">Select a service</option>
+                                    @foreach (var service in ViewBag.Services)
+                                    {
+                                        <option value="@service.ServiceID" data-price="@service.Price" data-duration="@service.Duration">
+                                            @service.Title
+                                        </option>
+                                    }
+                                </select>
+                            </div>
+                            <div class="flex-item">
+                                <label>Price</label>
+                                <div>
+                                    <span type="text" id="getServicePrice" class="form-control compact-input profile-input" style="font-weight: bold;"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label>Dentist</label>
+                            <select id="ddDentist" name="Dentist" required>
+                                <option value="">Select a dentist</option>
+                                @foreach (var dentist in ViewBag.Dentists)
+                                {
+                                    <option value="@dentist.UserID">Dr. @dentist.FirstName @dentist.LastName</option>
+                                }
+                            </select>
+                        </div>
+                    </div>
+                    <div class="step-section">
+
+                        <div class="flex-item">
+                            <label>Select Date</label>
+                            <input id="txtDate" type="date" class="form-control compact-input profile-input mb-3" name="AppointmentDate" required />
+                        </div>
+                        <div class="flex-item">
+                            <label>Start Time</label>
+                            <input id="txtStartTime" type="time" class="form-control compact-input profile-input mb-3" name="StartTime" required />
+                        </div>
+                        <div class="flex-item">
+                            <label>End Time</label>
+                            <input id="txtEndTime" type="text" class="form-control compact-input profile-input" name="EndTime" readonly />
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="button-container1">
+                <button type="button" class="btn btn-primary" onclick="validateStep1()">Submit</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<input type="hidden" id="hdnReferenceID" />
+<input type="hidden" id="hdnStatus" />
+
+
+<script type="text/javascript">
+
+            $(document).ready(function () {
+                var paymentstatus = '@DentalDDC.Library.Security.AppState.CurrentState.paymentstatus';
+                var referenceid = '@DentalDDC.Library.Security.AppState.CurrentState.referenceid';
+
+
+                retrievePayMongo(referenceid, "reservation");  // --> retrieve Paymongo details
+
+                hideLoader();
+
+                var lastValidTime = "";
+
+                var today = new Date();
+                var tom = new Date(today);
+                tom.setDate(today.getDate() + 1);
+                var minDate = tom.toISOString().split('T')[0]; // --> set tomorrow as min date
+
+                $('#txtDate').attr('min', minDate);
+
+                // --> disable sundays 
+                $('#txtDate').on('focus', function () {
+                    var input = this;
+                    input.addEventListener('input', function () {
+                        var selectedDate = new Date(this.value);
+                        if (selectedDate.getDay() === 0) { // 0 = sunday
+                            this.value = ""; // --> prevent sunday selection
+                        }
+                    });
+                });
+
+                // --> restrict time selection based on date
+                $('#txtDate').on('change', function () {
+                    var selectedDate = $(this).val();
+                    var now = new Date();
+                    var currentTime = now.getHours().toString().padStart(2, '0') + ":" + now.getMinutes().toString().padStart(2, '0');
+
+                    if (selectedDate === today.toISOString().split('T')[0]) {
+                        $('#txtStartTime').attr('min', currentTime);
+                    } else {
+                        $('#txtStartTime').removeAttr('min');
+                    }
+                });
+
+                $("#txtBirthday").val(formatDate("@DentalDDC.Library.Security.AppState.CurrentState.birthday"));
+            });
+
+
+    document.getElementById('ddService').addEventListener('change', function () {
+        var selectedOption = this.options[this.selectedIndex];
+        var price = selectedOption.getAttribute('data-price');
+
+        document.getElementById('getServicePrice').textContent = price ? 'Php ' + price : '' + '.00';
+    });
+
+
+    document.getElementById('txtStartTime').addEventListener('change', function () {
+        var startTime = this.value;
+        var selectedDate = $('#txtDate').val();
+        var today = new Date();
+        var currentTime = today.getHours().toString().padStart(2, '0') + ":" + today.getMinutes().toString().padStart(2, '0');
+
+        if (selectedDate === today && selectedTime < currentTime) {
+            alert("You can't select a past time.");
+            $(this).val(""); 
+            $('#txtEndTime').val("Invalid time"); 
+            return;
+        }
+
+        if (parseInt(document.getElementById('ddService').selectedOptions[0].getAttribute('data-duration')) > 0) {
+            var duration = parseInt(document.getElementById('ddService').selectedOptions[0].getAttribute('data-duration')); // Assuming duration is in minutes
+        }
+        else {
+            var duration = 60;
+        }
+        if (startTime) {
+
+            var startDateTime = new Date('1970-01-01T' + startTime + ':00');
+
+            startDateTime.setMinutes(startDateTime.getMinutes() + duration);
+            var formattedEndTime = formatTime12Hour(startDateTime);
+            var endTime = startDateTime.toTimeString().split(' ')[0].substring(0, 5); // --> format to HH:MM
+
+            document.getElementById('txtEndTime').value = formattedEndTime;
+
+        }
+    });
+
+    function formatTime12Hour(date) {
+        let hours = date.getHours();
+        let minutes = date.getMinutes();
+        let ampm = hours >= 12 ? 'PM' : 'AM';
+        hours = hours % 12 || 12; // --> convert 0-23 to 12-hour format
+        return `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')} ${ampm}`;
+    }
+
+
+    function editAppoint() {
+        var appointmentID = $('#ddInstallment').val();
+
+        if (appointmentID != "") {
+            $.ajax({
+                url: '../Shared/GetAppointmentsByID',
+                datatype: 'JSON',
+                data: { appointmentID: appointmentID },
+                success: function (data) {
+                    $.each(data, function (i, result) {
+
+                        $('#ddDentist').val(result.DoctorID);
+
+                    })
+                }
+
+            });
+            document.getElementById("divService").style.display = "none";
+        }
+        else {
+            document.getElementById("divService").style.display = "block";
+            $('#ddDentist').value="";
+        }
+    }
+
+
+    function validateStep1() {
+        if (document.getElementById('formStep1').checkValidity()) {
+            var appointmentDate = document.getElementById('txtDate').value;
+            var startTime = document.getElementById('txtStartTime').value;
+            var endTime = document.getElementById('txtEndTime').value;
+            var dentistId = document.getElementById('ddDentist').value;
+            var serviceID = document.getElementById('ddService').value;
+
+            if ($('#ddInstallment').val() != "") {
+                var type = "installment";
+                var appointmentid = $('#ddInstallment').val();
+            } //--> if installment diretso rebook
+            else {
+                var type = "reservation"; //--> reservation
+                var appointmentid = "";
+            }
+            checkAppointmentAvailability(appointmentDate, startTime, endTime, dentistId, serviceID, type, appointmentid);
+        } else {
+            alert("Please fill in all required fields correctly. Kindly check your phone number.");
+        }
+    }
+
+    function checkAppointmentAvailability(date, startTime, endTime, dentistId, serviceID, type, appointmentid) {
+
+        try {
+            $.ajax({
+                url: '../Patient/CheckAvailability',
+                type: 'POST',
+                data: {
+                    date: date,
+                    startTime: startTime,
+                    endTime: endTime,
+                    dentistId: dentistId
+                },
+                success: function (result) {
+                 
+                    if (result.success) {
+                        if (result.error == "0") { // --> if 0 available
+                            if (type == "reservation") {
+                                
+                                // --> go to payment if the appointment is available
+                                goToPaymongo(500, "Payment", "Reservation", dentistId, serviceID, date, startTime, endTime);
+                            }
+                            else { // --> rebook installment
+                                $.ajax({
+                                    url: '../Patient/SaveInstallment',
+                                    type: 'POST',
+                                    data: {
+                                        appointmentid: appointmentid,
+                                        dentistId: dentistId,
+                                        status: "Confirmed",
+                                        date: date,
+                                        startTime: startTime,
+                                        endTime: endTime
+
+                                    },
+                                    success: function (result) {
+                                        if (result.success) {
+                                            alert("Booking Successful.");
+                                            window.location.assign("../Patient/Booking");
+                                            return false;
+                                        }
+                                        else {
+                                            alert(result.error);
+                                        }
+                                    }
+
+                                });
+                            }
+                        }// --> appointment taken
+                        else {
+                            alert("Sorry, this time slot is already reserved or beyond working hours. Please choose another time.");
+                        }
+                    }
+                },
+                error: function (result) {
+                    alert(result.message); 
+                }
+            });
+        } catch (err) {
+            alert(err.message);
+        }
+    }
+
+    function loadPatientData() {
+    $.ajax({
+        url: '../Patient/SubmitPatientInfo',
+        type: 'POST',
+        data: {
+            userid: @DentalDDC.Library.Security.AppState.CurrentState.userid,
+            firstname: document.getElementById('txtFirstName').value,
+            lastname: document.getElementById('txtLastName').value,
+            phonenumber: document.getElementById('txtPhoneNumber').value,
+            birthday: document.getElementById('txtBirthday').value,
+            sex: document.getElementById('ddSex').value,
+        },
+        success: function (result) {
+            if (result.success) {
+                alert("Thank you for booking at Dominguez Dental Clinic.");
+                window.location.assign("../Shared/Appointments");
+            } else {
+                alert(result.error);
+            }
+        }
+    });
+    }
+
+</script>

@@ -1,0 +1,179 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book with DDC</title>
+    @Styles.Render("~/Content/css")
+    @*@Scripts.Render("~/bundles/modernizr")*@
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/bootstrap")
+
+
+</head>
+<body>
+    @if (ViewBag.HideHeader == null || ViewBag.HideHeader == false)
+    {
+        <header class="header">
+
+            <img src="~/Content/assets/logowithtext.png" alt="Dominguez Dental Clinic Logo" class="logo" />
+            <nav class="nav">
+                <a href="#start" "/">Home</a>
+                <a href="#services">Services</a>
+                <a href="#why-ddc">Why DDC</a>
+                <a href="#dentistssec">Dentists</a>
+                <a href="#contact-us">Contact Us</a>
+            </nav>
+            <div class="header-buttons">
+                @if (@DentalDDC.Library.Security.AppState.CurrentState != null && @DentalDDC.Library.Security.AppState.CurrentState.userid != 0)
+                {
+                    <span style="margin-top:3%">@DentalDDC.Library.Security.AppState.CurrentState.lastname, @DentalDDC.Library.Security.AppState.CurrentState.firstname</span><br />
+                    <a class="login-btn" href="../Home/Index" onclick="logout();">Log Out</a>
+
+                }
+                else
+                {
+                    <a class="login-btn" href="../Home/Login">Log In</a>
+                }
+
+                <a class="appoint-btn" href="../Home/SignUp" style="text-decoration: none;">Sign Up</a>
+            </div>
+        </header>
+    }
+    @RenderBody()
+
+    @RenderSection("scripts", required: false)
+
+    <div class="modal-overlay" id="modalOverlay"></div>
+    <div class="modal" tabindex="-1" role="dialog" id="modalOTP" data-backdrop="static" data-keyboard="false">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">OTP</h5>
+                    <button type="button" class="btn btn-close" data-dismiss="modal" aria-label="Close" onclick="closeModal('otp');">
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <p> Enter the OTP we sent to your email below. </p>
+                    <input id="txtOTPCode" type="text" placeholder="OTP Code" required />
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" id="btnOTPSubmit" onclick="confirmOTP();">Confirm OTP</button>
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal" onclick="closeModal('otp');">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+</body>
+
+</html>
+<input type="hidden" id="hdnEmail" name="Email" />
+<input type="hidden" id="hdnOtpType" name="otpType" />
+<input type="hidden" id="hdnForgot" name="forgotType" />
+<script type="text/javascript">
+
+    $(document).on("hidden.bs.modal", "#modalOTP", function () {
+        $("#modalOverlay").fadeOut();
+    });
+
+    function logout() {
+        $.ajax({
+            url: '../Home/LogOutUser',
+            type: 'POST',
+            data: {
+
+            },
+            success: function (result) {
+                if (result.success) {
+                    window.location.reload();
+                    return false();
+                }
+                else {
+                    alert(result.error);
+                }
+            }
+
+        });
+    }
+
+    function showModalOTP(type, email) {
+
+        $('#hdnOtpType').val(type); //--> save to hidden
+        $('#hdnEmail').val(email); //--> save to hidden
+
+        $('#modalOTP').modal('show');
+        //save the email address to session
+        $.ajax({
+            url: '../Home/SendOTP',
+            type: 'POST',
+            data: {
+                email: email
+            },
+            success: function (result) {
+                if (result.success) {
+                }
+                else {
+                    alert(result.error);
+                }
+            }
+
+        });
+    }
+
+    function confirmOTP() {
+        var type = $('#hdnOtpType').val();
+        try {
+            $.ajax({
+                url: '../Home/ConfirmOTP',  //--> controller / c# function
+                type: 'POST',
+                data: { //--> all parameters
+                    userotpcode: $('#txtOTPCode').val(),
+                    email: $('#hdnEmail').val()
+                },
+                success: function (result) {
+                    if (result.success) {
+                        //--> if true, submit user and forgot password
+                        if ($('#hdnOtpType').val() == "submitUser") {
+                            closeModal('otp'); //--> close modal after
+                            submitUser('submit', $('#txtFirstName').val(), $('#txtLastName').val(), $('#txtEmail').val(), $('#txtPassword').val(), 2);
+
+
+                        }
+                        else if ($('#hdnOtpType').val() == "forgot") {
+                            closeModal('otp'); //--> close modal after
+
+                            // disable buttons once okay
+                            $('#txtPassword2').attr('disabled', false);
+                            $('#txtConfirm2').attr('disabled', false);
+                            $('#btnChangePass').attr('disabled', false);
+                        }
+
+                    }
+                    else {
+                        alert(result.error);
+                    }
+                }
+
+            });
+        } catch { }
+    }
+
+    function closeModal(type) {
+
+        if (type == "otp") {
+            $('#modalOTP').modal('hide');
+        }
+
+    }
+
+    function convertImageToBase64(imageFile, callback) {
+        const reader = new FileReader();
+        reader.onloadend = function () {
+            callback(reader.result);
+        };
+        reader.readAsDataURL(imageFile);
+    }
+
+</script>

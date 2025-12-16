@@ -1,0 +1,87 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&display=swap');
+
+body {
+    font-family: 'Nunito', sans-serif;
+}
+
+/* Appointment Styles */
+.appointments-page {
+    display: flex;
+    height: auto;
+}
+
+/* Main content styling */
+.appointments-content {
+    flex-grow: 1;
+    padding: 40px;
+    background-color: #fff;
+    overflow-x: hidden;
+    overflow-y: hidden;
+    white-space: nowrap;
+}
+
+.appointments-content h1 {
+    font-size: 28px;
+    color: #343a40;
+}
+
+.appointments-content p {
+    color: #6c757d;
+    font-size: 18px;
+}
+
+/* Flexbox for icon and title */
+.header-icon-title {
+    display: flex;
+    align-items: center;
+    gap: 10px; /* Space between the icon and the title */
+    margin-bottom: 20px;
+}
+
+    .header-icon-title i {
+        font-size: 28px;
+        color: #343a40; /* Optional: to match the title color */
+    }
+
+    .header-icon-title h1 {
+        font-size: 20px;
+        color: #343a40;
+        margin: 0; /* Remove default margin */
+        font-weight: bold;
+    }
+
+.date-filters {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.custom-modal-width {
+    max-width: 100vw !important; /* 95% of the viewport width */
+    width: 100vw !important;
+}
+
+tr.service-group-separator td {
+    border-top: 4px solid #cccccc; 
+    padding-top: 20px;
+    padding-bottom: 20px;
+}
+
+/* Profile Section Styling */
+.profile-section {
+    background-color: #ffffff;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+    .profile-section h2 {
+        font-size: 18px;
+        font-weight: bold;
+        margin-bottom: 20px;
+    }
+

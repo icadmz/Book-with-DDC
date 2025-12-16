@@ -1,0 +1,72 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ordesignerObjectsDiagram dslVersion="1.0.0.0" absoluteBounds="0, 0, 11.75, 13.375" name="DentalDDC">
+  <DataContextMoniker Name="/DentalDDCDataContext" />
+  <nestedChildShapes>
+    <classShape Id="9e3927ed-0f4d-4d35-b003-d08abbb05c97" absoluteBounds="0.75, 0.75, 2, 1.1939925130208333">
+      <DataClassMoniker Name="/DentalDDCDataContext/Access" />
+      <nestedChildShapes>
+        <elementListCompartment Id="a2aee4ff-d97b-418f-a7d1-50017f37220c" absoluteBounds="0.765, 1.21, 1.9700000000000002, 0.63399251302083326" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="50c2e43d-eace-4ac8-87c5-9d58e4ef8b11" absoluteBounds="0.75, 2.75, 2, 8.6937483723958326">
+      <DataClassMoniker Name="/DentalDDCDataContext/User" />
+      <nestedChildShapes>
+        <elementListCompartment Id="46357ce8-3a24-486c-b293-3c5ca3f5c77d" absoluteBounds="0.765, 3.21, 1.9700000000000002, 8.1337483723958321" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="57dc21c0-d464-4f16-bd99-84e763169ad6" absoluteBounds="3.75, 5.75, 2, 1.7708968098958326">
+      <DataClassMoniker Name="/DentalDDCDataContext/DentalChart" />
+      <nestedChildShapes>
+        <elementListCompartment Id="ba688923-9c3f-4b3a-9fd1-8ba117b130f4" absoluteBounds="3.765, 6.21, 1.9700000000000002, 1.2108968098958333" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="0474490b-13f6-4f65-b211-1f6224335b1e" absoluteBounds="6.75, 0.75, 2, 1.7708968098958331">
+      <DataClassMoniker Name="/DentalDDCDataContext/OTP" />
+      <nestedChildShapes>
+        <elementListCompartment Id="478c70b3-f202-458e-a9fa-95dac94030c3" absoluteBounds="6.765, 1.21, 1.9700000000000002, 1.2108968098958333" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="c510a053-0846-421d-9405-b4d33b44aadd" absoluteBounds="6.75, 3.75, 2, 1.7708968098958326">
+      <DataClassMoniker Name="/DentalDDCDataContext/Schedule" />
+      <nestedChildShapes>
+        <elementListCompartment Id="70749267-05b3-4a38-b023-b85a4dc6ca74" absoluteBounds="6.765, 4.21, 1.9700000000000002, 1.2108968098958333" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="bb31a6c0-f15a-42af-8f67-d0387d2986dc" absoluteBounds="6.75, 6.75, 2, 2.9247054036458326">
+      <DataClassMoniker Name="/DentalDDCDataContext/Service" />
+      <nestedChildShapes>
+        <elementListCompartment Id="acb7cca7-b497-4dad-9f3f-772b1539d7c4" absoluteBounds="6.765, 7.21, 1.9700000000000002, 2.364705403645833" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="b72051af-ffe7-4e88-841a-4f955c288460" absoluteBounds="9.375, 6.75, 2, 2.3478011067708326">
+      <DataClassMoniker Name="/DentalDDCDataContext/Message" />
+      <nestedChildShapes>
+        <elementListCompartment Id="f59b8d50-583d-4061-b3c5-aa03995cbbec" absoluteBounds="9.39, 7.21, 1.9700000000000002, 1.7878011067708333" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="38d73aec-80c9-4670-8807-3fdb4838c59c" absoluteBounds="1.375, 11.875, 2, 1.1939925130208344">
+      <DataClassMoniker Name="/DentalDDCDataContext/EmailNotifDate" />
+      <nestedChildShapes>
+        <elementListCompartment Id="8112dd3f-17f9-457e-bace-1dd8d0471237" absoluteBounds="1.3900000000000001, 12.335, 1.9700000000000002, 0.63399251302083326" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="cdbd4608-773d-484d-974c-9ff32b78bf4f" absoluteBounds="3.75, 1, 2, 2.5401025390625">
+      <DataClassMoniker Name="/DentalDDCDataContext/Appointment" />
+      <nestedChildShapes>
+        <elementListCompartment Id="82271a68-9402-47dd-b0a2-aeb269faae2c" absoluteBounds="3.765, 1.46, 1.9700000000000002, 1.9801025390625" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="8006a44e-46e1-4a69-ab9b-36544d5e417c" absoluteBounds="3.875, 3.625, 2, 2.5401025390624996">
+      <DataClassMoniker Name="/DentalDDCDataContext/Payment" />
+      <nestedChildShapes>
+        <elementListCompartment Id="8f845534-7010-4e11-b061-42c060b7a829" absoluteBounds="3.89, 4.085, 1.9700000000000002, 1.9801025390625" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="34f54b52-3c1f-41f4-a3e6-80c151e3ef0d" absoluteBounds="9.5, 3.5, 2, 1.7708968098958326">
+      <DataClassMoniker Name="/DentalDDCDataContext/AppointmentDetail" />
+      <nestedChildShapes>
+        <elementListCompartment Id="b80edb30-eb09-4ba6-aef6-af021ffd3105" absoluteBounds="9.515, 3.96, 1.9700000000000002, 1.2108968098958333" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+  </nestedChildShapes>
+</ordesignerObjectsDiagram>
