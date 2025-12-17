@@ -525,7 +525,6 @@ namespace DentalDDC.Repositories
             return conn.Users.Count(x => x.IsActive == false);
         }
 
-        // Get appointments depending on status count
         public int GetPendingAppointments()
         {
             return conn.Appointments.Count(x => x.Status == "Pending");
@@ -547,85 +546,25 @@ namespace DentalDDC.Repositories
             return appointments;
         }
 
-
-        // Get total revenue
         public List<usp_GetTotalRevenueResult> GetTotalRevenue()
         {
             return conn.usp_GetTotalRevenue().ToList();
         }
 
-        // Get services offered and their count
         public List<usp_GetServicesResult> GetServiceCounts(int? userid = null)
         {
             return conn.usp_GetServices(userid).ToList();
         }
 
-        // Count tooth status of the patient
         public List<usp_CountToothStatusResult> CountToothStatus(int userid)
         {
             return conn.usp_CountToothStatus(userid).ToList();
         }
 
-        // LANCE NOTIFS & MESSAGES
+        // Message Methods (NO LONGER PART OF THE SYSTEM)
 
-        // Insert a new notification
-        //public void AddNotification(int userID, int accessID, string message)
-        //{
-        //    Notification notification = new Notification
-        //    {
-        //        UserID = userID,
-        //        AccessID = accessID,  // 'Patient' or 'Doctor'
-        //        Message = message,
-        //        IsRead = false,
-        //        CreatedAt = DateTime.Now
-        //    };
-
-        //    conn.Notifications.InsertOnSubmit(notification);
-        //    conn.SubmitChanges();
-        //}
-
-        //Get unread notifications for a user
-        //public List<Notification> GetUnreadNotifications(int userID, string emailaddress, string password, string accessID)
-        //{
-        //    var user = conn.Users.FirstOrDefault(x => x.EmailAddress == emailaddress
-        //                                           && x.Password == password
-        //                                           && x.IsActive == true);
-
-        //    if (user == null)
-        //    {
-        //        return new List<Notification>(); // Return an empty list if user is not found
-        //    }
-
-        //    return conn.Notifications
-        //               .Where(n => n.UserID == user.UserID && n.IsRead == false) // Assuming IsRead indicates unread status
-        //               .ToList();
-        //}
-
-
-        // Mark notif ication as read
-        //public void MarkAsRead(int notificationID)
-        //{
-        //    var notification = conn.Notifications.FirstOrDefault(n => n.NotificationID == notificationID);
-        //    if (notification != null)
-        //    {
-        //        notification.IsRead = true;
-        //        conn.SubmitChanges();
-        //    }
-        //}
-        //public List<Notification> GetNotifications(int userID)
-        //{
-        //    return conn.Notifications.Where(n => n.UserID == userID).ToList();
-        //}
-
-
-        // ===========================
-        // MESSAGE REPOSITORY METHODS
-        // ===========================
-
-        // Sending message  chuchuness
         public void SendMessage(int senderID, int receiverID, string content)
         {
-            // Check if sender and receiver exist
             var sender = conn.Users.FirstOrDefault(x => x.UserID == senderID);
             var receiver = conn.Users.FirstOrDefault(x => x.UserID == receiverID);
 
@@ -634,25 +573,22 @@ namespace DentalDDC.Repositories
                 throw new Exception("Sender or receiver does not exist.");
             }
 
-            // Create a new message object
             Message message = new Message
             {
                 SenderID = senderID,
                 ReceiverID = receiverID,
-                Message1 = content,  // Use the correct property name based on your model
+                Message1 = content,  
                 Timestamp = DateTime.Now,
                 IsRead = false,
                 CreatedDate = DateTime.Now,
                 ModifiedDate = DateTime.Now
             };
 
-            // Insert the message into the database
-            conn.Messages.InsertOnSubmit(message);  // LINQ to SQL method for insertion
-            conn.SubmitChanges();  // Commit the changes to the database
+            conn.Messages.InsertOnSubmit(message); 
+            conn.SubmitChanges();  
         }
 
 
-        // Insert a new Message into the database
         public void InsertMessage(Message message)
         {
             conn.Messages.InsertOnSubmit(message);
@@ -660,21 +596,18 @@ namespace DentalDDC.Repositories
             conn.Refresh(System.Data.Linq.RefreshMode.OverwriteCurrentValues, conn.Messages);
         }
 
-        // Retrieve all Messages
         public List<Message> GetAllMessages()
         {
             conn.Refresh(System.Data.Linq.RefreshMode.OverwriteCurrentValues, conn.Messages);
             return conn.Messages.ToList(); // --> SELECT * FROM Messages
         }
 
-        // Retrieve Messages by a specific UserID (sender or receiver)
         public List<Message> GetMessagesByUserID(int userID)
         {
             conn.Refresh(System.Data.Linq.RefreshMode.OverwriteCurrentValues, conn.Messages);
             return conn.Messages.Where(x => x.SenderID == userID || x.ReceiverID == userID).ToList();
         }
 
-        // Update an existing Message (e.g., for status updates like 'Read')
         public void UpdateMessageStatus(int messageID, bool isRead)
         {
             var record = conn.Messages.FirstOrDefault(x => x.MessageID == messageID);
@@ -689,7 +622,6 @@ namespace DentalDDC.Repositories
             }
         }
 
-        // Delete a Message by MessageID
         public void DeleteMessage(int messageID)
         {
             var record = conn.Messages.FirstOrDefault(x => x.MessageID == messageID);
