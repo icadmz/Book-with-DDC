@@ -56,6 +56,8 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="app.config" />
+    <None Include="connections.config" />
+    <None Include="connections.config.example" />
     <None Include="DentalDDC.dbml">
       <Generator>MSLinqToSQLGenerator</Generator>
       <LastGenOutput>DentalDDC.designer.cs</LastGenOutput>

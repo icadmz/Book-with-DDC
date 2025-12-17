@@ -2310,6 +2310,10 @@
       <LastGenOutput>DentalDDC.designer.cs</LastGenOutput>
       <SubType>Designer</SubType>
     </Content>
+    <Content Include="appSettings.config" />
+    <Content Include="appSettings.config.example" />
+    <Content Include="connections.config" />
+    <Content Include="connections.config.example" />
     <None Include="DentalDDC\DentalDDC.Model\DentalDDC.dbml.layout">
       <DependentUpon>DentalDDC.dbml</DependentUpon>
     </None>

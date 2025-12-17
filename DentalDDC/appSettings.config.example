@@ -1,0 +1,18 @@
+# Template - do not commit credentials.
+# Copy this file to 'appSettings.config' and replace placeholders.
+# Example values are placeholders only.
+
+<appSettings>
+  <add key="webpages:Version" value="3.0.0.0" />
+  <add key="webpages:Enabled" value="false" />
+  <add key="ClientValidationEnabled" value="true" />
+  <add key="UnobtrusiveJavaScriptEnabled" value="true" />
+  
+  <add key="EmailFrom" value="your-email@gmail.com"/>
+  <add key="GooglePass" value="your-16-character-app-password"/>
+  
+  <add key="PaypalLink" value="your-client-id-here"/>
+  <add key="PaypalKey" value="your-secret-key-here"/>
+  
+  <add key="ImageLocation" value="~/Content/fileuploads/images/"/>
+</appSettings>

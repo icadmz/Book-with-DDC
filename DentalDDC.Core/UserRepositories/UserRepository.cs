@@ -10,12 +10,11 @@ namespace DentalDDC.Repositories
 {
     public class UserRepository
     {
-        DentalDDCDataContext conn = new DentalDDCDataContext(ConfigurationManager.ConnectionStrings["SQL_DENTALConnectionString"].ConnectionString);
 
+        DentalDDCDataContext conn = new DentalDDCDataContext(ConfigurationManager.ConnectionStrings["SQL_DENTALConnectionString"].ConnectionString);
 
         public List<User> GetUser()
         {
-
             conn.Refresh(System.Data.Linq.RefreshMode.OverwriteCurrentValues, conn.Users);
             return conn.Users.ToList();   //--> select * from users
         }

@@ -1,0 +1,10 @@
+# This is inside the same folder as Web.config
+# Template - do not commit credentials.
+# Copy this file to 'connections.config' and replace placeholders.
+# Example values are placeholders only.
+
+<connectionStrings>
+    <add name="SQL_DENTALConnectionString"
+         connectionString="Data Source=<SERVER>;Initial Catalog=<DATABASE>;User ID=<USER>;Password=<PASSWORD>"
+         providerName="System.Data.SqlClient" />
+</connectionStrings>
