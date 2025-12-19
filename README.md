@@ -39,9 +39,10 @@
    - Open the `SQL_DENTAL.sql` file provided in this repository.
    - Execute the script to generate all tables, stored procedures, and initial seed data.
 
-3. **Configure Private Settings**
+3. **Configure Settings**
    - In the project root, locate `connections.config.example` and `appSettings.config.example`.
    - **Rename** these copies to `connections.config` and `appSettings.config`.
+   - In `Web.config` located  in the project root, comment out the codes inside `<system.webServer>` when running the project locally.
 
 4. **Update Credentials**
    - **`connections.config`**: Update `Data Source` to your SQL instance name (e.g., `(localdb)\MSSQLLocalDB`).
