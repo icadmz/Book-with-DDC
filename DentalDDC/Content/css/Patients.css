@@ -11,7 +11,6 @@ body {
     height: 100vh;
 }
 
-/* Main content styling */
 .main-content-patients {
     flex-grow: 1;
     padding: 40px;
@@ -31,18 +30,18 @@ body {
 .header-icon-title {
     display: flex;
     align-items: center;
-    gap: 10px; /* Space between the icon and the title */
+    gap: 10px; 
     margin-bottom: 20px;
 }
 
-    .header-icon-title i {
-        font-size: 28px;
-        color: #343a40; /* Optional: to match the title color */
-    }
+.header-icon-title i {
+    font-size: 28px;
+    color: #343a40; 
+}
 
-    .header-icon-title h1 {
-        font-size: 20px;
-        color: #343a40;
-        margin: 0; /* Remove default margin */
-        font-weight: bold;
-    }
+.header-icon-title h1 {
+    font-size: 20px;
+    color: #343a40;
+    margin: 0;
+    font-weight: bold;
+}

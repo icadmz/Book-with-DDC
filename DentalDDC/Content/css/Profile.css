@@ -6,7 +6,6 @@ body, .profile-container, .profile-section, label, .edit-btn, .field-row, .denta
     font-family: 'Nunito', sans-serif;
 }
 
-
 /* SLIDESHOW DENTAL CHART */
 .slideshow {
     width: 80%;
@@ -22,16 +21,16 @@ body, .profile-container, .profile-section, label, .edit-btn, .field-row, .denta
     text-align: center;
 }
 
-    .slide.active {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-    }
+.slide.active {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
 
 .slideshow img {
-    width: 100%; /* Make it responsive */
-    height: auto; /* Maintain aspect ratio */
-    max-height: 300px; /* Adjust max height if needed */
+    width: 100%; 
+    height: auto; 
+    max-height: 300px;
     border-radius: 15px;
     object-fit: cover;
 }
@@ -59,18 +58,17 @@ body, .profile-container, .profile-section, label, .edit-btn, .field-row, .denta
 }
 
 .slideprev {
-    left: -20px; /* Adjusted for smaller images */
+    left: -20px; 
 }
 
 .slidenext {
-    right: -20px; /* Adjusted for smaller images */
+    right: -20px; 
 }
 
-    .slideprev:hover, .slidenext:hover {
-        color: #bad69e;
-    }
+.slideprev:hover, .slidenext:hover {
+    color: #bad69e;
+}
 
-/* General Container Styling */
 .profile-container {
     max-width: 1200px;
     margin: 0 auto;
@@ -81,11 +79,10 @@ body, .profile-container, .profile-section, label, .edit-btn, .field-row, .denta
 
 .profile-info-container {
     display: flex;
-    flex-direction: column; /* Changed from row to column for consistent width control */
+    flex-direction: column; 
     gap: 20px;
 }
 
-/* Profile Section Styling */
 .profile-section {
     background-color: #ffffff;
     border: 1px solid #e0e0e0;
@@ -95,11 +92,10 @@ body, .profile-container, .profile-section, label, .edit-btn, .field-row, .denta
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
 }
 
-/* Profile Info Grid */
 .profile-info-grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr); /* Equal columns */
-    gap: 20px; /* Consistent spacing */
+    grid-template-columns: repeat(4, 1fr); 
+    gap: 20px; 
     width: 100%;
 }
 
@@ -122,9 +118,9 @@ body, .profile-container, .profile-section, label, .edit-btn, .field-row, .denta
     margin-top: 0;
 }
 
-    .profile-picture-section h2 {
-        margin-bottom: 0;
-    }
+.profile-picture-section h2 {
+    margin-bottom: 0;
+}
 
 .profile-picture {
     width: 100px;
@@ -135,7 +131,7 @@ body, .profile-container, .profile-section, label, .edit-btn, .field-row, .denta
     margin-bottom: 10px;
 }
 
-/* Personal Info Fields Styling */
+/* Personal Info Fields */
 .personal-info-column {
     display: flex;
     flex-direction: column;
@@ -154,25 +150,24 @@ label {
     margin-bottom: 5px;
 }
 
-/* Compact Input Styling */
 .compact-input, .profile-input {
-    padding: 8px; /* Provides adequate internal padding */
+    padding: 8px; 
     border: 1px solid #ccc;
     border-radius: 4px;
     font-size: 14px;
-    width: 100%; /* Ensures it takes full column width */
+    width: 100%; 
 }
 
-/* Profile Input Styling */
+/* Profile Input */
 .profile-input {
     background-color: #f9f9f9;
     transition: border-color 0.2s ease-in-out;
 }
 
-    .profile-input:focus {
-        border-color: #9cc473;
-        outline: none;
-    }
+.profile-input:focus {
+    border-color: #9cc473;
+    outline: none;
+}
 
 .form-control {
     width: 100%;
@@ -182,39 +177,35 @@ label {
     font-size: 14px;
 }
 
-/* Custom styling for the file input button */
+/* File input button */
 .custom-file-upload {
     display: inline-block;
-    width: 40px; /* Set equal width and height for a perfect circle */
+    width: 40px; 
     height: 40px;
     font-family: 'Nunito', sans-serif;
     font-size: 14px;
     color: #fff;
     background-color: #9cc473;
     border: 2px solid #9cc473;
-    border-radius: 50%; /* Full circle */
+    border-radius: 50%; 
     cursor: pointer;
     transition: background-color 0.3s ease, border-color 0.3s ease;
-    
     left: 10px;
     display: flex;
     align-items: center;
-    justify-content: center; /* Center content inside */
+    justify-content: center;
 }
 
-    /* Hide the default file input */
-    .custom-file-upload input[type="file"] {
-        display: none;
-    }
+.custom-file-upload input[type="file"] {
+    display: none; /* hides the default file input */
+}
 
-    /* Add hover effect */
-    .custom-file-upload:hover {
-        background-color: #7db85c;
-        border-color: #7db85c;
-    }
+.custom-file-upload:hover {
+    background-color: #7db85c;
+    border-color: #7db85c;
+}
 
-
-/* Medical History Grid */
+/* Medical History */
 .medical-history-section {
     background-color: #ffffff;
     border: 1px solid #e0e0e0;
@@ -224,12 +215,12 @@ label {
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
 }
 
-    .medical-history-section h2, .profile-section h2 {
-        color: #333;
+.medical-history-section h2, .profile-section h2 {
+    color: #333;
         
-        margin-bottom: 20px;
-        text-align: left;
-    }
+    margin-bottom: 20px;
+    text-align: left;
+}
 
 .medical-history-container {
     display: flex;
@@ -237,7 +228,6 @@ label {
     gap: 30px;
 }
 
-/* Card-like styling for grouped sections */
 .medical-history-group {
     background-color: #f9f9f9;
     border: 1px solid #ddd;
@@ -249,15 +239,14 @@ label {
     margin-bottom: 20px;
 }
 
-    .medical-history-group h3 {
-        font-size: 16px;
-        margin-bottom: 15px;
-        color: #5A5A5A;
-        border-bottom: 2px solid #9cc473;
-        padding-bottom: 10px;
-    }
+.medical-history-group h3 {
+    font-size: 16px;
+    margin-bottom: 15px;
+    color: #5A5A5A;
+    border-bottom: 2px solid #9cc473;
+    padding-bottom: 10px;
+}
 
-/* Label and Input Styling */
 .medical-history-field-row {
     display: flex;
     align-items: center;
@@ -265,11 +254,11 @@ label {
     margin-bottom: 10px;
 }
 
-    .medical-history-field-row label {
-        flex: 1;
-        font-size: 14px;
-        color: #333;
-    }
+.medical-history-field-row label {
+    flex: 1;
+    font-size: 14px;
+    color: #333;
+}
 
 .radio-group {
     display: flex;
@@ -288,12 +277,11 @@ label {
     gap: 5px;
 }
 
-    .medical-history-input:focus {
-        border-color: #9cc473;
-        outline: none;
-    }
+.medical-history-input:focus {
+    border-color: #9cc473;
+    outline: none;
+}
 
-/* Medical Input Styling */
 .medical-input {
     padding: 8px;
     border: 1px solid #ddd;
@@ -304,13 +292,12 @@ label {
     transition: border-color 0.2s ease-in-out;
 }
 
-    .medical-input:focus {
-        border-color: #9cc473;
-        outline: none;
-    }
+.medical-input:focus {
+    border-color: #9cc473;
+    outline: none;
+}
 
 .medical-edit-btn {
-
     width: 48%;
     padding: 12px;
     border: 2px solid #9cc473;
@@ -322,14 +309,13 @@ label {
     transition: background-color 0.3s ease;
 }
 
-    .medical-edit-btn:hover {
-        background-color: #bad69e; /* Light green on hover */
-        border-color: #bad69e;
-        color: white;
-    }
+.medical-edit-btn:hover {
+    background-color: #bad69e;
+    border-color: #bad69e;
+    color: white;
+}
 
-
-/* Dental Chart Styling */
+/* Dental Chart */
 .dental-chart-grid {
     display: grid;
     grid-template-columns: 1fr 2fr;
@@ -337,29 +323,25 @@ label {
     margin-bottom: 20px;
     width: 100%;
 }
-/*.dental-chart-grid {
-    display: flex;
-    gap: 5px;
-}*/
 
 .dentists-header {
     display: flex;
     justify-content: flex-end;
     align-items: center;
-    margin-bottom: 15px; /* Adds spacing between the button and the table */
+    margin-bottom: 15px; 
 }
 
 .slideshow-column {
-    flex: 1; /* Allows it to shrink if needed */
+    flex: 1; 
     display: flex;
     justify-content: center;
     align-items: center;
-    height: auto; /* Prevents unnecessary height */
-    max-width: fit-content; /* Ensures it only takes necessary width */
+    height: auto; 
+    max-width: fit-content; 
 }
 
 .dental-chart-column {
-    flex: 2; /* Takes more space */
+    flex: 2; 
 }
 
 .dental-chart-image {
@@ -374,25 +356,24 @@ label {
     flex-direction: column;
 }
 
-
 .dental-chart-table {
     width: 100%;
     border-collapse: collapse;
     border: 1px solid #ccc;
 }
 
-    .dental-chart-table th, .dental-chart-table td {
-        padding: 12px;
-        border: 1px solid #ddd;
-        text-align: center;
-    }
+.dental-chart-table th, .dental-chart-table td {
+    padding: 12px;
+    border: 1px solid #ddd;
+    text-align: center;
+}
 
-    .dental-chart-table th {
-        background-color: #f3f3f3;
-        font-weight: bold;
-    }
+.dental-chart-table th {
+    background-color: #f3f3f3;
+    font-weight: bold;
+}
 
-/* Schedule Grid Styling */
+/* Schedule Grid */
 .schedule-grid {
     display: grid;
     grid-template-columns: 1fr 1fr 1fr;
@@ -423,24 +404,24 @@ label {
     gap: 10px;
 }
 
-    .day-row label {
-        font-weight: bold;
+.day-row label {
+    font-weight: bold;
         
-        width: 80px;
-    }
+    width: 80px;
+}
 
-    .day-row input[type="time"] {
-        width: 100px;
-        padding: 5px;
-        font-size: 0.9rem;
-        border: 1px solid #ccc;
-        border-radius: 5px;
-    }
+.day-row input[type="time"] {
+    width: 100px;
+    padding: 5px;
+    font-size: 0.9rem;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
 
-    .day-row span {
-        margin: 0 5px;
-        font-weight: normal;
-    }
+.day-row span {
+    margin: 0 5px;
+    font-weight: normal;
+}
 
 input[type="checkbox"] {
     margin-right: 5px;
@@ -450,18 +431,58 @@ input[type="checkbox"] {
     font-weight: lighter;
 }
 
-
-
-
-/* Adjust h2 */
 h2 {
     font-size: 18px;
     font-weight: bold;
     text-align: center;
 }
 
-/* BUTTONS */
+/* Appointment History */
+#tblAppointments {
+    border-collapse: collapse !important;
+    font-size: 0.9rem;
+}
 
+#tblAppointments thead th {
+    background-color: #f8f9fa;
+    color: #333;
+    font-weight: 600;
+    padding: 12px 10px;
+    border-bottom: 2px solid #dee2e6;
+    white-space: nowrap; 
+}
+
+#tblAppointments tbody td {
+    padding: 12px 10px;
+    vertical-align: middle;
+}
+
+.date-filters {
+    display: flex;
+    align-items: flex-end;
+    gap: 15px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.date-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.date-group label {
+    font-size: 0.85rem;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.filter-input {
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 6px 10px;
+}
+
+/* BUTTONS */
 .profile-buttons, .medical-buttons {
     margin-top: 10px;
     margin-bottom: 15px;
@@ -469,7 +490,7 @@ h2 {
     gap: 10px;
     align-items: center;
     justify-content: flex-end;
-    width: auto; /* Ensures the container only takes up necessary space */
+    width: auto; 
 }
 
 .edit-btn, .save-btn {
@@ -502,8 +523,8 @@ h2 {
     cursor: pointer;
 }
 
-    .cancel-btn:hover {
-        background-color: #a8a8a8;
-        border: 2px solid #a8a8a8;
-        color: white;
-    }
+.cancel-btn:hover {
+    background-color: #a8a8a8;
+    border: 2px solid #a8a8a8;
+    color: white;
+}

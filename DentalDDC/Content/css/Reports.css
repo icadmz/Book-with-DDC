@@ -1,10 +1,8 @@
-/* Admin Dashboard Styles */
 .admin-transactions {
     display: flex;
     height: 100vh;
 }
 
-/* Main content styling */
 .main-content-transactions {
     flex-grow: 1;
     padding: 40px;
@@ -19,4 +17,53 @@
 .main-content p {
     color: #6c757d;
     font-size: 18px;
+}
+
+/* TABLES */
+#tblReports, #tblAppointments {
+    border-collapse: collapse !important;
+    font-size: 0.9rem;
+}
+
+#tblReports thead th,
+#tblAppointments thead th
+{
+    background-color: #f8f9fa;
+    color: #333;
+    font-weight: 600;
+    padding: 12px 10px;
+    border-bottom: 2px solid #dee2e6;
+    white-space: nowrap;
+}
+
+#tblReports tbody td,
+#tblAppointments tbody td
+{
+    padding: 12px 10px;
+    vertical-align: middle;
+}
+
+.date-filters {
+    display: flex;
+    align-items: flex-end !important;
+    gap: 15px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.date-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.date-group label {
+    font-size: 0.85rem;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.filter-input {
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 6px 10px;
 }

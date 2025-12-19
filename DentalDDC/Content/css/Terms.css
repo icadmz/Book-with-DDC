@@ -1,7 +1,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&display=swap');
 
-/* Background Overlay */
+/* Dimmed background */
 .terms-modal {
     position: fixed;
     top: 0;
@@ -15,14 +15,13 @@
     z-index: 1000;
 }
 
-/* Modal Container */
 .terms-modal-content {
     background-color: white;
     border-radius: 10px;
-    width: 450px; /* Slightly wider */
-    height: 500px; /* Moderate height */
+    width: 450px; 
+    height: 500px; 
     padding: 20px;
-    box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1); /* Subtle shadow for depth */
+    box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1); 
     font-family: 'Nunito', sans-serif;
     display: flex;
     flex-direction: column;
@@ -43,7 +42,6 @@
     margin-right: 8px;
 }
 
-/* Last Updated Text */
 .terms-modal-content p {
     font-size: 14px;
     color: gray;
@@ -51,13 +49,12 @@
     margin-bottom: 15px;
 }
 
-/* Terms Text */
 .terms-modal-content .terms-text {
     font-size: 14px;
     color: #333;
-    height: 305px; /* Adjusted to fit the new modal height */
+    height: 305px; 
     overflow-y: auto;
-    border: 1px solid #e0e0e0; /* Light border around the content */
+    border: 1px solid #e0e0e0; 
     padding: 15px;
     border-radius: 5px;
     margin-bottom: 20px;
@@ -67,7 +64,7 @@
 .terms-buttons {
     display: flex;
     justify-content: space-between;
-    margin-top: auto; /* Push buttons to the bottom */
+    margin-top: auto;
 }
 
 .terms-buttons button {
@@ -87,22 +84,20 @@
 }
 
 .terms-buttons button:hover {
-    background-color: #bad69e; /* Light green on hover */
+    background-color: #bad69e; 
     border-color: #bad69e;
     color: white;
 }
 
-/* Decline Button */
 .terms-buttons .decline {
-    color: #9cc473; /* Green text */
+    color: #9cc473; 
 }
 
-/* Accept Button */
 .terms-buttons .accept {
     color: white;
-    background-color: #9cc473; /* Green background */
+    background-color: #9cc473; 
 }
 
 .terms-buttons .accept:hover {
-    background-color: #bad69e; /* Light green on hover */
+    background-color: #bad69e; 
 }

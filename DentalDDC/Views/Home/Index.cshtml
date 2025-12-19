@@ -4,7 +4,7 @@
 
 
 <environment>
-    <link rel="stylesheet" href="~/Content/CSS/App.css" />
+    <link rel="stylesheet" href="@Url.Content("~/Content/CSS/App.css")"/>
 </environment>
 
 <main>
@@ -33,7 +33,7 @@
                             @{int i = 1;}
                             @foreach (var item in ViewBag.Services)
                             {
-                                <button class="button" onclick="displayService(@item.ServiceID);">
+                                <button class="button" onclick="displayService(@item.ServiceID, this);">
                                     <span class="button-text">@item.Title</span>
                                     <img src="@item.ButtonImage" alt="@item.Title" class="button-image" />
                                 </button>
@@ -50,6 +50,8 @@
                             <div class="service-price">
                                 <span class="price-label">Base Price</span>
                                 <span class="price-value"><strong>Php <label id="lblPrice"></label>.00</strong></span>
+                                <span class="price-label">Duration</span>
+                                <span class="price-value"><strong><label id="lblDuration"></label> mins</strong></span>
                             </div>
                             <p><strong><label id="lblDescription"></label></strong></p>
                         </div>
@@ -195,6 +197,17 @@
 
     $(document).ready(function () {
         hideLoader();
+
+        $('#services-list').on('click', '.button', function () {
+            $('#services-list .button').removeClass('active');
+
+            // --> clicked button will have active styling
+            $(this).addClass('active');
+        });
+
+        // --> first button active on load
+        $('#services-list .button').first().addClass('active');
+
         displayService(1); // --> initial
 
         $('#contact-form').on('submit', function (e) {
@@ -239,6 +252,7 @@
                     $('#lblTitle').text(result.Title);
                     $('#lblDescription').text(result.Description);
                     $('#lblPrice').text(result.Price);
+                    $('#lblDuration').text(result.Duration);
                     //document.getElementById("imgService").src = result.Image;
                     $('#imgService').prop("src", result.Image != null ? result.Image : defaultProfileImage);
                 });

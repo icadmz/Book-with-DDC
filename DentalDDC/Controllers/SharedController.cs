@@ -408,7 +408,6 @@ namespace DentalDDC.Controllers
             }
         }
 
-
         public ActionResult GetPatientEmails(string type, int appointmentid)  //-> save email Add and Generate/Save code
         {
 
@@ -433,9 +432,9 @@ namespace DentalDDC.Controllers
                 { return Json(new { success = false }); }
             }
             catch (Exception e)
-            { return Json(new { success = false, error = e.Message }); }
-
-
+            { 
+                return Json(new { success = false, error = e.Message }); 
+            }
         }
 
         public string SendEmail(string to, string subject, string body)
@@ -469,7 +468,6 @@ namespace DentalDDC.Controllers
                 return e.Message;
 
             }
-
         }
 
         public JsonResult GetServicesAppoint()
@@ -483,9 +481,6 @@ namespace DentalDDC.Controllers
                 Data = data,
                 JsonRequestBehavior = JsonRequestBehavior.AllowGet
             };
-
-
         }
-
     }
 }

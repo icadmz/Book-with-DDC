@@ -161,7 +161,7 @@ namespace DentalDDC.Controllers
             byte[] pass = Encoding.ASCII.GetBytes(password);
             user.Password = pass;
             user.AccessID = accessID;
-            user.IsActive = true; // -->active
+            user.IsActive = true; 
 
             var checkUser = usersRepo.GetUserByEmail(email).FirstOrDefault(); // --> check if existing
             if (checkUser == null)
@@ -321,10 +321,10 @@ namespace DentalDDC.Controllers
 
             // --> generate otp code
             Random random = new Random();
-            var otpcode = random.Next(999999).ToString("D6"); // --> fixing to 6 digits
+            var otpcode = random.Next(999999).ToString("D6"); // --> fixing code to 6 digits
             OTP oTP = new OTP();
             oTP.Email = email;
-            oTP.OTPCode = otpcode; // --> 6 digit code
+            oTP.OTPCode = otpcode; 
 
             var checkUser = usersRepo.GetOTPByEmailAdd(email).FirstOrDefault(); // --> check if existing
             if (checkUser == null)
@@ -416,8 +416,28 @@ namespace DentalDDC.Controllers
                 return e.Message;
 
             }
+        }
 
+        [HttpPost]
+        public JsonResult SendContactMessage(string name, string email, string message)
+        {
+            string recipient = ConfigurationManager.AppSettings["EmailFrom"];
+            string subject = "New Inquiry: " + name;
+            string body = $"You have a new message from the Book with DDC website:\n\n" +
+                          $"Name: {name}\n" +
+                          $"Email: {email}\n" +
+                          $"Message: {message}";
 
+            string result = SendEmail(recipient, subject, body);
+
+            if (result == "success")
+            {
+                return Json(new { success = true });
+            }
+            else
+            {
+                return Json(new { success = false, error = result });
+            }
         }
 
         [HttpPost]
@@ -444,13 +464,6 @@ namespace DentalDDC.Controllers
                 return Json(new { success = false, error = "OTP doesn't exist." });
 
             }
-
-
         }
-
-
-
-
-
     }
 }

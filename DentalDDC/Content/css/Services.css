@@ -13,7 +13,6 @@ body {
     font-size: 14px;
 }
 
-/* add edit delete buttons */
 .edit-btn, .delete-btn {
     font-family: 'Nunito', sans-serif;
     padding: 10px 20px;
@@ -38,16 +37,16 @@ body {
     cursor: pointer;
 }
 
-    .edit-btn:hover {
-        background-color: transparent;
-        border: 2px solid #9cc473;
-        color: #9cc473;
-    }
+.edit-btn:hover {
+    background-color: transparent;
+    border: 2px solid #9cc473;
+    color: #9cc473;
+}
 
-    .delete-btn:hover {
-        background-color: #e0e0e0;
-        border: 2px solid #e0e0e0;
-    }
+.delete-btn:hover {
+    background-color: #e0e0e0;
+    border: 2px solid #e0e0e0;
+}
 
 /* SERVICES SECTION */
 .extra-info-container {
@@ -64,12 +63,12 @@ body {
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
 }
 
-    .extra-info-container h2, .service-detail-content h2 {
-        font-size: 18px;
-        font-weight: bold;
-        color: #333;
-        margin-bottom: 20px;
-    }
+.extra-info-container h2, .service-detail-content h2 {
+    font-size: 18px;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 20px;
+}
 
 .services-wrapper {
     display: flex;
@@ -83,7 +82,6 @@ body {
     text-align: left;
     margin-bottom: 20px;
 }
-
 
 .services-title {
     margin-bottom: 10px;
@@ -102,9 +100,9 @@ body {
 }
 
 .button-list-container {
-    overflow-y: auto; /* Enable vertical scrolling here */
-    max-height: 300px; /* Match the height limit with the child element */
-    padding-right: 10px; /* Space for the scrollbar */
+    overflow-y: auto;
+    max-height: 300px; 
+    padding-right: 10px; 
     box-sizing: content-box;
 }
 
@@ -112,8 +110,8 @@ body {
     display: flex;
     flex-direction: column;
     gap: 15px;
-    overflow: hidden; /* Remove scrolling from the child element */
-    padding-right: 0; /* Ensure no additional padding */
+    overflow: hidden;
+    padding-right: 0; 
 }
 
 .button-text {
@@ -122,7 +120,7 @@ body {
 
 .button {
     display: flex;
-    justify-content: space-between; /* Align text and image to the ends */
+    justify-content: space-between;
     align-items: center;
     font-family: 'Nunito', sans-serif;
     font-size: 14px;
@@ -142,33 +140,27 @@ body {
 }
 
 .button img.button-image {
-    max-width: 30px; /* Adjust as necessary */
-    height: auto; /* Maintain aspect ratio */
-    margin-left: 10px; /* Space between text and image */
+    max-width: 30px; 
+    height: auto;
+    margin-left: 10px;
 }
 
 .button:hover {
-    border-color: #bddf9c; /* Change border color on hover */
+    border-color: #bddf9c !important; 
+    background-color: #bddf9c !important;
+    color: white !important;
 }
 
-.button:hover,
 .button.active {
-    background-color: #bddf9c;
+    border-color: #9cc473;
+    background-color: #9cc473;
     color: white;
 }
 
-    .button:hover img.button-image {
-        filter: brightness(0) invert(1); /* Invert the image color on hover */
-    }
-
-@media (max-width: 768px) {
-    .button-list {
-        flex-basis: 100%; /* Stacking on mobile */
-        max-height: none; /* Remove max height on mobile */
-    }
+.button > * {
+    pointer-events: none;
 }
 
-/* Service Detail */
 .service-detail {
     flex: 2;
     padding: 20px;
@@ -177,18 +169,18 @@ body {
 }
 
 .service-detail-content {
-    display: flex; /* Use flexbox for layout */
-    align-items: flex-start; /* Align items at the start */
+    display: flex; 
+    align-items: flex-start; 
     width: 100%;
     margin-top: 25px;
-    margin-left: 40px; /* Full width of the container */
+    margin-left: 40px; 
 }
 
 .service-detail img.service-image {
-    width: 300px; /* Fixed width for uniform size */
-    height: auto; /* Fixed height for uniform size */
+    width: 300px; 
+    height: auto; 
     margin-right: 40px;
-    padding: 5px; /* Space between image and text */
+    padding: 5px; 
     background-color: #ffffff;
     border: 1px solid #e0e0e0;
     border-radius: 8px;
@@ -197,28 +189,27 @@ body {
 .service-detail .service-description {
     font-size: 14px;
     color: #333;
-    max-width: 340px; /* Ensure description does not exceed this width */
-    text-align: left; /* Align text to the left */
+    max-width: 340px; 
+    text-align: left; 
 }
 
-    .service-detail .service-description h2 {
-        margin-bottom: 5px;
-        text-align: left;
-    }
+.service-detail .service-description h2 {
+    margin-bottom: 5px;
+    text-align: left;
+}
 
-    .service-detail .service-description p {
-        margin-top: 20px;
-        margin-right: 30px;
-        line-height: 1.6;
-        font-size: 14px;
-        font-weight: lighter;
-    }
+.service-detail .service-description p {
+    margin-top: 20px;
+    margin-right: 30px;
+    line-height: 1.6;
+    font-size: 14px;
+    font-weight: lighter;
+}
 
-    .service-detail .service-description label {
-        margin-bottom: 0;
-    }
+.service-detail .service-description label {
+    margin-bottom: 0;
+}
 
-/* Price Styling */
 .service-detail .service-price {
     margin-top: 0;
     display: flex;
@@ -227,39 +218,22 @@ body {
 }
 
 .service-detail .price-value {
-    font-size: 14px; /* Slightly larger font */
-    color: #000000; /* Change text color for better contrast */
-    background-color: #f1f1f1; /* Set background to highlight the price */
-    padding: 5px 8px; /* Add padding for a badge effect */
-    border-radius: 100px; /* Rounded corners */
-    display: inline-block; /* Make it behave like a badge */
-    margin-top: 0; /* Adjust margin */
+    font-size: 14px; 
+    color: #000000; 
+    background-color: #f1f1f1;
+    padding: 5px 8px;
+    border-radius: 100px;
+    display: inline-block; 
+    margin-top: 0;
     margin-left: 0;
     font-weight: lighter;
 }
 
-/* Price Label */
 .service-detail .price-label {
-    font-size: 14px; /* Same size as price */
-    color: #666; /* Color for the price label */
-    margin-right: 3px; /* Space between label and price */
+    font-size: 14px;
+    color: #666; 
+    margin-right: 3px;
     font-weight: 100;
-}
-
-/* Responsive Design */
-@media (max-width: 768px) {
-    .button-container {
-        flex-direction: column;
-    }
-
-    .button-list {
-        flex-basis: 100%;
-    }
-
-    .service-detail {
-        flex-basis: 100%;
-        padding: 10px; /* Reduce padding on mobile for better space usage */
-    }
 }
 
 .service-images-section {
@@ -286,4 +260,21 @@ body {
     object-fit: cover;
     border: 2px solid #e0e0e0;
     margin-bottom: 10px;
+}
+
+/* FOR SMALLER SCREENS */
+@media (max-width: 768px) {
+    .button-container {
+        flex-direction: column;
+    }
+
+    .button-list {
+        flex-basis: 100%;
+        max-height: none;
+    }
+
+    .service-detail {
+        flex-basis: 100%;
+        padding: 10px;
+    }
 }

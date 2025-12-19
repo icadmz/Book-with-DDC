@@ -16,7 +16,6 @@ html, body, #root {
 }
 
 /* LEFT COLUMN */
-
 .left-columnp {
     position: relative;
     width: 65%;
@@ -48,10 +47,10 @@ html, body, #root {
     transition: color 0.3s;
 }
 
-    .back-button:hover,
-    .home-button:hover {
-        color: white;
-    }
+.back-button:hover,
+.home-button:hover {
+    color: white;
+}
 
 .side-image {
     width: 100%;
@@ -62,7 +61,6 @@ html, body, #root {
 }
 
 /* RIGHT COLUMN */
-
 .right-columnp {
     width: 90%;
     flex: 1;
@@ -114,10 +112,10 @@ form h1 {
     margin-left: 0px;
 }
 
-    .next-button:hover {
-        color: #ffffff;
-        background-color: #bad69e;
-    }
+.next-button:hover {
+    color: #ffffff;
+    background-color: #bad69e;
+}
 
 .signup-header {
     display: flex;
@@ -133,16 +131,16 @@ form h1 {
     margin: 5px 0;
 }
 
-    .input-grp input[type="text"],
-    input[type="password"] {
-        font-family: 'Nunito', sans-serif;
-        width: 48%;
-        padding: 12px;
-        border: 1px solid #d1d1d1;
-        border-radius: 4px;
-        box-sizing: border-box;
-        transition: border-color 0.3s ease;
-    }
+.input-grp input[type="text"],
+input[type="password"] {
+    font-family: 'Nunito', sans-serif;
+    width: 48%;
+    padding: 12px;
+    border: 1px solid #d1d1d1;
+    border-radius: 4px;
+    box-sizing: border-box;
+    transition: border-color 0.3s ease;
+}
 
 input[type="text"] {
     font-family: 'Nunito', sans-serif;
@@ -153,11 +151,11 @@ input[type="text"] {
     transition: border-color 0.3s ease;
 }
 
-    input[type="text"]:focus,
-    input[type="password"]:focus {
-        border-color: #9cc473;
-        outline: none;
-    }
+input[type="text"]:focus,
+input[type="password"]:focus {
+    border-color: #9cc473;
+    outline: none;
+}
 
 #txtEmail {
     font-family: 'Nunito', sans-serif;
@@ -185,11 +183,11 @@ input[type="text"] {
     cursor: pointer;
 }
 
-    .signup-button:hover {
-        background-color: transparent;
-        border: 2px solid #9cc473;
-        color: #9cc473;
-    }
+.signup-button:hover {
+    background-color: transparent;
+    border: 2px solid #9cc473;
+    color: #9cc473;
+}
 
 .signup-footer {
     background-color: #a8a8a8;
@@ -219,9 +217,9 @@ input[type="text"] {
     transition: color 0.3s ease;
 }
 
-    .create-account:hover {
-        color: #bad69e;
-    }
+.create-account:hover {
+    color: #bad69e;
+}
 
 .checkbox-container {
     display: flex;
@@ -251,9 +249,9 @@ input[type="text"] {
     text-decoration: none;
 }
 
-    .terms-and-conditions:hover {
-        color: #bad69e;
-    }
+.terms-and-conditions:hover {
+    color: #bad69e;
+}
 
 form {
     padding-top: 0;
@@ -273,12 +271,11 @@ form {
     color: white;
 }
 
-    .signup-footer a:hover {
-        text-decoration: underline;
-    }
+.signup-footer a:hover {
+    text-decoration: underline;
+}
 
-/* Terms of Service Modal Styles */
-
+/* Terms of Service Modal */
 #modalTerms {
     overflow-y: hidden;
 }
@@ -292,43 +289,43 @@ form {
     border: 1px solid #e0e0e0;
 }
 
-    .modal-body.terms-of-service h3,
-    .modal-body.terms-of-service h4 {
-        font-size: 14px;
-        font-weight: bold;
-        color: #333;
-        text-align: justify;
-    }
+.modal-body.terms-of-service h3,
+.modal-body.terms-of-service h4 {
+    font-size: 14px;
+    font-weight: bold;
+    color: #333;
+    text-align: justify;
+}
 
-    .modal-body.terms-of-service p,
-    .modal-body.terms-of-service ul {
-        font-size: 14px;
-        line-height: 1.5;
-        color: #333;
-        text-align: justify;
-        padding: unset;
-        margin: 8px;
-        margin-left: 0px;
-    }
+.modal-body.terms-of-service p,
+.modal-body.terms-of-service ul {
+    font-size: 14px;
+    line-height: 1.5;
+    color: #333;
+    text-align: justify;
+    padding: unset;
+    margin: 8px;
+    margin-left: 0px;
+}
 
-    .modal-body.terms-of-service ul {
-        list-style-type: square;
-    }
+.modal-body.terms-of-service ul {
+    list-style-type: square;
+}
 
-    .modal-body.terms-of-service li {
-        margin-left: 20px;
-    }
+.modal-body.terms-of-service li {
+    margin-left: 20px;
+}
 
-    .modal-body.terms-of-service ul li {
-        margin-bottom: 10px;
-    }
+.modal-body.terms-of-service ul li {
+    margin-bottom: 10px;
+}
 
-    .modal-body.terms-of-service hr {
-        border-top: 2px solid #cacaca;
-        margin: 20px 0;
-    }
+.modal-body.terms-of-service hr {
+    border-top: 2px solid #cacaca;
+    margin: 20px 0;
+}
 
-    .modal-body.terms-of-service a {
-        text-decoration: none;
-        color: #555;
-    }
+.modal-body.terms-of-service a {
+    text-decoration: none;
+    color: #555;
+}

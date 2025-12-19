@@ -5,8 +5,8 @@
 }
 
 <environment>
-    <link rel="stylesheet" href="~/Content/CSS/Services.css" />
-    <link rel="stylesheet" href="~/Content/CSS/Profile.css" />
+    <link rel="stylesheet" href="@Url.Content("~/Content/CSS/Services.css")" />
+    <link rel="stylesheet" href="@Url.Content("~/Content/CSS/Profile.css")" />
 
 </environment>
 
@@ -23,13 +23,10 @@
                     </div>
                     <div class="button-list-container">
                         <div class="button-list" id="services-list">
-
                             @foreach (var item in ViewBag.Services)
                             {
-
-                                <button class="button" onclick="displayService(@item.ServiceID);">
+                                <button class="button" onclick="displayService(@item.ServiceID, this);">
                                     <span class="button-text">@item.Title</span>
-
                                     <img src=@item.ButtonImage alt="@item.Title" class="button-image" />
                                 </button>
                             }
@@ -136,7 +133,17 @@
     $(document).ready(function () {
         hideLoader();
 
-       displayService(1); // --> initial
+        $('#services-list').on('click', '.button', function () {
+            $('#services-list .button').removeClass('active');
+
+            // --> clicked button will have active styling
+            $(this).addClass('active');
+        });
+
+        // --> first button active on load
+        $('#services-list .button').first().addClass('active');
+
+        displayService(1); // --> initial
 
         $("#addServiceButton").on("click", function () {
             openAddServiceModal();
@@ -263,44 +270,56 @@
     }
 
     function UploadImage(type) {
-        if ($('#serviceTitle').val() == '' ||
-            $('#serviceDescription').val() == '' ||
-            $('#servicePrice').val() == '' ||
-            $('#serviceDuration').val() == '') {
+        if ($('#serviceTitle').val() == '' || $('#serviceDescription').val() == '' ||
+            $('#servicePrice').val() == '' || $('#serviceDuration').val() == '') {
             alert('Please fill all input fields.');
+            return;
         }
-        else {
-            showLoader();
 
-            var data = new FormData();
-            var files = $('[type="file"]').get(0).files;
+        showLoader();
 
-            if (files.length > 0) {
-                data.append("file", files[0]);
+        var serviceFileInput = document.getElementById('ServiceImageUpload');
+        var buttonFileInput = document.getElementById('ButtonImageUpload');
+
+        var uploads = [];
+        if (serviceFileInput.files.length > 0) uploads.push({ file: serviceFileInput.files[0], target: '#hdnServiceImage' });
+        if (buttonFileInput.files.length > 0) uploads.push({ file: buttonFileInput.files[0], target: '#hdnButtonImage' });
+
+        if (uploads.length > 0) {
+            var completed = 0;
+
+            uploads.forEach(function (upload) {
+                var data = new FormData();
+                data.append("file", upload.file);
 
                 $.ajax({
                     type: "POST",
-                    url: '../Shared/ImageUpload',
+                    url: '@Url.Action("ImageUpload", "Shared")',
                     data: data,
                     cache: false,
                     contentType: false,
                     processData: false,
-                    async: false,
-                    success: function (data) {
-                        $('#hdnServiceImage').val(data.error); 
-                        $('#hdnButtonImage').val(data.error);
-                        saveService(type); 
+                    success: function (response) {
+                        // --> only update the hidden field specific to THIS file
+                        $(upload.target).val(response.error);
+
+                        completed++;
+                        // --> only save the service once ALL selected files are uploaded
+                        if (completed === uploads.length) {
+                            saveService(type);
+                        }
                     },
                     error: function () {
-                        alert("Error uploading image. Please try again.");
+                        hideLoader();
+                        alert("Error uploading one of the images. Please try again.");
                     }
                 });
-            } else {
-                saveService(type); 
-                clearServiceFields();
-            }
-          }
+            });
+        } else {
+            // --> if no new files selected, just save the text data
+            saveService(type);
         }
+    }
 
     function previewAndUploadPicture() {
         var serviceImageInput = document.getElementById('ServiceImageUpload');
@@ -373,7 +392,7 @@
                     if (result.success) {
                         alert("Service saved successfully.");
                         window.location.reload();
-                  
+
                     }
                     else {
                         hideLoader();

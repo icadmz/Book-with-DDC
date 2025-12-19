@@ -40,13 +40,11 @@ namespace DentalDDC
 
 ));
 
-
-
-
-            bundles.Add(new StyleBundle("~/Content/css").Include(
+            //bundles.Add(new StyleBundle("~/Content/css").Include(
+            bundles.Add(new StyleBundle("~/bundles/sitecss").Include(
                 "~/Content/CSS/datatable.min.css",
                  "~/Scripts/datatables/datatables/css/datatables.datatables.css",
-                 "~/Content/CSS/bootstrap-icons/font/bootstrap-icons.css",
+                 //"~/Content/CSS/bootstrap-icons/font/bootstrap-icons.css",
                  "~/Content/CSS/loader.css",
                  "~/Content/CSS/AdminSideBar.css"
                           , "~/Content/CSS/AdminDashboard.css"
@@ -64,10 +62,10 @@ namespace DentalDDC
                        "~/Content/CSS/Terms.css",
                       "~/Content/CSS/OtpCerification.css",
                         "~/Content/CSS/App.css",
-                         "~/Content/bootstrap.css"
-                          
-                       ));
+                         "~/Content/bootstrap.css"   
+             ).Include("~/Content/CSS/bootstrap-icons/font/bootstrap-icons.css", new CssRewriteUrlTransform()));
 
+            BundleTable.EnableOptimizations = false;
         }
     }
 }

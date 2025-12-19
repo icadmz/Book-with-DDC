@@ -5,7 +5,6 @@
     margin-top: 10px;
 }
 
-
 .main-content-messages {
     flex-grow: 1;
     padding: 10px;
@@ -21,8 +20,6 @@
     color: #6c757d;
     font-size: 18px;
 }
-
-
 
 .chat-container {
     border: 1px solid #ccc;
@@ -53,32 +50,32 @@
     max-width: 70%;
 }
 
-    .message.sent {
-        background-color: #dcf8c6;
-        text-align: right;
-        margin-left: auto;
-    }
+.message.sent {
+    background-color: #dcf8c6;
+    text-align: right;
+    margin-left: auto;
+}
 
-    .message.received {
-        background-color: #e8e8e8;
-    }
+.message.received {
+    background-color: #e8e8e8;
+}
 
 .chat-input {
     margin-top: 10px;
     display: flex;
     flex-direction: column;
-    width: 100%; /* Ensure the input takes up the full width */
+    width: 100%; 
 }
 
-    .chat-input textarea {
-        resize: none;
-        height: 100px; /* Increase height if needed */
-        margin: 5px 0;
-        padding: 10px;
-        width: 100%; /* Ensure the textarea takes up the full width */
-        border: 1px solid #ccc;
-        border-radius: 5px;
-    }
+.chat-input textarea {
+    resize: none;
+    height: 100px; 
+    margin: 5px 0;
+    padding: 10px;
+    width: 100%; 
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
 
 .send-button {
     align-self: flex-end;
@@ -88,10 +85,10 @@
     border: none;
     cursor: pointer;
     border-radius: 5px;
-    width: 100px; /* Ensure button size is appropriate */
+    width: 100px; 
     margin-top: 10px;
 }
 
-    .send-button:hover {
-        background-color: #218838;
-    }
+.send-button:hover {
+    background-color: #218838;
+}

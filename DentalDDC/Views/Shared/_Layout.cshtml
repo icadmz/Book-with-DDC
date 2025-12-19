@@ -4,13 +4,14 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Book with DDC</title>
-    @Styles.Render("~/Content/css")
+    @*@Styles.Render("~/Content/css")*@
+    @Styles.Render("~/bundles/sitecss")
     @*@Scripts.Render("~/bundles/modernizr")*@
     @Scripts.Render("~/bundles/jquery")
     @Scripts.Render("~/bundles/Datatables")
     @Scripts.Render("~/bundles/bootstrap")
-
-
+    <link rel="shortcut icon" href="@Url.Content("~/favicon.ico")" type="image/x-icon" />
+    <link rel="icon" href="@Url.Content("~/favicon.ico")" type="image/x-icon" />
 </head>
 <body>
     @if (ViewBag.HideHeader == null || ViewBag.HideHeader == false)

@@ -536,20 +536,6 @@ namespace DentalDDC.Controllers
 
         }
 
-        //public JsonResult GetPatients()
-        //{
-        //    var usersRepo = DentalDDCFactory.UserFactory.GetUserRepository();
-
-        //    var data = usersRepo.GetPatients().ToList();
-
-        //    return new JsonResult
-        //    {
-        //        Data = data,
-        //        JsonRequestBehavior = JsonRequestBehavior.AllowGet
-        //    };
-
-        //}
-
         [HttpPost] // --> delete patient
         public virtual ActionResult DeletePatient(int userid)
         {

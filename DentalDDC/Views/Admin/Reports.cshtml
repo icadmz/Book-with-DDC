@@ -4,7 +4,7 @@
 }
 
 <environment>
-    <link rel="stylesheet" href="~/Content/CSS/Appointments.css" />
+    <link rel="stylesheet" href="@Url.Content("~/Content/CSS/Appointments.css")" />
     <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css">
 </environment>
 
@@ -21,14 +21,19 @@
 
             <!-- Filters Section -->
             <div class="date-filters">
-                <label for="fromDateA">From</label>
-                <input type="date" id="fromDateA" class="filter-input" />
-                <label for="untilDateA">Until</label>
-                <input type="date" id="untilDateA" class="filter-input" />
-
+                <!-- From -->
+                <div class="date-group">
+                    <label for="fromDateA">From</label>
+                    <input type="date" id="fromDateA" class="filter-input" />
+                </div>
+                <!-- Until -->
+                <div class="date-group">
+                    <label for="untilDateA">Until</label>
+                    <input type="date" id="untilDateA" class="filter-input" />
+                </div>
                 <!-- Buttons -->
                 <button class="btn btn-secondary" id="applyFilterA" onclick="filterAppointments()">Apply Filter</button>
-                @*<div id="extractButtonContainerA"></div>*@
+                <div id="extractButtonContainerA"></div>
                 <button class="btn btn-primary" id="printAppointmentsReport" onclick="printAppointmentsReport()">Print</button>
             </div>
 
@@ -67,14 +72,19 @@
 
             <!-- Filters Section -->
             <div class="date-filters">
-                <label for="fromDate">From</label>
-                <input type="date" id="fromDate" class="filter-input" />
-                <label for="untilDate">Until</label>
-                <input type="date" id="untilDate" class="filter-input" />
-
-                <!-- Buttons -->
+                <!-- From -->
+                <div class="date-group">
+                    <label for="fromDate">From</label>
+                    <input type="date" id="fromDate" class="filter-input" />
+                </div>
+                <!-- Until -->
+                <div class="date-group">
+                    <label for="untilDate">Until</label>
+                    <input type="date" id="untilDate" class="filter-input" />
+                </div>
+                <!-- Extract and Print Buttons -->
                 <button class="btn btn-secondary" id="applyFilter" onclick="filterSales()">Apply Filter</button>
-                @*<div id="extractButtonContainer"></div>*@
+                <div id="extractButtonContainer"></div>
                 <button class="btn btn-primary" id="printSalesReport" onclick="printSalesReport()">Print</button>
             </div>
 
@@ -113,7 +123,8 @@
         $('#tblAppointments').DataTable({
             orderCellsTop: true,
             fixedHeader: true,
-            dom: 'Bfrtip',
+            //dom: 'Bfrtip',
+            dom: '<"row"<"col-sm-12 col-md-6"B><"col-sm-12 col-md-6"f>>rtip',
             language: {
                 search: "",
                 searchPlaceholder: "Search"
@@ -172,9 +183,11 @@
             "order": [[1, 'asc']],
             "scrollX": true,
             "autoWidth": false,
-        //    "initComplete": function () {
-        //        $('#extractButtonContainerA').html($('.dt-buttons button'));
-        //    }
+            "initComplete": function () {
+                var table = this.api();
+                table.buttons().container().appendTo('#extractButtonContainerA');
+                $('#extractButtonContainerA .dt-buttons').removeClass('dt-buttons');
+            }
         });
     }
 
@@ -188,7 +201,8 @@
         $('#tblReports').DataTable({
             orderCellsTop: true,
             fixedHeader: true,
-            dom: 'Bfrtip',
+            //dom: 'Bfrtip',
+            dom: '<"row"<"col-sm-12 col-md-6"B><"col-sm-12 col-md-6"f>>rtip',
             language: {
                 search: "",
                 searchPlaceholder: "Search"
@@ -245,9 +259,11 @@
             "order": [[1, 'asc']],
             "scrollX": true,
             "autoWidth": false,
-        //    "initComplete": function () {
-        //        $('#extractButtonContainer').html($('.dt-buttons button'));
-        //    }
+            "initComplete": function () {
+                var table = this.api();
+                table.buttons().container().appendTo('#extractButtonContainer');
+                $('#extractButtonContainer .dt-buttons').removeClass('dt-buttons');
+            }
         });
     }
 

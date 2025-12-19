@@ -1,8 +1,7 @@
-/* Booking Page Styles */
+
 .booking {
     display: flex;
     justify-content: center;
-    /*    align-items: center;*/
     min-height: 100vh;
     background-color: #ffffff;
     font-family: 'Nunito', sans-serif;
@@ -68,9 +67,9 @@
     margin-right: 10px;
 }
 
-    .flex-item:last-child {
-        margin-right: 0;
-    }
+.flex-item:last-child {
+    margin-right: 0;
+}
 
 .flex-item-small {
     flex: 0 0 150px;
@@ -85,7 +84,6 @@ input[type="text"],
 input[type="date"],
 input[type="time"],
 select {
-/*    width: 100%;*/
     padding: 10px;
     border: 1px solid #ccc;
     border-radius: 4px;
@@ -96,13 +94,13 @@ select {
     width: 100%;
 }
 
-    input[type="text"]:focus,
-    input[type="date"]:focus,
-    input[type="time"]:focus,
-    select:focus {
-        border-color: #007bff;
-        outline: none;
-    }
+input[type="text"]:focus,
+input[type="date"]:focus,
+input[type="time"]:focus,
+select:focus {
+    border-color: #007bff;
+    outline: none;
+}
 
 .button-container1 {
     display: flex;
@@ -122,17 +120,16 @@ button {
     cursor: pointer;
 }
 
-    button:hover {
-        background-color: transparent;
-        border: 2px solid #9cc473;
-        color: #9cc473;
-    }
+button:hover {
+    background-color: transparent;
+    border: 2px solid #9cc473;
+    color: #9cc473;
+}
 
 .price-display {
-    font-size: 14px; /* Larger font size for price */
-    color: #9cc473; /* Green color for price */
-    padding: 5px; /* Padding around the price */
-    border: 1px solid #9cc473; /* Border around the price */
-    border-radius: 4px; /* Rounded corners for the price display */
-    /*background-color: #f9f9f9;*/ /* Light background for contrast */
+    font-size: 14px; 
+    color: #9cc473;
+    padding: 5px;
+    border: 1px solid #9cc473;
+    border-radius: 4px; 
 }

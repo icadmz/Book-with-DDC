@@ -4,7 +4,7 @@
     left: 0;
     width: 100%;
     height: 100%;
-    background-color: rgba(0, 0, 0, 0.5); /* Semi-transparent background */
+    background-color: rgba(0, 0, 0, 0.5); 
     display: flex;
     justify-content: center;
     align-items: center;
@@ -41,7 +41,6 @@
     outline: none;
 }
 
-/* Resend Code button styling */
 .resend-code {
     margin-top: 10px;
     margin-bottom: 20px;
@@ -70,7 +69,7 @@
 .verification-buttons {
     display: flex;
     justify-content: space-between;
-    margin-top: auto; /* Push buttons to the bottom */
+    margin-top: auto; 
 }
 
 .verification-buttons button {
@@ -90,22 +89,20 @@
 }
 
 .verification-buttons button:hover {
-    background-color: #bad69e; /* Light green on hover */
+    background-color: #bad69e;
     border-color: #bad69e;
     color: white;
 }
 
-/* Decline Button */
 .verification-buttons .decline {
-    color: #9cc473; /* Green text */
+    color: #9cc473; 
 }
 
-/* Accept Button */
 .verification-buttons .accept {
     color: white;
-    background-color: #9cc473; /* Green background */
+    background-color: #9cc473; 
 }
 
 .verification-buttons .accept:hover {
-    background-color: #bad69e; /* Light green on hover */
+    background-color: #bad69e; 
 }

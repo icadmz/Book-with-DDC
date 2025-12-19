@@ -20,10 +20,10 @@ body {
     max-height: 100vh;
 }
 
-    .main-content-dashboard p {
-        font-size: 14px;
-        color: #333333;
-    }
+.main-content-dashboard p {
+    font-size: 14px;
+    color: #333333;
+}
 
 /* PAGE HEADING */
 .dashboard-header-icon-title {
@@ -32,17 +32,17 @@ body {
     gap: 10px;
 }
 
-    .dashboard-header-icon-title i {
-        font-size: 28px;
-        color: #343a40;
-    }
+.dashboard-header-icon-title i {
+    font-size: 28px;
+    color: #343a40;
+}
 
-    .dashboard-header-icon-title h1 {
-        font-size: 20px;
-        color: #343a40;
-        margin: 0;
-        font-weight: bold;
-    }
+.dashboard-header-icon-title h1 {
+    font-size: 20px;
+    color: #343a40;
+    margin: 0;
+    font-weight: bold;
+}
 
 /* DASHBOARD CARDS */
 .dashboard-content-container {
@@ -51,32 +51,15 @@ body {
     align-items: flex-start;
 }
 
-/*.dashboard-cards-container {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);*/ /* Two cards per row */
-    /*gap: 20px;
-    flex: 2;
-}*/
-
 .patient-dashboard-cards-container {
     display: grid;
-    grid-template-columns: 1fr; /* First row takes full width */
+    grid-template-columns: 1fr; 
     gap: 20px;
     flex: 2;
 }
 
 .patient-dashboard-card:first-child {
-    grid-column: span 2; /* Makes the first card take the full width */
-}
-
-@media (min-width: 768px) { /* Ensure responsiveness */
-    .patient-dashboard-cards-container {
-        grid-template-columns: repeat(2, 1fr); /* Second row: two equal columns */
-    }
-
-    .patient-dashboard-card:first-child {
-        grid-column: span 2; /* Ensures first card remains full width */
-    }
+    grid-column: span 2;
 }
 
 .dashboard-card {
@@ -89,24 +72,24 @@ body {
     box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.1);
 }
 
-    .dashboard-card canvas {
-        width: 100% !important;
-        max-height: 156px;
-        margin-top: 10px;
-    }
+.dashboard-card canvas {
+    width: 100% !important;
+    max-height: 156px;
+    margin-top: 10px;
+}
 
-    .dashboard-card h3 {
-        margin-bottom: 10px;
-        color: #333333;
-        font-weight: bold;
-        font-size: 16px;
-    }
+.dashboard-card h3 {
+    margin-bottom: 10px;
+    color: #333333;
+    font-weight: bold;
+    font-size: 16px;
+}
 
 /* CALENDAR */
 .calendar-container,
 .dashboard-cards-container {
     flex: 1;
-    max-height: 1000px; /* Adjust based on your layout */
+    max-height: 1000px; 
     overflow: hidden;
 }
 
@@ -119,10 +102,10 @@ body {
     box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.1);
 }
 
-    .calendar-container h3 {
-        font-size: 16px;
-        font-weight: bold;
-    }
+.calendar-container h3 {
+    font-size: 16px;
+    font-weight: bold;
+}
 
 .calendar-grid {
     display: grid;
@@ -139,19 +122,17 @@ body {
     background: #f4f4f4;
 }
 
-    .calendar-day.today {
-        background: #9cc473;
-        color: white;
-        font-weight: bold;
-    }
+.calendar-day.today {
+    background: #9cc473;
+    color: white;
+    font-weight: bold;
+}
 
+/* APPOINTMENT FOR TODAY */
 #appointmentsToday {
     margin-top: 20px;
 }
 
-
-
-/* APPOINTMENT FOR TODAY */
 .appointments-container {
     margin-top: 5px;
     padding: 0 15px 0 0;
@@ -166,19 +147,19 @@ body {
     flex-direction: column;
     padding: 10px;
     margin: 10px 0;
-    border-left: 5px solid #cacaca; /* Default grey for appointments */
+    border-left: 5px solid #cacaca; 
     background: #f9f9f9;
     border-radius: 5px;
     padding-left: 15px;
 }
 
-    .appointment-item.yes {
-        border-left-color: #9cc473; /* high-priority */
-    }
+.appointment-item.yes {
+    border-left-color: #9cc473; /* high-priority */
+}
 
-    .appointment-item.no {
-        border-left-color: #cacaca; /* standard */
-    }
+.appointment-item.no {
+    border-left-color: #cacaca; /* standard */
+}
 
 .appointment-time {
     font-size: 12px;
@@ -218,6 +199,16 @@ body {
 .dentist-pfp {
     width: 55px;
     height: 55px;
-/*    border-radius: 50%;*/
+}
+
+/* FOR SMALLER SCREENS */
+@media (min-width: 768px) {
+    .patient-dashboard-cards-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .patient-dashboard-card:first-child {
+        grid-column: span 2;
+    }
 }
 

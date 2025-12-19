@@ -162,7 +162,7 @@ namespace DentalDDC.Controllers
                 payment.CreatedDate = DateTime.Now;
                 payment.AppointmentID = appointmentid;
                 payment.PaymentMethod = paymentmethod;
-                payment.CreatedBy = AppState.CurrentState.userid; // --> created the payment
+                payment.CreatedBy = AppState.CurrentState.userid; 
 
                 usersRepo.InsertPayment(payment);  // --> insert initial to payments table
             }
@@ -356,8 +356,8 @@ namespace DentalDDC.Controllers
                 string startDateTime = Convert.ToDateTime(date + " " + startTime).ToString();
                 string endDateTime = Convert.ToDateTime(date + " " + endTime).ToString();
                 //--> save appointment and details first
-                var appointmentid = SaveAppointment("new", status, amount, userid, dentistid, 0, startDateTime, endDateTime, "online", ""); //-->appointmentid is 0 kasi reservation
-                SaveAppointmentDetails("new", date, startTime, endTime, appointmentid, serviceID.ToString());//--> Save Appointment Details
+                var appointmentid = SaveAppointment("new", status, amount, userid, dentistid, 0, startDateTime, endDateTime, "online", ""); //--> appointmentid is 0 kasi reservation
+                SaveAppointmentDetails("new", date, startTime, endTime, appointmentid, serviceID.ToString()); //--> save Appointment Details
 
                 SavePayment("new", referenceid, status, amount, appointmentid, "Online"); //--> save payment for appointmentid
 
@@ -520,8 +520,5 @@ namespace DentalDDC.Controllers
             }
 
         }
-
-        
-
     }
 }

@@ -15,37 +15,35 @@ body {
 }
 
 .nav-list li a {
-    
-    text-decoration: none; /* Remove the underline */
-    color: #000000; /* Set the font color to black */
-    display: block; /* Ensure the clickable area is the whole block */
-    padding: 15px 10px; /* Same padding as the list items */
+    text-decoration: none; 
+    color: #000000; 
+    display: block;
+    padding: 15px 10px;
     width: 215px;
     margin-left: auto;
 }
 
-    .nav-list li a:hover {
-        background-color: #e1f0d3;
-        border-top-left-radius: 15px; /* Round only top-left corner */
-        border-bottom-left-radius: 15px; /* Round only bottom-left corner */
-        border-top-right-radius: 0px; /* Ensure right corners stay sharp */
-        border-bottom-right-radius: 0px;
-        color: #000000; /* Keep the text black on hover */
-        width: 215px;
-    }
+.nav-list li a:hover {
+    background-color: #e1f0d3;
+    border-top-left-radius: 15px;
+    border-bottom-left-radius: 15px; 
+    border-top-right-radius: 0px; 
+    border-bottom-right-radius: 0px;
+    color: #000000;
+    width: 215px;
+}
 
 .active-link {
-    background-color: #9cc473; /* Green background for active link */
+    background-color: #9cc473;
     color: white;
-    border-top-left-radius: 15px; /* Round only top-left corner */
-    border-bottom-left-radius: 15px; /* Round only bottom-left corner */
-    border-top-right-radius: 0px; /* Ensure right corners stay sharp */
+    border-top-left-radius: 15px; 
+    border-bottom-left-radius: 15px; 
+    border-top-right-radius: 0px;
     border-bottom-right-radius: 0px;
     padding: 15px 10px;
     width: 235px;
 }
 
-/* Sidebar styling */
 .sidebar {
     width: 255px;
     background-color: #fff;
@@ -59,29 +57,27 @@ body {
     z-index: 10;
 }
 
-/* Sidebar header styling */
 .sidebar-header {
     display: flex;
     align-items: center;
     margin-bottom: 0;
 }
 
-    .sidebar-header h2 {
-        color: #9cc473;
-        font-size: 20px;
-        margin: 0;
-    }
+.sidebar-header h2 {
+    color: #9cc473;
+    font-size: 20px;
+    margin: 0;
+}
 
 .logo-sidebar {
-    width: 200px; /* Fixed width */
-    height: auto; /* Fixed height */
-    object-fit: contain; /* This will maintain the aspect ratio and ensure the whole image fits inside */
+    width: 200px;
+    height: auto; 
+    object-fit: contain; 
     margin-top: 30px;
     margin-left: 35px;
     margin-bottom: 10px;
 }
 
-/* Navigation list */
 .nav-list {
     list-style: none;
     padding: 0;
@@ -90,29 +86,28 @@ body {
     margin-left: auto;
 }
 
-    .nav-list li {
-        margin: 0;
-        border-radius: 5px;
-        cursor: pointer;
-        text-align: left;
-    }
+.nav-list li {
+    margin: 0;
+    border-radius: 5px;
+    cursor: pointer;
+    text-align: left;
+}
 
-        .nav-list li i {
-            margin-right: 10px;
-        }
+.nav-list li i {
+    margin-right: 10px;
+}
 
-        .nav-list li a:hover {
-            background-color: #e1f0d3;
-        }
+.nav-list li a:hover {
+    background-color: #e1f0d3;
+}
 
-        .nav-list li a:active,
-        .nav-list li a.active-link {
-            background-color: #9cc473;
-            color: white;
-            padding: 15px 10px;
-        }
+.nav-list li a:active,
+.nav-list li a.active-link {
+    background-color: #9cc473;
+    color: white;
+    padding: 15px 10px;
+}
 
-/* Logout button styling */
 .logout {
     margin-top: auto;
 }
@@ -130,18 +125,17 @@ body {
     width: 100%;
 }
 
-    .logout-btn i {
-        margin-right: 10px;
-    }
+.logout-btn i {
+    margin-right: 10px;
+}
 
-    .logout-btn:hover {
-        background-color: transparent;
-        color: #9cc473;
-        border: 2px solid #9cc473;
-        text-decoration: none;
-    }
+.logout-btn:hover {
+    background-color: transparent;
+    color: #9cc473;
+    border: 2px solid #9cc473;
+    text-decoration: none;
+}
 
-/* Content Wrapper Styles */
 .content-wrapper {
     flex-grow: 1; 
     padding: 20px;
@@ -151,24 +145,22 @@ body {
     background-color: white; 
 }
 
-/* Fixed Icon Menu Styles */
 .icon-menu {
-    position: fixed; /* Keep it fixed to the top right */
-    top: 20px; /* Adjust as necessary */
-    right: 20px; /* Adjust as necessary */
-    z-index: 1000; /* Ensure it’s above other elements */
-    padding: 10px; /* Add some padding */
+    position: fixed; 
+    top: 20px; 
+    right: 20px; 
+    z-index: 1000; 
+    padding: 10px;
 }
 
-    /* Adjust the icons to be consistent */
-    .icon-menu .bi {
-        color: #000000;
-        font-size: 1.5em;
-    }
+.icon-menu .bi {
+    color: #000000;
+    font-size: 1.5em;
+}
 
-    .icon-menu .dropdown-menu {
-        width: 200px;
-    }
+.icon-menu .dropdown-menu {
+    width: 200px;
+}
 
 .dropdown-item:hover {
     background-color: #f1f1f1;

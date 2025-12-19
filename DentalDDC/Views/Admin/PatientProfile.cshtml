@@ -5,7 +5,7 @@
 }
 
 <environment>
-    <link rel="stylesheet" href="~/Content/CSS/Profile.css" />
+    <link rel="stylesheet" href="@Url.Content("~/Content/CSS/Profile.css")" />
     <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css">
 </environment>
 
@@ -344,13 +344,17 @@
         <h2>Appointment History</h2>
         <!-- Filters Section -->
         <div class="date-filters">
-            <label for="fromDate">From</label>
-            <input type="date" id="fromDate" class="filter-input" />
-
-            <label for="untilDate">Until</label>
-            <input type="date" id="untilDate" class="filter-input" />
-
-            <!-- Apply Filter Button -->
+            <!-- From -->
+            <div class="date-group">
+                <label for="fromDate">From</label>
+                <input type="date" id="fromDate" class="filter-input" />
+            </div>
+            <!-- Until -->
+            <div class="date-group">
+                <label for="untilDate">Until</label>
+                <input type="date" id="untilDate" class="filter-input" />
+            </div>
+            <!-- Extract button -->
             <button class="btn btn-secondary" id="applyFilter" onclick="filterAppointments()">Apply Filter</button>
             <div id="extractButtonContainer"></div>
         </div>
@@ -807,7 +811,8 @@
         "responsive": true,
         "orderCellsTop": true,
         "fixedHeader": true,
-        "dom": 'lBfrtip',
+        //"dom": 'lBfrtip',
+        "dom": '<"row"<"col-sm-12 col-md-6"B><"col-sm-12 col-md-6"f>>rtip',
         "language": {
             "search": "",
             "searchPlaceholder": "Search"
@@ -861,7 +866,9 @@
         "scrollX": true,
         "autoWidth": true,
         "initComplete": function () {
-            //$('#extractButtonContainer').html($('.dt-buttons button'));
+            var table = this.api();
+            table.buttons().container().appendTo('#extractButtonContainer');
+            $('#extractButtonContainer .dt-buttons').removeClass('dt-buttons');
         }
     });
 }
