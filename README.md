@@ -5,7 +5,7 @@
 
 ### 📺 Demo & Walkthrough
 * **Video Demo**: https://drive.google.com/file/d/1XWrFQ_I9jAaUrVp250F3I_ip7m5S8YUb/view
-* **Live Demo**: [I will be hosting the website to SmarterASP.NET please stay tuned for the link]
+* **Live Demo Hosted via SmarterASP.NET Free Trial**: http://dominguezdental-001-site1.qtempurl.com/
 
 ## 🛠️ Technical Stack
 * **Frontend:** Razor Views, Bootstrap, and CSS
